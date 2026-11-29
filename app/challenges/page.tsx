@@ -140,6 +140,45 @@ interface LocalChallenge {
   steps: TutorialStep[];
 }
 
+const PARROT_STEPS: TutorialStep[] = [
+  {
+    step: 1,
+    title: "Step 1: Get Your Pencil Ready",
+    instruction: "",
+    tips: ["Use a light pencil first", "Keep an eraser handy"],
+    imageUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/VID-20260918-WA00101-ezgif.com-video-to-gif-converter_transparent.gif",
+    typewriterText: "Get ready to draw a cute parrot!"
+  },
+  {
+    step: 2,
+    title: "Step 2: Draw Head, Beak and Body Shape",
+    instruction: "Sketch a round head, a curved beak on the front, and a smooth body tapering down to the tail with light pencil strokes.",
+    tips: ["Keep initial lines light and easy to adjust", "Make the body curve smoothly down to the tail"],
+    imageUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/parrot1.jpeg"
+  },
+  {
+    step: 3,
+    title: "Step 3: Add Eye, Wing and Perch Branch",
+    instruction: "Draw a neat round eye, sketch the folded wing curve on the body, and add the branch under the parrot's feet.",
+    tips: ["Keep the eye and beak proportions balanced", "Position the branch cleanly beneath the body"],
+    imageUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/parrot2.jpeg"
+  },
+  {
+    step: 4,
+    title: "Step 4: Refine Feathers, Tail and Branch Details",
+    instruction: "Clean up extra guide lines and add feather lines on the wing and tail along with wood details on the branch.",
+    tips: ["Follow the natural curve of the wing and tail", "Keep outlines crisp and neat"],
+    imageUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/parrot3.jpeg"
+  },
+  {
+    step: 5,
+    title: "Step 5: Add Soft Shading for Depth",
+    instruction: "Shade softly along the wing, tail, under the beak, and on the branch to give your parrot clean volume.",
+    tips: ["Keep pencil shading soft and even", "Leave bright highlights untouched"],
+    imageUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/parrot4.jpeg"
+  }
+];
+
 const CUBE_STEPS: TutorialStep[] = [
   {
     step: 1,
@@ -965,6 +1004,16 @@ const CLOTH_FOLD_TEXTURE_STEPS: TutorialStep[] = [
 
 const LOCAL_CHALLENGES: LocalChallenge[] = [
   {
+    id: "parrot-drawing-beginner",
+    title: "Challenge: Cute Parrot Drawing",
+    description: "Sketch the head, beak, and body, add the eye, wing, and branch, refine feather details, and finish with soft shading step by step.",
+    difficulty: "beginner",
+    xp: 45,
+    stepsCount: 4,
+    previewImage: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/parrot4.jpeg",
+    steps: PARROT_STEPS
+  },
+  {
     id: "classic-flower-beginner",
     title: "Challenge: Classic Flower Drawing",
     description: "Learn how to draw a beautiful 5-petal classic flower step by step with easy shading.",
@@ -1199,7 +1248,7 @@ export default function ChallengesPage() {
   const [isVerified, setIsVerified] = useState<boolean | null>(null);
 
   const [activeView, setActiveView] = useState<'hub' | 'challenge-flow'>('hub');
-  const [activeChallengeId, setActiveChallengeId] = useState<string>("classic-flower-beginner");
+  const [activeChallengeId, setActiveChallengeId] = useState<string>("parrot-drawing-beginner");
   const [currentStep, setCurrentStep] = useState<number>(0);
 
   // Per-challenge Ghost Mode map + info tooltip state (kept in same pill row so card height stays compact)
@@ -1305,7 +1354,7 @@ export default function ChallengesPage() {
         mainOsc.frequency.setValueAtTime(freq, now);
 
         mainGain.gain.setValueAtTime(0.0001, now);
-        mainGain.gain.linearRampToValueAtTime(0.036, now + 0.02);
+        mainGain.gain.linearRampToValueAtTime(0.068, now + 0.02);
         mainGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
 
         mainOsc.connect(mainGain);
@@ -1319,7 +1368,7 @@ export default function ChallengesPage() {
         tapOsc.frequency.setValueAtTime(pulse, now + 0.24);
 
         tapGain.gain.setValueAtTime(0.0001, now + 0.24);
-        tapGain.gain.linearRampToValueAtTime(0.022, now + 0.255);
+        tapGain.gain.linearRampToValueAtTime(0.042, now + 0.255);
         tapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
 
         tapOsc.connect(tapGain);
