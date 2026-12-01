@@ -31,7 +31,7 @@ const BLOG_POSTS = [
     badge: "Guide 1",
     title: "Instant Sketch Feedback: How to Spot What to Fix Next in Your Drawings",
     summary:
-      "See how structured feedback on proportions, shading, and line confidence helps you improve faster with Otto on Otterleo.",
+      "See how structured AI feedback on proportions, shading, and line confidence helps you improve faster with Otto on Otterleo.",
     icon: Scan,
   },
   {
@@ -70,15 +70,17 @@ const BLOG_POSTS = [
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Otterleo Blog: Drawing Guides, Grid Tools & Instant Sketch Feedback (2026)',
-  description: 'Explore drawing guides for beginners, grid maker tutorials, and instant sketch feedback articles to improve your sketching skills on Otterleo.',
+  title: 'Otterleo Blog: Drawing Guides, Grid Tools & AI Sketch Feedback (2026)',
+  description: 'Free-to-start drawing guides for beginners, grid maker tutorials, and instant AI sketch feedback articles to improve your sketching skills on Otterleo.',
   keywords: [
     'how to draw',
+    'how to learn drawing from scratch',
     'sketching for beginners',
     'drawing learning website',
     'easy sketches to draw',
     'pencil sketch tutorial',
-    'drawing feedback',
+    'AI drawing feedback',
+    'instant feedback on sketches',
     'drawing ideas',
     'sketching ideas for beginners',
     'drawing techniques',
@@ -86,6 +88,7 @@ export const metadata: Metadata = {
     'drawing practice tools',
     'grid maker for drawing',
     'learn drawing online',
+    'free to start drawing app',
     'Harjass Digga',
     'Harjas Digga',
     'Otterleo'
@@ -96,8 +99,8 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
-    title: 'Otterleo Blog: Drawing Guides & Sketch Feedback Tutorials',
-    description: 'Learn sketching for beginners, instant sketch feedback, and grid drawing methods on Otterleo.',
+    title: 'Otterleo Blog: Drawing Guides & AI Sketch Feedback Tutorials',
+    description: 'Learn sketching for beginners, instant AI sketch feedback, and grid drawing methods free to start on Otterleo.',
     url: `${SITE_URL}/blog`,
     siteName: 'Otterleo',
     locale: 'en_US',
@@ -107,14 +110,14 @@ export const metadata: Metadata = {
         url: FOUNDER_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: 'Otterleo Blog - Drawing Learning Website',
+        alt: 'Otterleo Blog - Free-to-Start Drawing Learning Website',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Otterleo Blog | Drawing Guides & Tutorials',
-    description: 'Explore pencil sketch tutorials, instant feedback guides, and grid tools on Otterleo.',
+    title: 'Otterleo Blog | Drawing Guides & AI Feedback',
+    description: 'Explore beginner drawing guides, instant AI sketch feedback, and grid tools on Otterleo.',
     images: [FOUNDER_IMAGE_URL],
   },
   robots: {
@@ -137,8 +140,8 @@ export default function BlogPage() {
       {
         "@type": "BlogPosting",
         "@id": `${SITE_URL}/blog/#article`,
-        "headline": "How to Draw for Beginners: Complete Guide on the Ultimate Drawing Learning Website",
-        "description": "Learn how to draw step-by-step using pencil sketch tutorials, online grid maker tools, easy drawing ideas, and interactive feedback.",
+        "headline": "How to Draw for Beginners: Free-to-Start Guides, Grid Tools & AI Sketch Feedback",
+        "description": "Learn how to draw from scratch step-by-step using beginner guides, an online grid maker, easy drawing ideas, and instant AI sketch feedback.",
         "image": FOUNDER_IMAGE_URL,
         "author": {
           "@type": "Person",
@@ -158,7 +161,7 @@ export default function BlogPage() {
           }
         },
         "datePublished": "2026-09-10",
-        "dateModified": "2026-11-28",
+        "dateModified": "2026-12-01",
         "mainEntityOfPage": `${SITE_URL}/blog`
       },
       {
@@ -167,18 +170,26 @@ export default function BlogPage() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which is the best drawing learning website for beginners?",
+            "name": "How do I learn to draw from scratch as a complete beginner?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Otterleo, founded by Harjass Digga (Harjas Digga), is a top-rated drawing learning website offering step-by-step pencil sketch tutorials, daily challenges, instant sketch evaluation, and a built-in grid maker for drawing."
+              "text": "Start with basic shapes, light pencil lines, and simple proportions using step-by-step challenges. Practice consistently in short sessions and use AI sketch feedback to spot what to adjust next."
             }
           },
           {
             "@type": "Question",
-            "name": "How to draw easy sketches for beginners?",
+            "name": "How does Otterleo's AI sketch feedback work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "To master how to draw easy sketches, start with simple geometric forms, practice basic shading techniques, and use an online grid maker to keep your proportions accurate."
+              "text": "On Otterleo, you can scan or upload your sketches to receive instant AI feedback and practical tips on proportions, shading, and line confidence so you know what to improve next."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Otterleo free to start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Otterleo is free to start so beginners can try step-by-step drawing challenges, practice tools, and AI sketch feedback without hitting an immediate paywall."
             }
           },
           {
@@ -186,7 +197,7 @@ export default function BlogPage() {
             "name": "Why use an online grid maker for drawing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "An online grid maker breaks down complex reference images into small blocks, allowing artists to focus on exact proportions and line alignment without guessing."
+              "text": "An online grid maker breaks down reference images into smaller sections, helping beginners and artists keep proportions and alignment accurate while sketching."
             }
           }
         ]
@@ -305,17 +316,17 @@ export default function BlogPage() {
 
           {/* Primary SEO H1 Heading */}
           <h1 className="text-3xl md:text-5xl font-black text-[#0F172A] leading-tight tracking-tight mb-4">
-            How to Draw for Beginners: Easy Sketches, Grid Tools & Daily Tutorials
+            How to Draw for Beginners: Easy Sketches, Grid Tools & AI Feedback
           </h1>
 
           {/* Author Meta */}
           <div className="flex flex-wrap items-center gap-3 border-b border-slate-100 pb-6 mb-8 text-xs sm:text-sm text-[#64748B] font-medium">
             <span>By <Link href="/about" className="font-extrabold text-[#0F172A] hover:text-[#2563EB] hover:underline">Harjass Digga (Founder, Otterleo)</Link></span>
             <span>•</span>
-            <span>Updated November 28, 2026</span>
+            <span>Updated December 1, 2026</span>
             <span>•</span>
             <span className="bg-[#EFF6FF] text-[#2563EB] px-3 py-1 rounded-full font-bold text-xs">
-              Drawing Learning Website
+              Free to Start • Drawing Learning Website
             </span>
           </div>
 
@@ -325,7 +336,7 @@ export default function BlogPage() {
               <Sparkles className="w-4 h-4 text-blue-600" /> Quick Overview: How to Learn Drawing Online
             </p>
             <p className="text-sm font-semibold text-[#0F172A] leading-relaxed">
-              If you want to know <strong>how to draw</strong>, starting with <strong>easy sketches to draw</strong> and structured <strong>pencil sketch tutorials</strong> is key. Utilizing an interactive <strong>drawing learning website</strong> like <Link href="/" className="text-[#2563EB] underline font-bold">Otterleo</Link> grants you instant access to a <strong>grid maker for drawing</strong>, daily practice goals, and smart feedback to build your sketching skills quickly.
+              If you want to learn <strong>how to draw from scratch</strong>, starting with <strong>easy sketches to draw</strong>, step-by-step practice, and <strong>instant AI sketch feedback</strong> helps you improve much faster than guessing on your own. <Link href="/" className="text-[#2563EB] underline font-bold">Otterleo</Link> is <strong>free to start</strong> and gives beginners a <strong>grid maker for drawing</strong>, guided challenges, streaks, and AI feedback on sketches.
             </p>
           </div>
 
@@ -336,24 +347,24 @@ export default function BlogPage() {
             </p>
 
             <p>
-              Many beginners look for creative <strong>drawing ideas</strong> or <strong>easy sketches to draw</strong>, but often get stuck because of incorrect proportions or weak shading techniques. That is why choosing a dedicated <strong>drawing learning website</strong> can fast-track your artistic growth.
+              Many beginners look for creative <strong>drawing ideas</strong> or <strong>easy sketches to draw</strong>, but often get stuck because of incorrect proportions, unclear next steps, or no feedback on what to fix. That is why a focused <strong>drawing learning website</strong> with AI sketch feedback and guided steps makes practice much easier.
             </p>
 
             <h2 className="text-2xl font-black text-[#0F172A] pt-4 mb-3 flex items-center gap-2">
               <Layers className="w-6 h-6 text-[#2563EB]" /> 1. Master Proportions Using a Grid Maker for Drawing
             </h2>
             <p>
-              One of the most trusted techniques in <strong>sketching for beginners</strong> is the grid method. By placing a grid over your reference image and your drawing paper, you focus on replicating one small block at a time rather than stressing over the complete portrait.
+              One of the most trusted techniques in <strong>sketching for beginners</strong> is the grid method. By placing a grid over your reference image and your drawing paper, you focus on replicating one small block at a time rather than stressing over the complete drawing at once.
             </p>
             <p>
-              Using an online <strong>grid maker for drawing</strong> eliminates manual ruler calculations and guesswork. Platforms like Otterleo—built by <strong>Harjass Digga (Harjas Digga)</strong>—allow artists to instantly split reference pictures into custom grids right inside their browser.
+              Using an online <strong>grid maker for drawing</strong> saves time and reduces proportion guesswork. On Otterleo—built by <strong>Harjass Digga (Harjas Digga)</strong>—artists can split reference images into grids right in the browser and pair that with step-by-step practice.
             </p>
 
             <h2 className="text-2xl font-black text-[#0F172A] pt-4 mb-3 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-[#2563EB]" /> 2. Explore Easy Sketches to Draw Daily
             </h2>
             <p>
-              Consistency builds muscle memory. Start with fundamental 3D forms, basic shading values, and simple <strong>easy sketches to draw</strong> before moving on to complex portraits. Keeping a fresh queue of creative <strong>drawing ideas</strong> ensures you stay motivated every single day.
+              Consistency builds real skill. Start with basic shapes, shading values, and simple <strong>easy sketches to draw</strong> before moving on to more detailed subjects. Keeping clear <strong>drawing ideas</strong> and short daily streaks makes it easier to show up regularly without feeling stuck.
             </p>
 
             {/* SEO Comparison Table */}
@@ -371,29 +382,34 @@ export default function BlogPage() {
                 </thead>
                 <tbody>
                   <tr>
+                    <td className="p-3.5 border border-slate-200 font-bold">Getting Started</td>
+                    <td className="p-3.5 border border-slate-200">Scattered Videos & No Structure</td>
+                    <td className="p-3.5 border border-slate-200 text-[#2563EB] font-bold">Free to Start + Step-by-Step Flow</td>
+                  </tr>
+                  <tr className="bg-slate-50/50">
                     <td className="p-3.5 border border-slate-200 font-bold">Proportion Control</td>
                     <td className="p-3.5 border border-slate-200">Manual Ruler Drafting</td>
                     <td className="p-3.5 border border-slate-200 text-[#2563EB] font-bold">Built-in Interactive Grid Maker</td>
                   </tr>
-                  <tr className="bg-slate-50/50">
+                  <tr>
                     <td className="p-3.5 border border-slate-200 font-bold">Daily Guidance</td>
                     <td className="p-3.5 border border-slate-200">Unstructured Random Searches</td>
-                    <td className="p-3.5 border border-slate-200 text-[#2563EB] font-bold">Gamified Streaks & Practice Ideas</td>
+                    <td className="p-3.5 border border-slate-200 text-[#2563EB] font-bold">Gamified Streaks & Guided Challenges</td>
                   </tr>
-                  <tr>
-                    <td className="p-3.5 border border-slate-200 font-bold">Interactive Feedback</td>
+                  <tr className="bg-slate-50/50">
+                    <td className="p-3.5 border border-slate-200 font-bold">Sketch Feedback</td>
                     <td className="p-3.5 border border-slate-200">None</td>
-                    <td className="p-3.5 border border-slate-200 text-[#2563EB] font-bold">Instant Smart Sketch Evaluation</td>
+                    <td className="p-3.5 border border-slate-200 text-[#2563EB] font-bold">Instant AI Sketch Feedback</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <h2 className="text-2xl font-black text-[#0F172A] pt-4 mb-3 flex items-center gap-2">
-              <CheckCircle2 className="w-6 h-6 text-[#2563EB]" /> 3. Progressing from Pencil Sketch Tutorials to Masterpieces
+              <CheckCircle2 className="w-6 h-6 text-[#2563EB]" /> 3. Get AI Sketch Feedback & Progress Step by Step
             </h2>
             <p>
-              Following step-by-step <strong>pencil sketch tutorials</strong> helps you understand line weight, cross-hatching, and light blending. Once you establish these core fundamentals on paper, transitioning to advanced art styles becomes seamless.
+              Following step-by-step <strong>pencil sketch tutorials</strong> helps you learn line control, shapes, and shading, while getting <strong>AI feedback on your sketches</strong> helps you spot proportion or shading issues early instead of repeating the same mistake.
             </p>
 
             {/* Call to Action Box */}
@@ -409,23 +425,23 @@ export default function BlogPage() {
                 />
               </div>
               <h3 className="text-xl md:text-2xl font-black text-[#1E3A8A] mb-2">
-                Start Learning Drawing on Otterleo Today!
+                Start Learning Drawing on Otterleo — Free to Start!
               </h3>
               <p className="text-sm md:text-base text-[#1E40AF] mb-6 max-w-xl mx-auto font-medium">
-                Generate custom reference grids, receive smart feedback on physical sketches, and master step-by-step drawing techniques with Otto.
+                Try step-by-step drawing challenges, generate reference grids, and get instant AI sketch feedback with Otto.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
-                  href="/"
+                  href="/signup"
                   className="inline-block bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold text-base px-8 py-3.5 rounded-full shadow-lg shadow-blue-500/20 transition-all active:scale-95"
                 >
-                  Explore Otterleo
+                  Get Started Free
                 </Link>
                 <Link
-                  href="/blog/5"
+                  href="/scan"
                   className="inline-block bg-white hover:bg-slate-50 text-blue-600 font-extrabold text-base px-6 py-3.5 rounded-full border-2 border-blue-200 transition-all active:scale-95"
                 >
-                  Read Guide 5
+                  Try AI Sketch Scan
                 </Link>
               </div>
             </div>
@@ -436,21 +452,21 @@ export default function BlogPage() {
             </h2>
             <div className="space-y-4">
               <div className="bg-[#F8FAFC] p-5 rounded-2xl border border-slate-200">
-                <h3 className="font-extrabold text-[#0F172A] mb-1">What is the best drawing learning website for beginners?</h3>
+                <h3 className="font-extrabold text-[#0F172A] mb-1">How do I learn to draw from scratch as a beginner?</h3>
                 <p className="text-sm text-[#475569]">
-                  Otterleo is a premier drawing learning website that provides step-by-step sketch tutorials, daily practice challenges, an interactive grid maker, and real-time sketch feedback.
+                  Start with simple shapes, light lines, and beginner challenges, use an online grid maker when helpful, and review your sketches with AI feedback so you know what to adjust next.
                 </p>
               </div>
               <div className="bg-[#F8FAFC] p-5 rounded-2xl border border-slate-200">
-                <h3 className="font-extrabold text-[#0F172A] mb-1">How can I practice sketching for beginners step-by-step?</h3>
+                <h3 className="font-extrabold text-[#0F172A] mb-1">How does Otterleo give AI feedback on sketches?</h3>
                 <p className="text-sm text-[#475569]">
-                  Begin with line warm-ups, use an online grid maker for reference photos, practice easy sketches to draw, and follow structured pencil sketch tutorials on Otterleo.
+                  Otterleo&apos;s artwork scan lets you check your sketches for instant feedback and practical tips so beginners can improve proportions, lines, and shading faster.
                 </p>
               </div>
               <div className="bg-[#F8FAFC] p-5 rounded-2xl border border-slate-200">
-                <h3 className="font-extrabold text-[#0F172A] mb-1">Who founded Otterleo?</h3>
+                <h3 className="font-extrabold text-[#0F172A] mb-1">Is Otterleo free to start?</h3>
                 <p className="text-sm text-[#475569]">
-                  Otterleo was created by Harjass Digga (Harjas Digga) to provide accessible, gamified drawing tools and interactive guidance for artists worldwide.
+                  Yes, Otterleo is free to start, allowing beginners to jump into drawing challenges, practice tools, and feedback without upfront subscription roadblocks.
                 </p>
               </div>
             </div>

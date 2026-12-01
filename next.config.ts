@@ -4,10 +4,10 @@ const nextConfig = {
     // 1. SVG images allow karne ke liye
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    
+
     // 2. Local IP resolution issue fix karne ke liye
     dangerouslyAllowLocalIP: true,
-    
+
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
     remotePatterns: [
@@ -56,21 +56,6 @@ const nextConfig = {
             value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://otsiwrtnkzhrztlpcdjx.supabase.co https://*.supabase.co wss://*.supabase.co; font-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';",
           },
         ],
-      },
-    ];
-  },
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'Otterleo.in',
-          },
-        ],
-        destination: 'https://Otterleo.in/:path*',
-        permanent: true,
       },
     ];
   },

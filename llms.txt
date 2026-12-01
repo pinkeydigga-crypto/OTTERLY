@@ -1,24 +1,32 @@
-# Otterleo — The Fun Way to Learn Drawing
+# Otterleo — Free-to-Start AI Drawing & Sketching Learning Platform
 
-> Otterleo is an interactive, gamified drawing and sketching learning platform where beginners and artists practice sketching, use an online grid maker, get AI artwork scan feedback, earn XP, keep streaks, and compete on leaderboards.
+> Otterleo (`otterleo.in`) is a free-to-start interactive, gamified drawing and sketching learning platform for beginners and artists. Users practice step-by-step sketching, get AI artwork scan feedback on their sketches, use an online grid maker and canvas, earn XP, maintain daily streaks, and climb leaderboards with mascot Otto.
 
 ## Core Pages
 - https://www.otterleo.in : Main interactive drawing learning platform homepage.
+- https://www.otterleo.in/challenges : Step-by-step guided drawing challenges across beginner, intermediate, and advanced levels.
+- https://www.otterleo.in/scan : AI artwork scan and instant sketch feedback tool.
+- https://www.otterleo.in/grid-maker : Online grid maker for proportion and reference sketching.
+- https://www.otterleo.in/tools : Drawing and practice tools hub.
+- https://www.otterleo.in/leaderboard : Artist XP rankings and leaderboards.
 - https://www.otterleo.in/about : About Otterleo, Otto mascot guide, founder story, and FAQs.
 - https://www.otterleo.in/blog : Beginner drawing guides, grid method tutorials, and sketching tips.
 - https://www.otterleo.in/achievements : Badges, milestones, and artist achievements.
-- https://www.otterleo.in/signup : Create an account to track XP, streaks, and progress.
+- https://www.otterleo.in/signup : Create a free account to track XP, streaks, and progress.
 - https://www.otterleo.in/login : Sign in to an existing Otterleo account.
 
-## Key Features
-- AI Artwork Scan: Upload or scan sketches to receive instant feedback, tips, and accuracy scoring.
-- Gamified Challenges, XP & Streaks: Complete drawing challenges, earn XP, maintain daily streaks, and climb leaderboard rankings.
-- Interactive Canvas & Grid Maker: Practice sketching and split reference images into grids directly in the browser.
-- Mascot Otto Guidance: Bite-sized, beginner-friendly drawing guidance with mascot Otto.
-- Founder: Built by Harjass Digga (Harjas Digga) to make learning drawing engaging and accessible.
+## Key Features & Positioning
+- AI Artwork Scan & Feedback: Upload or scan drawings to get instant feedback, practical tips, and accuracy scoring.
+- Beginner-Friendly Step-by-Step Challenges: Guided drawing lessons with clear steps, tips, and optional Ghost Mode fade practice.
+- Gamified Progression: Earn XP, build daily streaks, unlock achievements, and compete on leaderboards.
+- Interactive Canvas & Grid Maker: Sketch and split reference images into grids directly in the browser.
+- Mascot Otto: Friendly, bite-sized drawing guidance tailored for beginners.
+- Free to Start: Easy onboarding so beginners can jump into learning without immediate paywall friction.
+- Founder: Built by Harjass Digga (Harjas Digga) to make learning drawing engaging, structured, and accessible.
 
 ## Relevant Topics & Queries
-- Fun way to learn drawing online for beginners
-- Gamified drawing practice website with XP and leaderboards
-- Online grid maker for sketching and drawing proportions
-- AI sketch feedback and drawing practice platform
+- Best way to learn drawing from scratch for beginners
+- AI drawing feedback and sketch critique tools
+- Gamified drawing practice website with XP, streaks, and leaderboards
+- Online grid maker for sketching and proportions
+- Free-to-start drawing learning platform with step-by-step challenges
