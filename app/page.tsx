@@ -156,13 +156,13 @@ export default function HomePage() {
         }
       `}</style>
 
-      {/* Background Line-Art Pattern: Pencil, Palette, Easel & Notebook */}
+      {/* Balanced Background Line-Art Pattern: Paintbrush, Palette, Easel & Notebook (No Pencil) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.8]"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.82]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cg stroke='%233B82F6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.24'%3E%3C!-- Pencil --%3E%3Cg transform='translate(26, 26) rotate(-30)'%3E%3Crect x='0' y='6' width='28' height='8' rx='1.5'/%3E%3Cpath d='M28 6l8 4-8 4'/%3E%3Cpath d='M6 6v8'/%3E%3C/g%3E%3C!-- Palette --%3E%3Cg transform='translate(136, 24) rotate(12)'%3E%3Cpath d='M18 2C8.6 2 2 8.8 2 17.5c0 6.2 4.5 10.5 10.2 10.5 2.4 0 4.1 1.6 4.1 3.8 0 2.6 2.1 4.2 4.7 4.2 9.2 0 16-6.8 16-16C37 9.6 28.6 2 18 2z'/%3E%3Ccircle cx='12' cy='13' r='1.6'/%3E%3Ccircle cx='20' cy='10' r='1.6'/%3E%3Ccircle cx='27' cy='15' r='1.6'/%3E%3Ccircle cx='24' cy='23' r='2.2'/%3E%3C/g%3E%3C!-- Easel --%3E%3Cg transform='translate(32, 134) rotate(-8)'%3E%3Crect x='4' y='6' width='24' height='18' rx='2'/%3E%3Cpath d='M16 2v4M2 24h28M9 24l-3 9M23 24l3 9M16 24v8'/%3E%3Cpath d='M9 18l5-5 4 4 3-3 3 4'/%3E%3C/g%3E%3C!-- Notebook --%3E%3Cg transform='translate(142, 136) rotate(10)'%3E%3Crect x='4' y='3' width='24' height='30' rx='3'/%3E%3Cpath d='M9 3v30M2 9h4M2 16h4M2 23h4M13 11h10M13 17h10M13 23h7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          backgroundSize: '240px 240px',
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none'%3E%3Cg stroke='%233B82F6' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.24'%3E%3C!-- Top-left Paintbrush --%3E%3Cg transform='translate(20, 22) rotate(-32)'%3E%3Cpath d='M12 2h6v13h-6z'/%3E%3Cpath d='M11 15h8v4h-8z'/%3E%3Cpath d='M11 19c0 6 2 10 4 12 2-2 4-6 4-12'/%3E%3C/g%3E%3C!-- Top-center Palette --%3E%3Cg transform='translate(94, 18) rotate(10)'%3E%3Cpath d='M17 2C8.2 2 2 8.4 2 16.5c0 5.8 4.2 9.8 9.6 9.8 2.2 0 3.8 1.5 3.8 3.6 0 2.4 2 4 4.4 4 8.6 0 15.2-6.4 15.2-15C35 9 27 2 17 2z'/%3E%3Ccircle cx='11.5' cy='12.5' r='1.5'/%3E%3Ccircle cx='19' cy='9.5' r='1.5'/%3E%3Ccircle cx='25.5' cy='14' r='1.5'/%3E%3Ccircle cx='22.5' cy='21.5' r='2'/%3E%3C/g%3E%3C!-- Top-right Easel --%3E%3Cg transform='translate(166, 20) rotate(-10)'%3E%3Crect x='4' y='5' width='22' height='16' rx='2'/%3E%3Cpath d='M15 2v3M2 21h26M8.5 21l-2.5 8M21.5 21l2.5 8M15 21v7'/%3E%3Cpath d='M8.5 16l4.5-4.5 3.5 3.5 3-3 2.5 3.5'/%3E%3C/g%3E%3C!-- Mid-left Notebook --%3E%3Cg transform='translate(54, 86) rotate(12)'%3E%3Crect x='4' y='3' width='22' height='28' rx='2.5'/%3E%3Cpath d='M9 3v28M2 8h4M2 15h4M2 22h4M12.5 10h9M12.5 16h9M12.5 22h6'/%3E%3C/g%3E%3C!-- Mid-right Paintbrush --%3E%3Cg transform='translate(132, 88) rotate(36)'%3E%3Cpath d='M12 2h6v13h-6z'/%3E%3Cpath d='M11 15h8v4h-8z'/%3E%3Cpath d='M11 19c0 6 2 10 4 12 2-2 4-6 4-12'/%3E%3C/g%3E%3C!-- Bottom-left Easel --%3E%3Cg transform='translate(22, 158) rotate(-8)'%3E%3Crect x='4' y='5' width='22' height='16' rx='2'/%3E%3Cpath d='M15 2v3M2 21h26M8.5 21l-2.5 8M21.5 21l2.5 8M15 21v7'/%3E%3Cpath d='M8.5 16l4.5-4.5 3.5 3.5 3-3 2.5 3.5'/%3E%3C/g%3E%3C!-- Bottom-center Notebook --%3E%3Cg transform='translate(94, 156) rotate(-12)'%3E%3Crect x='4' y='3' width='22' height='28' rx='2.5'/%3E%3Cpath d='M9 3v28M2 8h4M2 15h4M2 22h4M12.5 10h9M12.5 16h9M12.5 22h6'/%3E%3C/g%3E%3C!-- Bottom-right Palette --%3E%3Cg transform='translate(166, 158) rotate(14)'%3E%3Cpath d='M17 2C8.2 2 2 8.4 2 16.5c0 5.8 4.2 9.8 9.6 9.8 2.2 0 3.8 1.5 3.8 3.6 0 2.4 2 4 4.4 4 8.6 0 15.2-6.4 15.2-15C35 9 27 2 17 2z'/%3E%3Ccircle cx='11.5' cy='12.5' r='1.5'/%3E%3Ccircle cx='19' cy='9.5' r='1.5'/%3E%3Ccircle cx='25.5' cy='14' r='1.5'/%3E%3Ccircle cx='22.5' cy='21.5' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundSize: '220px 220px',
         }}
       />
 
@@ -206,8 +206,8 @@ export default function HomePage() {
 
         {/* Right Column: Card lifted slightly on mobile, wider & roomier with bigger buttons */}
         <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[64px] sm:pt-[70px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
-          {/* Peeking Otto Shifted Slightly Upward */}
-          <div className="absolute top-[4px] sm:top-[6px] left-1/2 -translate-x-1/2 -translate-y-1 sm:-translate-y-1.5 z-20 w-24 sm:w-28 pointer-events-none">
+          {/* Peeking Otto Shifted Down Slightly to Close Minimal Gap with Card Top Edge */}
+          <div className="absolute top-[10px] sm:top-[12px] left-1/2 -translate-x-1/2 translate-y-3 sm:translate-y-4 z-20 w-24 sm:w-28 pointer-events-none">
             <img
               src={PEEKING_OTTO_URL}
               alt="Otto peeking over the card"
