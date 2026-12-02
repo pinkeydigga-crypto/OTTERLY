@@ -15,6 +15,32 @@ export default function HomePage() {
   const router = useRouter();
   const [checkingAuth, setCheckingAuth] = useState(true);
 
+  // PREVENT PINCH ZOOM & DOUBLE-TAP ZOOM ON MOBILE
+  useEffect(() => {
+    const preventPinchZoom = (e: TouchEvent) => {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+      }
+    };
+
+    let lastTouchEnd = 0;
+    const preventDoubleTapZoom = (e: TouchEvent) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    };
+
+    document.addEventListener('touchmove', preventPinchZoom, { passive: false });
+    document.addEventListener('touchend', preventDoubleTapZoom, { passive: false });
+
+    return () => {
+      document.removeEventListener('touchmove', preventPinchZoom);
+      document.removeEventListener('touchend', preventDoubleTapZoom);
+    };
+  }, []);
+
   // AUTO REDIRECT CHECK IF LOGGED IN
   useEffect(() => {
     const checkUserSession = async () => {
@@ -64,9 +90,15 @@ export default function HomePage() {
         background:
           'linear-gradient(180deg, #DBEAFE 0%, #EAF2FF 45%, #F8FAFC 100%)',
       }}
-      className="relative selection:bg-[#FFD45A] selection:text-[#0F172A] antialiased flex flex-col text-[#0F172A] h-dvh w-full overflow-hidden select-none"
+      className="relative selection:bg-[#FFD45A] selection:text-[#0F172A] antialiased flex flex-col justify-between text-[#0F172A] h-dvh w-full max-w-full overflow-hidden overscroll-none touch-pan-y select-none"
     >
       <style>{`
+        html, body {
+          overflow: hidden !important;
+          overscroll-behavior: none !important;
+          max-width: 100vw !important;
+        }
+
         @keyframes slideInWithShadow {
           0% {
             opacity: 0;
@@ -111,24 +143,24 @@ export default function HomePage() {
       />
 
       {/* Header */}
-      <header className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3 sm:pt-6 pb-1 flex justify-center items-center z-10 shrink-0">
-        <div className="relative w-40 h-12 sm:w-48 sm:h-16 flex items-center justify-center">
+      <header className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-1 flex justify-center items-center z-10 shrink-0">
+        <div className="relative w-44 h-14 sm:w-52 sm:h-16 flex items-center justify-center">
           <Image
             src={LOGO_URL}
             alt="Otterleo Logo - Best Drawing Learning Website"
-            width={192}
-            height={64}
+            width={208}
+            height={68}
             priority
             className="object-contain max-h-full max-w-full"
           />
         </div>
       </header>
 
-      {/* Main Hero Section */}
-      <main className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-2 pb-0 sm:py-4 flex-1 flex flex-col justify-between lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center z-10 min-h-0">
-        {/* Left Column */}
-        <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 text-left w-full px-1.5 sm:px-0 mt-1 sm:mt-0">
-          <h1 className="font-sans text-[2.85rem] sm:text-7xl font-black text-[#0F172A] leading-[1.03] tracking-tight flex flex-col items-start">
+      {/* Main Hero Section: Compact like Image 2 on all phone sizes, card docked flush at bottom */}
+      <main className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-1 pb-0 sm:py-4 flex-1 flex flex-col justify-end gap-5 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center z-10 min-h-0">
+        {/* Left Column: Pulled down close to card so middle never looks empty on tall phones */}
+        <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 text-left w-full px-1.5 sm:px-0 my-auto lg:my-0">
+          <h1 className="font-sans text-[3.1rem] sm:text-7xl font-black text-[#0F172A] leading-[1.04] tracking-tight flex flex-col items-start">
             <span className="inline-block animate-slide-left-1">Learn.</span>
             <span className="inline-block animate-slide-left-2">Practice.</span>
             <span className="text-[#1652F0] inline-block animate-slide-left-3">
@@ -136,14 +168,14 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="font-sans text-sm sm:text-base text-[#334155] font-extrabold max-w-md leading-relaxed">
+          <p className="font-sans text-[15px] sm:text-lg text-[#334155] font-extrabold max-w-md leading-snug">
             Learn <strong>drawing and sketching</strong> through fun guided
             challenges and <strong>AI sketch feedback</strong>.
           </p>
         </div>
 
-        {/* Right Column */}
-        <div className="lg:col-span-5 relative w-full max-w-md mx-auto lg:max-w-none pt-[62px] sm:pt-[70px] mt-auto lg:mt-0">
+        {/* Right Column: Docked flush to bottom edge on mobile */}
+        <div className="lg:col-span-5 relative w-full max-w-md mx-auto lg:max-w-none pt-[62px] sm:pt-[70px] shrink-0">
           {/* Peeking Otto Centered Right Above Card Top Border */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-24 sm:w-28 pointer-events-none">
             <img
