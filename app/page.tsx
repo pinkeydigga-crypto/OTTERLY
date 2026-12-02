@@ -206,8 +206,8 @@ export default function HomePage() {
 
         {/* Right Column: Card lifted slightly on mobile, wider & roomier with bigger buttons */}
         <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[64px] sm:pt-[70px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
-          {/* Peeking Otto Positioned So Center Line Touches Card Edge While Paws Stay Slightly Above */}
-          <div className="absolute top-[22px] sm:top-[26px] left-1/2 -translate-x-1/2 translate-y-1 sm:translate-y-1.5 z-20 w-24 sm:w-28 pointer-events-none">
+          {/* Peeking Otto Shifted Upward So Center Line Touches Card Edge */}
+          <div className="absolute top-[6px] sm:top-[8px] left-1/2 -translate-x-1/2 z-20 w-24 sm:w-28 pointer-events-none">
             <img
               src={PEEKING_OTTO_URL}
               alt="Otto peeking over the card"
