@@ -14,74 +14,6 @@ const PRELOAD_GIFS = [
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/hloi%20(1).gif",
 ];
 
-function EaselIcon({ className = "w-6 h-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <rect
-        x="7"
-        y="5"
-        width="18"
-        height="13"
-        rx="2.5"
-        fill="#EFF6FF"
-        stroke="#1652F0"
-        strokeWidth="2"
-      />
-      <path
-        d="M11 14L14.5 10.5L17 13L19.5 10L21 14"
-        stroke="#38BDF8"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M16 4V5.5M16 18V27M9.5 18L7.5 27M22.5 18L24.5 27M8.5 22.5H23.5"
-        stroke="#1D4ED8"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function PaletteIcon({ className = "w-7 h-7" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M18 6C10.82 6 5 11.37 5 18C5 24.63 10.82 30 18 30C20.21 30 22 28.43 22 26.5C22 25.63 21.66 24.85 21.12 24.25C20.61 23.68 20.35 22.92 20.52 22.18C20.74 21.22 21.58 20.5 22.57 20.5H25.5C28.54 20.5 31 18.04 31 15C31 9.48 25.18 6 18 6Z"
-        fill="#FFFFFF"
-        stroke="#1652F0"
-        strokeWidth="2.2"
-      />
-      <circle cx="12.5" cy="14" r="2" fill="#EF4444" />
-      <circle cx="18" cy="11.5" r="2" fill="#F59E0B" />
-      <circle cx="23.5" cy="14" r="2" fill="#10B981" />
-      <circle cx="12.5" cy="20" r="2" fill="#3B82F6" />
-    </svg>
-  );
-}
-
-function PaintbrushIcon({ className = "w-6 h-6" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M23.5 5.5C25.2 5.5 26.5 6.8 26.5 8.5C26.5 10.7 24.2 12.6 21.4 13.5L18.5 10.6C19.4 7.8 21.3 5.5 23.5 5.5Z"
-        fill="#38BDF8"
-        stroke="#1D4ED8"
-        strokeWidth="1.9"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M18.5 10.6L21.4 13.5L10.8 24.1C9.5 25.4 7.5 25.8 5.8 26.2C6.2 24.5 6.6 22.5 7.9 21.2L18.5 10.6Z"
-        fill="#FBBF24"
-        stroke="#1D4ED8"
-        strokeWidth="1.9"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export default function HomePage() {
   const router = useRouter();
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -224,16 +156,6 @@ export default function HomePage() {
         }
       `}</style>
 
-      {/* ExplainMate-Style Accurate Drawing & Sketching Line-Art Tile Pattern */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.8]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none'%3E%3Cg stroke='%233B82F6' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.22'%3E%3C!-- 1. Tilted Pencil (top-left) --%3E%3Cg transform='translate(26, 26) rotate(-32)'%3E%3Crect x='0' y='6' width='26' height='8' rx='1.5'/%3E%3Cpath d='M26 6l8 4-8 4'/%3E%3Cpath d='M6 6v8'/%3E%3C/g%3E%3C!-- 2. Artist Palette (top-center) --%3E%3Cg transform='translate(118, 22) rotate(10)'%3E%3Cpath d='M18 2C8.6 2 2 8.8 2 17.5c0 6.2 4.5 10.5 10.2 10.5 2.4 0 4.1 1.6 4.1 3.8 0 2.6 2.1 4.2 4.7 4.2 9.2 0 16-6.8 16-16C37 9.6 28.6 2 18 2z'/%3E%3Ccircle cx='12' cy='13' r='1.6'/%3E%3Ccircle cx='20' cy='10' r='1.6'/%3E%3Ccircle cx='27' cy='15' r='1.6'/%3E%3Ccircle cx='24' cy='23' r='2.3'/%3E%3C/g%3E%3C!-- 3. Drawing Compass / Divider (top-right) --%3E%3Cg transform='translate(204, 24) rotate(16)'%3E%3Ccircle cx='14' cy='6' r='3'/%3E%3Cpath d='M14 2v2M12 9L5 30M16 9l7 21M8 21h12'/%3E%3C/g%3E%3C!-- 4. Paintbrush (mid-left) --%3E%3Cg transform='translate(68, 92) rotate(38)'%3E%3Cpath d='M12 2h6v14h-6z'/%3E%3Cpath d='M11 16h8v4h-8z'/%3E%3Cpath d='M11 20c0 6 2 11 4 13 2-2 4-7 4-13'/%3E%3C/g%3E%3C!-- 5. Canvas Easel (mid-right) --%3E%3Cg transform='translate(176, 98) rotate(-8)'%3E%3Crect x='4' y='6' width='24' height='18' rx='2'/%3E%3Cpath d='M16 2v4M2 24h28M9 24l-3 9M23 24l3 9M16 24v8'/%3E%3Cpath d='M9 18l5-5 4 4 3-3 3 4'/%3E%3C/g%3E%3C!-- 6. Sketchbook / Open Art Pad (bottom-left) --%3E%3Cg transform='translate(24, 174) rotate(-12)'%3E%3Cpath d='M4 6c5-2 10-2 14 1 4-3 9-3 14-1v20c-5-2-10-2-14 1-4-3-9-3-14-1V6z'/%3E%3Cpath d='M18 7v20'/%3E%3C/g%3E%3C!-- 7. Set-Square Ruler (bottom-center) --%3E%3Cg transform='translate(114, 172) rotate(-18)'%3E%3Cpolygon points='2,28 2,4 26,28'/%3E%3Cpolygon points='7,23 7,14 16,23'/%3E%3C/g%3E%3C!-- 8. Sparkle / Creative Star (bottom-right) --%3E%3Cg transform='translate(206, 182) rotate(12)'%3E%3Cpath d='M14 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z'/%3E%3Ccircle cx='25' cy='6' r='1.3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          backgroundSize: '260px 260px',
-        }}
-      />
-
       {/* Soft Radial Glow Behind Hero */}
       <div
         aria-hidden="true"
@@ -273,31 +195,15 @@ export default function HomePage() {
         </div>
 
         {/* Right Column: Card lifted slightly on mobile, wider & roomier with bigger buttons */}
-        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[72px] sm:pt-[78px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
-          {/* Peeking Otto + Easels + Palette + Paintbrush Right Above Card Top Border */}
-          <div className="absolute top-[14px] sm:top-[16px] left-1/2 -translate-x-1/2 z-20 flex items-end justify-center pointer-events-none">
-            {/* Left side: Easel + Palette */}
-            <div className="flex items-end -mr-2 mb-1 -rotate-6">
-              <EaselIcon className="w-6 h-6 sm:w-7 sm:h-7" />
-              <PaletteIcon className="w-7 h-7 sm:w-8 sm:h-8 -ml-1.5 -mb-0.5 rotate-12" />
-            </div>
-
-            {/* Center mascot shifted slightly down so bottom edge hugs top border of card */}
-            <div className="w-24 sm:w-28 translate-y-2 sm:translate-y-2.5">
-              <img
-                src={PEEKING_OTTO_URL}
-                alt="Otto peeking over the card"
-                decoding="async"
-                className="w-full h-auto object-contain block"
-              />
-            </div>
-
-            {/* Right side: Paintbrush + Multiple Easels */}
-            <div className="flex items-end -ml-2 mb-1 rotate-6">
-              <PaintbrushIcon className="w-6 h-6 sm:w-7 sm:h-7 -mr-1.5 mb-0.5 -rotate-12" />
-              <EaselIcon className="w-6 h-6 sm:w-7 sm:h-7" />
-              <EaselIcon className="w-5 h-5 sm:w-6 sm:h-6 -ml-1.5 rotate-12 opacity-90" />
-            </div>
+        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[66px] sm:pt-[72px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
+          {/* Peeking Otto Centered Right Above Card Top Border */}
+          <div className="absolute top-[12px] sm:top-[14px] left-1/2 -translate-x-1/2 z-20 w-24 sm:w-28 pointer-events-none translate-y-2 sm:translate-y-2.5">
+            <img
+              src={PEEKING_OTTO_URL}
+              alt="Otto peeking over the card"
+              decoding="async"
+              className="w-full h-auto object-contain block"
+            />
           </div>
 
           {/* Card */}
