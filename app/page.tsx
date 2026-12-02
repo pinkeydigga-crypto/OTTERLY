@@ -10,10 +10,102 @@ const LOGO_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/LOGO.png";
 const PEEKING_OTTO_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/ottoland.png";
+const PRELOAD_GIFS = [
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/hloi%20(1).gif",
+];
+
+function EaselIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
+      <rect
+        x="7"
+        y="5"
+        width="18"
+        height="13"
+        rx="2.5"
+        fill="#EFF6FF"
+        stroke="#1652F0"
+        strokeWidth="2"
+      />
+      <path
+        d="M11 14L14.5 10.5L17 13L19.5 10L21 14"
+        stroke="#38BDF8"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16 4V5.5M16 18V27M9.5 18L7.5 27M22.5 18L24.5 27M8.5 22.5H23.5"
+        stroke="#1D4ED8"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function PaletteIcon({ className = "w-7 h-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M18 6C10.82 6 5 11.37 5 18C5 24.63 10.82 30 18 30C20.21 30 22 28.43 22 26.5C22 25.63 21.66 24.85 21.12 24.25C20.61 23.68 20.35 22.92 20.52 22.18C20.74 21.22 21.58 20.5 22.57 20.5H25.5C28.54 20.5 31 18.04 31 15C31 9.48 25.18 6 18 6Z"
+        fill="#FFFFFF"
+        stroke="#1652F0"
+        strokeWidth="2.2"
+      />
+      <circle cx="12.5" cy="14" r="2" fill="#EF4444" />
+      <circle cx="18" cy="11.5" r="2" fill="#F59E0B" />
+      <circle cx="23.5" cy="14" r="2" fill="#10B981" />
+      <circle cx="12.5" cy="20" r="2" fill="#3B82F6" />
+    </svg>
+  );
+}
+
+function PaintbrushIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M23.5 5.5C25.2 5.5 26.5 6.8 26.5 8.5C26.5 10.7 24.2 12.6 21.4 13.5L18.5 10.6C19.4 7.8 21.3 5.5 23.5 5.5Z"
+        fill="#38BDF8"
+        stroke="#1D4ED8"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18.5 10.6L21.4 13.5L10.8 24.1C9.5 25.4 7.5 25.8 5.8 26.2C6.2 24.5 6.6 22.5 7.9 21.2L18.5 10.6Z"
+        fill="#FBBF24"
+        stroke="#1D4ED8"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   const router = useRouter();
   const [checkingAuth, setCheckingAuth] = useState(true);
+
+  // PRELOAD GIF ASSETS SO THEY DON'T STUTTER ON FIRST APPEARANCE
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const preloaders = PRELOAD_GIFS.map((url) => {
+      const img = new window.Image();
+      img.decoding = 'async';
+      img.src = url;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+      return img;
+    });
+
+    return () => {
+      preloaders.forEach((img) => {
+        img.src = '';
+      });
+    };
+  }, []);
 
   // BLOCK PINCH ZOOM & DOUBLE-TAP ZOOM ONLY (PULL-TO-REFRESH REMAINS ENABLED)
   useEffect(() => {
@@ -92,6 +184,13 @@ export default function HomePage() {
       }}
       className="relative selection:bg-[#FFD45A] selection:text-[#0F172A] antialiased flex flex-col justify-between text-[#0F172A] min-h-dvh w-full max-w-full overflow-x-clip select-none"
     >
+      {/* Warm preloaded GIFs in browser memory */}
+      <div aria-hidden="true" className="sr-only pointer-events-none">
+        {PRELOAD_GIFS.map((url) => (
+          <img key={url} src={url} alt="" decoding="async" />
+        ))}
+      </div>
+
       <style>{`
         html, body {
           overflow-x: clip !important;
@@ -174,14 +273,31 @@ export default function HomePage() {
         </div>
 
         {/* Right Column: Card lifted slightly on mobile, wider & roomier with bigger buttons */}
-        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[64px] sm:pt-[70px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
-          {/* Peeking Otto Centered Right Above Card Top Border */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-24 sm:w-28 pointer-events-none">
-            <img
-              src={PEEKING_OTTO_URL}
-              alt="Otto peeking over the card"
-              className="w-full h-auto object-contain block"
-            />
+        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[72px] sm:pt-[78px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
+          {/* Peeking Otto + Easels + Palette + Paintbrush Right Above Card Top Border */}
+          <div className="absolute top-[14px] sm:top-[16px] left-1/2 -translate-x-1/2 z-20 flex items-end justify-center pointer-events-none">
+            {/* Left side: Easel + Palette */}
+            <div className="flex items-end -mr-2 mb-1 -rotate-6">
+              <EaselIcon className="w-6 h-6 sm:w-7 sm:h-7" />
+              <PaletteIcon className="w-7 h-7 sm:w-8 sm:h-8 -ml-1.5 -mb-0.5 rotate-12" />
+            </div>
+
+            {/* Center mascot shifted slightly down so bottom edge hugs top border of card */}
+            <div className="w-24 sm:w-28 translate-y-2 sm:translate-y-2.5">
+              <img
+                src={PEEKING_OTTO_URL}
+                alt="Otto peeking over the card"
+                decoding="async"
+                className="w-full h-auto object-contain block"
+              />
+            </div>
+
+            {/* Right side: Paintbrush + Multiple Easels */}
+            <div className="flex items-end -ml-2 mb-1 rotate-6">
+              <PaintbrushIcon className="w-6 h-6 sm:w-7 sm:h-7 -mr-1.5 mb-0.5 -rotate-12" />
+              <EaselIcon className="w-6 h-6 sm:w-7 sm:h-7" />
+              <EaselIcon className="w-5 h-5 sm:w-6 sm:h-6 -ml-1.5 rotate-12 opacity-90" />
+            </div>
           </div>
 
           {/* Card */}
