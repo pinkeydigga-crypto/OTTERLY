@@ -15,7 +15,7 @@ export default function HomePage() {
   const router = useRouter();
   const [checkingAuth, setCheckingAuth] = useState(true);
 
-  // PREVENT PINCH ZOOM & DOUBLE-TAP ZOOM ON MOBILE
+  // BLOCK PINCH ZOOM & DOUBLE-TAP ZOOM ONLY (PULL-TO-REFRESH REMAINS ENABLED)
   useEffect(() => {
     const preventPinchZoom = (e: TouchEvent) => {
       if (e.touches.length > 1) {
@@ -78,7 +78,7 @@ export default function HomePage() {
 
   if (checkingAuth) {
     return (
-      <div className="h-dvh w-full overflow-hidden bg-[#DBEAFE] flex items-center justify-center">
+      <div className="min-h-dvh w-full overflow-x-clip bg-[#DBEAFE] flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-[#1652F0] border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -90,12 +90,11 @@ export default function HomePage() {
         background:
           'linear-gradient(180deg, #DBEAFE 0%, #EAF2FF 45%, #F8FAFC 100%)',
       }}
-      className="relative selection:bg-[#FFD45A] selection:text-[#0F172A] antialiased flex flex-col justify-between text-[#0F172A] h-dvh w-full max-w-full overflow-hidden overscroll-none touch-pan-y select-none"
+      className="relative selection:bg-[#FFD45A] selection:text-[#0F172A] antialiased flex flex-col justify-between text-[#0F172A] min-h-dvh w-full max-w-full overflow-x-clip select-none"
     >
       <style>{`
         html, body {
-          overflow: hidden !important;
-          overscroll-behavior: none !important;
+          overflow-x: clip !important;
           max-width: 100vw !important;
         }
 
@@ -144,7 +143,7 @@ export default function HomePage() {
 
       {/* Header */}
       <header className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-1 flex justify-center items-center z-10 shrink-0">
-        <div className="relative w-44 h-14 sm:w-52 sm:h-16 flex items-center justify-center">
+        <div className="relative w-[11.5rem] h-[3.75rem] sm:w-52 sm:h-16 flex items-center justify-center">
           <Image
             src={LOGO_URL}
             alt="Otterleo Logo - Best Drawing Learning Website"
@@ -156,11 +155,11 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Main Hero Section: Compact like Image 2 on all phone sizes, card docked flush at bottom */}
-      <main className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-1 pb-0 sm:py-4 flex-1 flex flex-col justify-end gap-5 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center z-10 min-h-0">
-        {/* Left Column: Pulled down close to card so middle never looks empty on tall phones */}
-        <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 text-left w-full px-1.5 sm:px-0 my-auto lg:my-0">
-          <h1 className="font-sans text-[3.1rem] sm:text-7xl font-black text-[#0F172A] leading-[1.04] tracking-tight flex flex-col items-start">
+      {/* Main Hero Section */}
+      <main className="w-full max-w-6xl mx-auto px-3.5 sm:px-6 pt-2 pb-3 sm:py-4 flex-1 flex flex-col justify-center gap-7 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center z-10 min-h-0">
+        {/* Left Column */}
+        <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 text-left w-full px-1.5 sm:px-0">
+          <h1 className="font-sans text-[3.3rem] sm:text-7xl font-black text-[#0F172A] leading-[1.04] tracking-tight flex flex-col items-start">
             <span className="inline-block animate-slide-left-1">Learn.</span>
             <span className="inline-block animate-slide-left-2">Practice.</span>
             <span className="text-[#1652F0] inline-block animate-slide-left-3">
@@ -168,14 +167,14 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="font-sans text-[15px] sm:text-lg text-[#334155] font-extrabold max-w-md leading-snug">
+          <p className="font-sans text-[15.5px] sm:text-lg text-[#334155] font-extrabold max-w-md leading-snug">
             Learn <strong>drawing and sketching</strong> through fun guided
             challenges and <strong>AI sketch feedback</strong>.
           </p>
         </div>
 
-        {/* Right Column: Docked flush to bottom edge on mobile */}
-        <div className="lg:col-span-5 relative w-full max-w-md mx-auto lg:max-w-none pt-[62px] sm:pt-[70px] shrink-0">
+        {/* Right Column */}
+        <div className="lg:col-span-5 relative w-full max-w-lg mx-auto lg:max-w-none pt-[62px] sm:pt-[70px] mb-4 sm:mb-0 shrink-0">
           {/* Peeking Otto Centered Right Above Card Top Border */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-24 sm:w-28 pointer-events-none">
             <img
@@ -186,7 +185,7 @@ export default function HomePage() {
           </div>
 
           {/* Card */}
-          <div className="bg-white rounded-t-[1.85rem] rounded-b-none lg:rounded-[2rem] px-5 pt-5 pb-6 sm:px-7 sm:py-6 border-t border-x lg:border border-blue-200/80 shadow-[0_-8px_30px_rgba(22,82,240,0.08)] lg:shadow-[0_14px_40px_rgba(22,82,240,0.10)] relative z-10 space-y-2.5 sm:space-y-3 w-full">
+          <div className="bg-white rounded-[1.9rem] sm:rounded-[2rem] px-6 py-6 sm:px-7 sm:py-6 border border-blue-200/80 shadow-[0_14px_40px_rgba(22,82,240,0.10)] relative z-10 space-y-3 w-full">
             <Link
               href="/signup"
               className="font-sans block w-full text-center py-3 sm:py-3.5 rounded-2xl font-extrabold text-[15px] sm:text-[17px] text-white tracking-wide transition-transform active:scale-[0.98] active:translate-y-[2px] bg-[#1652F0] hover:bg-[#1447D4] shadow-[0px_4px_0px_#0E37A8] active:shadow-none"
@@ -227,6 +226,9 @@ export default function HomePage() {
           </div>
         </div>
       </main>
+
+      {/* Bottom breathing room */}
+      <div className="h-3 sm:h-5 shrink-0" />
     </div>
   );
 }
