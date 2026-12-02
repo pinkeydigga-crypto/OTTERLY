@@ -209,6 +209,18 @@ export default function SignupPage() {
     }
   };
 
+  // Preload Otto's intro animation & mascot immediately on mount so they display smoothly
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const preloader = new window.Image();
+    preloader.decoding = "async";
+    preloader.src = introGifUrl;
+
+    const mascotPreloader = new window.Image();
+    mascotPreloader.decoding = "async";
+    mascotPreloader.src = mascotUrl;
+  }, [introGifUrl, mascotUrl]);
+
   useEffect(() => {
     if (step === 1 && introDone) return;
 
@@ -717,7 +729,8 @@ export default function SignupPage() {
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden font-sans">
 
       <link rel="preload" href={introGifUrl} as="image" />
-      <img src={introGifUrl} alt="" className="hidden" aria-hidden="true" />
+      <link rel="preload" href={mascotUrl} as="image" />
+      <img src={introGifUrl} alt="" decoding="async" className="hidden" aria-hidden="true" />
 
       <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-blue-100/70 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute top-1/2 -left-20 -translate-y-1/2 w-64 h-64 bg-indigo-100/60 rounded-full blur-2xl pointer-events-none" />
@@ -803,6 +816,7 @@ export default function SignupPage() {
               <img
                 src={introGifUrl}
                 alt="Otto Animation"
+                decoding="async"
                 className="w-full h-full object-contain pointer-events-none select-none"
               />
             </div>
@@ -863,7 +877,7 @@ export default function SignupPage() {
 
             <div className="flex items-center gap-3 my-2 px-1">
               <div className="w-24 h-20 sm:w-28 sm:h-24 drop-shadow-md shrink-0">
-                <img src={mascotUrl} alt="Otto Mascot" className="w-full h-full object-contain scale-110" />
+                <img src={mascotUrl} alt="Otto Mascot" decoding="async" className="w-full h-full object-contain scale-110" />
               </div>
 
               <div className="relative px-4 py-2.5 rounded-2xl text-sm sm:text-base font-black text-[#0F172A] font-sans bg-[#F0F7FF] border-[1.8px] border-[#60A5FA] shadow-sm flex-1">
