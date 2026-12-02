@@ -156,7 +156,7 @@ export default function HomePage() {
       </header>
 
       {/* Main Hero Section */}
-      <main className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-2 pb-0 sm:py-4 flex-1 flex flex-col justify-between lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center z-10 min-h-0">
+      <main className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-2 pb-2 sm:py-4 flex-1 flex flex-col justify-between lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center z-10 min-h-0">
         {/* Left Column */}
         <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 text-left w-full px-1.5 sm:px-0 my-auto lg:my-0">
           <h1 className="font-sans text-[3.3rem] sm:text-7xl font-black text-[#0F172A] leading-[1.04] tracking-tight flex flex-col items-start">
@@ -173,8 +173,8 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* Right Column: Flush against bottom edge on mobile */}
-        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[64px] sm:pt-[70px] mt-auto mb-0 lg:mt-0 shrink-0">
+        {/* Right Column: Card lifted slightly on mobile, wider & roomier with bigger buttons */}
+        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[64px] sm:pt-[70px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
           {/* Peeking Otto Centered Right Above Card Top Border */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-24 sm:w-28 pointer-events-none">
             <img
@@ -185,7 +185,7 @@ export default function HomePage() {
           </div>
 
           {/* Card */}
-          <div className="bg-white rounded-t-[2rem] rounded-b-none lg:rounded-[2rem] px-6 pt-7 pb-7 sm:px-7 sm:py-6 border-t border-x lg:border border-blue-200/80 shadow-[0_-8px_30px_rgba(22,82,240,0.08)] lg:shadow-[0_14px_40px_rgba(22,82,240,0.10)] relative z-10 space-y-3.5 sm:space-y-3 w-full">
+          <div className="bg-white rounded-[2rem] px-6 py-7 sm:px-7 sm:py-6 border border-blue-200/80 shadow-[0_14px_40px_rgba(22,82,240,0.10)] relative z-10 space-y-3.5 sm:space-y-3 w-full">
             <Link
               href="/signup"
               className="font-sans block w-full text-center py-4 sm:py-3.5 rounded-2xl font-extrabold text-base sm:text-[17px] text-white tracking-wide transition-transform active:scale-[0.98] active:translate-y-[2px] bg-[#1652F0] hover:bg-[#1447D4] shadow-[0px_4px_0px_#0E37A8] active:shadow-none"
@@ -226,6 +226,9 @@ export default function HomePage() {
           </div>
         </div>
       </main>
+
+      {/* Bottom breathing room so card sits slightly lifted */}
+      <div className="h-3 sm:h-5 shrink-0" />
     </div>
   );
 }
