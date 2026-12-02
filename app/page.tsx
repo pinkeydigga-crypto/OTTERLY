@@ -156,6 +156,16 @@ export default function HomePage() {
         }
       `}</style>
 
+      {/* Background Line-Art Pattern: Pencil, Palette, Easel & Notebook */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.8]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cg stroke='%233B82F6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='0.24'%3E%3C!-- Pencil --%3E%3Cg transform='translate(26, 26) rotate(-30)'%3E%3Crect x='0' y='6' width='28' height='8' rx='1.5'/%3E%3Cpath d='M28 6l8 4-8 4'/%3E%3Cpath d='M6 6v8'/%3E%3C/g%3E%3C!-- Palette --%3E%3Cg transform='translate(136, 24) rotate(12)'%3E%3Cpath d='M18 2C8.6 2 2 8.8 2 17.5c0 6.2 4.5 10.5 10.2 10.5 2.4 0 4.1 1.6 4.1 3.8 0 2.6 2.1 4.2 4.7 4.2 9.2 0 16-6.8 16-16C37 9.6 28.6 2 18 2z'/%3E%3Ccircle cx='12' cy='13' r='1.6'/%3E%3Ccircle cx='20' cy='10' r='1.6'/%3E%3Ccircle cx='27' cy='15' r='1.6'/%3E%3Ccircle cx='24' cy='23' r='2.2'/%3E%3C/g%3E%3C!-- Easel --%3E%3Cg transform='translate(32, 134) rotate(-8)'%3E%3Crect x='4' y='6' width='24' height='18' rx='2'/%3E%3Cpath d='M16 2v4M2 24h28M9 24l-3 9M23 24l3 9M16 24v8'/%3E%3Cpath d='M9 18l5-5 4 4 3-3 3 4'/%3E%3C/g%3E%3C!-- Notebook --%3E%3Cg transform='translate(142, 136) rotate(10)'%3E%3Crect x='4' y='3' width='24' height='30' rx='3'/%3E%3Cpath d='M9 3v30M2 9h4M2 16h4M2 23h4M13 11h10M13 17h10M13 23h7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundSize: '240px 240px',
+        }}
+      />
+
       {/* Soft Radial Glow Behind Hero */}
       <div
         aria-hidden="true"
@@ -195,9 +205,9 @@ export default function HomePage() {
         </div>
 
         {/* Right Column: Card lifted slightly on mobile, wider & roomier with bigger buttons */}
-        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[66px] sm:pt-[72px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
-          {/* Peeking Otto Centered Right Above Card Top Border */}
-          <div className="absolute top-[12px] sm:top-[14px] left-1/2 -translate-x-1/2 z-20 w-24 sm:w-28 pointer-events-none translate-y-2 sm:translate-y-2.5">
+        <div className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-[64px] sm:pt-[70px] mt-auto mb-5 sm:mb-0 lg:mt-0 shrink-0">
+          {/* Peeking Otto Shifted Slightly Upward */}
+          <div className="absolute top-[4px] sm:top-[6px] left-1/2 -translate-x-1/2 -translate-y-1 sm:-translate-y-1.5 z-20 w-24 sm:w-28 pointer-events-none">
             <img
               src={PEEKING_OTTO_URL}
               alt="Otto peeking over the card"
