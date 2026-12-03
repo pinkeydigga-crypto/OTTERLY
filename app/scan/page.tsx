@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useOfflineGuard } from "@/hooks/useOfflineGuard";
 import LoadingScreen from "@/components/LoadingScreen";
+import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
   ArrowLeft,
   Upload,
@@ -16,6 +17,7 @@ import {
   X,
   LayoutDashboard,
   Swords,
+  HelpCircle,
   Scan,
   Trophy,
   Compass,
@@ -28,7 +30,6 @@ import {
   Star,
   Palette,
   Grid,
-  MoreHorizontal,
 } from "lucide-react";
 
 interface AIAnalysisResult {
@@ -57,26 +58,41 @@ interface Profile {
 function OneTimeGifMascot({ gifUrl, durationMs = 3000 }: { gifUrl: string; durationMs?: number }) {
   const [isFrozen, setIsFrozen] = useState(false);
   const [frozenFrame, setFrozenFrame] = useState<string | null>(null);
+  const [imgFailed, setImgFailed] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    setIsFrozen(false);
+    setFrozenFrame(null);
+    setImgFailed(false);
+
     const timer = setTimeout(() => {
-      if (imgRef.current) {
-        const img = imgRef.current;
+      const img = imgRef.current;
+      if (!img || !img.complete || img.naturalWidth === 0 || img.naturalHeight === 0) {
+        return;
+      }
+
+      try {
         const canvas = document.createElement("canvas");
-        canvas.width = img.naturalWidth || img.width || 300;
-        canvas.height = img.naturalHeight || img.height || 300;
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
         const ctx = canvas.getContext("2d");
         if (ctx) {
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           setFrozenFrame(canvas.toDataURL("image/png"));
           setIsFrozen(true);
         }
+      } catch {
+        // Agar canvas tainted ya freeze na ho paye toh normal GIF chalne do
       }
     }, durationMs);
 
     return () => clearTimeout(timer);
   }, [gifUrl, durationMs]);
+
+  if (imgFailed) {
+    return null;
+  }
 
   if (isFrozen && frozenFrame) {
     return (
@@ -93,7 +109,7 @@ function OneTimeGifMascot({ gifUrl, durationMs = 3000 }: { gifUrl: string; durat
       ref={imgRef}
       src={gifUrl}
       alt="Otto Mascot GIF"
-      crossOrigin="anonymous"
+      onError={() => setImgFailed(true)}
       className="w-full max-w-[280px] sm:max-w-[320px] h-auto object-contain block align-bottom"
     />
   );
@@ -372,6 +388,7 @@ export default function ScanPage() {
     { name: "Practice", path: "/practice", icon: Palette },
     { name: "Grid Maker", path: "/grid-maker", icon: Grid },
     { name: "Challenges", path: "/challenges", icon: Swords },
+    { name: "Quiz", path: "/quiz", icon: HelpCircle },
     { name: "Scan", path: "/scan", active: true, icon: Scan },
     { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
     { name: "Learning Path", path: "/learning-path", icon: Compass },
@@ -379,44 +396,36 @@ export default function ScanPage() {
     { name: "Settings", path: "/settings", icon: Settings },
   ];
 
-  interface MobileGamifiedNavItem {
-    path: string;
-    label: string;
-    iconUrl: string;
-    sizeClass: string;
-    isCustomIcon?: boolean;
-  }
-
-  const mobileGamifiedNav: MobileGamifiedNavItem[] = [
+  const mobileGamifiedNav = [
     {
       path: "/dashboard",
       label: "Home",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[26px] h-[26px]",
     },
     {
       path: "/challenges",
       label: "Challenges",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[26px] h-[26px]",
     },
     {
-      path: "/otto-chat",
-      label: "Otto Chat",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chatnav.png",
-      sizeClass: "w-[26px] h-[26px]"
+      path: "/quiz",
+      label: "Quiz",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
+      sizeClass: "w-[46px] h-[46px] scale-110",
     },
     {
       path: "/scan",
       label: "Scan",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/tools",
@@ -435,7 +444,7 @@ export default function ScanPage() {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F6FAFF] flex flex-col md:flex-row tracking-tight font-sans pb-28 md:pb-0">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F6FAFF] flex flex-col md:flex-row tracking-tight font-sans pb-24 md:pb-0 relative">
       <header className="md:hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -794,10 +803,10 @@ export default function ScanPage() {
                     <Sparkles className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[11px] font-black uppercase text-blue-700 tracking-wider">
-                        Otto's Encouragement
+                        Otto&apos;s Encouragement
                       </p>
                       <p className="text-xs font-extrabold text-slate-800 leading-relaxed mt-0.5 relative z-10">
-                        "{analysis.motivationalFeedback}"
+                        &ldquo;{analysis.motivationalFeedback}&rdquo;
                       </p>
                     </div>
                   </div>
@@ -856,6 +865,8 @@ export default function ScanPage() {
         </div>
       </main>
 
+      <FloatingChatBubble />
+
       {!isMobileSidebarOpen && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
@@ -871,20 +882,19 @@ export default function ScanPage() {
                     aria-label={item.label}
                     className="group relative w-full h-full flex flex-col items-center justify-center focus:outline-none select-none cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-150 pointer-events-auto"
                   >
-                    <div className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
-                      isActive ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]" : "w-[38px] h-[38px]"
-                    }`}>
+                    <div
+                      className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
+                        isActive
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]"
+                          : "w-[38px] h-[38px]"
+                      }`}
+                    >
                       <div className="relative flex items-center justify-center w-full h-full">
-                        {item.isCustomIcon ? (
-                          <MoreHorizontal className="w-6 h-6 text-slate-700 drop-shadow-sm select-none" />
-                        ) : (
-                          <img
-                            alt={item.label}
-                            className={`${item.sizeClass} object-contain drop-shadow-sm select-none`}
-                            src={item.iconUrl}
-                            crossOrigin="anonymous"
-                          />
-                        )}
+                        <img
+                          alt={item.label}
+                          className={`${item.sizeClass} object-contain rounded-lg drop-shadow-sm select-none`}
+                          src={item.iconUrl}
+                        />
                       </div>
                     </div>
                   </Link>

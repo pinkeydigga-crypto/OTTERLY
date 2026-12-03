@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
   ArrowLeft, CheckCircle2, LayoutDashboard,
   Swords, Scan, Trophy, Compass, User, Settings, PanelLeft, X, ChevronRight,
@@ -14,6 +15,9 @@ import { useOfflineGuard } from "@/hooks/useOfflineGuard";
 import LoadingScreen from "@/components/LoadingScreen";
 
 const MAX_CHALLENGE_XP = 200;
+
+const QUIZ_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png";
 
 declare global {
   interface Window {
@@ -48,7 +52,6 @@ function TypewriterText({ text, speed = 50 }: { text: string; speed?: number }) 
 }
 
 const CARD_CROSS_CONFETTI = [
-  // Left side outside card -> across card at card cross height
   { side: "left", top: "28%", tx: "58px", ty: "-18px", rot: "145deg", color: "#2563EB", delay: "0ms" },
   { side: "left", top: "36%", tx: "84px", ty: "-8px", rot: "-125deg", color: "#F59E0B", delay: "20ms" },
   { side: "left", top: "44%", tx: "110px", ty: "6px", rot: "160deg", color: "#10B981", delay: "10ms" },
@@ -57,8 +60,6 @@ const CARD_CROSS_CONFETTI = [
   { side: "left", top: "32%", tx: "126px", ty: "-12px", rot: "-155deg", color: "#F97316", delay: "30ms" },
   { side: "left", top: "48%", tx: "142px", ty: "10px", rot: "135deg", color: "#06B6D4", delay: "25ms" },
   { side: "left", top: "66%", tx: "68px", ty: "32px", rot: "-110deg", color: "#EF4444", delay: "40ms" },
-
-  // Right side outside card -> across card at card cross height
   { side: "right", top: "28%", tx: "-58px", ty: "-18px", rot: "-145deg", color: "#F59E0B", delay: "10ms" },
   { side: "right", top: "36%", tx: "-84px", ty: "-8px", rot: "125deg", color: "#2563EB", delay: "25ms" },
   { side: "right", top: "44%", tx: "-110px", ty: "6px", rot: "-160deg", color: "#EC4899", delay: "15ms" },
@@ -1251,7 +1252,6 @@ export default function ChallengesPage() {
   const [activeChallengeId, setActiveChallengeId] = useState<string>("parrot-drawing-beginner");
   const [currentStep, setCurrentStep] = useState<number>(0);
 
-  // Per-challenge Ghost Mode map + info tooltip state (kept in same pill row so card height stays compact)
   const [ghostModeByChallenge, setGhostModeByChallenge] = useState<Record<string, boolean>>({});
   const [openGhostInfoId, setOpenGhostInfoId] = useState<string | null>(null);
 
@@ -1751,31 +1751,31 @@ export default function ChallengesPage() {
       path: "/dashboard",
       label: "Home",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[26px] h-[26px]",
     },
     {
       path: "/challenges",
       label: "Challenges",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[26px] h-[26px]",
     },
     {
-      path: "/otto-chat",
-      label: "Otto Chat",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chatnav.png",
-      sizeClass: "w-[26px] h-[26px]"
+      path: "/quiz",
+      label: "Quiz",
+      iconUrl: QUIZ_NAV_ICON_URL,
+      sizeClass: "w-[46px] h-[46px] scale-110",
     },
     {
       path: "/scan",
       label: "Scan",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/tools",
@@ -1917,7 +1917,6 @@ export default function ChallengesPage() {
             alt="Otterleo Logo"
             width={120}
             height={48}
-            style={{ width: 'auto', height: 'auto' }}
             className="h-10 w-auto object-contain"
             priority
           />
@@ -1939,7 +1938,6 @@ export default function ChallengesPage() {
                   alt="Otterleo Logo"
                   width={120}
                   height={48}
-                  style={{ width: 'auto', height: 'auto' }}
                   className="h-10 w-auto object-contain"
                 />
                 <button
@@ -1987,7 +1985,6 @@ export default function ChallengesPage() {
               alt="Otterleo Logo"
               width={160}
               height={64}
-              style={{ width: 'auto', height: 'auto' }}
               className="h-12 w-auto object-contain"
               priority
             />
@@ -2362,6 +2359,8 @@ export default function ChallengesPage() {
 
       </main>
 
+      <FloatingChatBubble />
+
       {!isMobileSidebarOpen && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
@@ -2377,9 +2376,13 @@ export default function ChallengesPage() {
                     aria-label={item.label}
                     className="group relative w-full h-full flex flex-col items-center justify-center focus:outline-none select-none cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-150 pointer-events-auto"
                   >
-                    <div className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
-                      isActive ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]" : "w-[38px] h-[38px]"
-                    }`}>
+                    <div
+                      className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
+                        isActive
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]"
+                          : "w-[38px] h-[38px]"
+                      }`}
+                    >
                       <div className="relative flex items-center justify-center w-full h-full">
                         <img
                           alt={item.label}

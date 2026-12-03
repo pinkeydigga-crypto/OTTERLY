@@ -10,6 +10,7 @@ import LoadingScreen from "@/components/LoadingScreen";
 import XpWheel from "@/components/xpwheel";
 import DashboardTour from "@/components/DashboardTour";
 import ConfettiBurst from "@/components/ConfettiBurst";
+import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
   LayoutDashboard,
   Swords,
@@ -28,6 +29,8 @@ import {
   X,
   Grid,
   Lightbulb,
+  HelpCircle,
+  MessageCircle,
 } from "lucide-react";
 
 interface Profile {
@@ -41,8 +44,11 @@ interface Profile {
   created_at?: string;
 }
 
-const CHAT_NAV_ICON_URL =
-  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chatnav.png";
+const QUIZ_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png";
+
+const OTTO_CHAT_CARD_IMAGE_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chat.jpeg";
 
 const PRACTICE_CARD_IMAGE_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/DRAW%20OTTO.png";
@@ -195,7 +201,6 @@ export default function DashboardPage() {
     [computeExactRank]
   );
 
-  // Day 1: only tour (no Day 1 popup). Day 2+: popup once per day; no tour.
   const applyOnboardingOrStreakState = useCallback((activeProfile: Profile, todayStr: string) => {
     if (typeof window === "undefined") return;
 
@@ -403,7 +408,6 @@ export default function DashboardPage() {
     [router, isOffline, computeExactRank, applyOnboardingOrStreakState]
   );
 
-  // Always refresh fresh profile data when mounting or returning to Dashboard
   useEffect(() => {
     try {
       sessionStorage.removeItem(DASHBOARD_CACHE_KEY);
@@ -567,8 +571,8 @@ export default function DashboardPage() {
   const navItems = [
     { name: "Dashboard", path: "/dashboard", active: true, icon: LayoutDashboard },
     { name: "Tools", path: "/tools", icon: Sparkles },
-    { name: "Otto Chat", path: "/otto-chat", customIconUrl: CHAT_NAV_ICON_URL },
     { name: "Challenges", path: "/challenges", icon: Swords },
+    { name: "Quiz", path: "/quiz", icon: HelpCircle },
     { name: "Scan", path: "/scan", icon: Scan },
     { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
     { name: "Learning Path", path: "/learning-path", icon: Compass },
@@ -592,11 +596,11 @@ export default function DashboardPage() {
       sizeClass: "w-[26px] h-[26px]",
     },
     {
-      tourId: "nav-tour-otto-chat",
-      path: "/otto-chat",
-      label: "Otto Chat",
-      iconUrl: CHAT_NAV_ICON_URL,
-      sizeClass: "w-[26px] h-[26px]",
+      tourId: "nav-tour-quiz",
+      path: "/quiz",
+      label: "Quiz",
+      iconUrl: QUIZ_NAV_ICON_URL,
+      sizeClass: "w-[46px] h-[46px] scale-110",
     },
     {
       tourId: "nav-tour-scan",
@@ -753,15 +757,7 @@ export default function DashboardPage() {
                           : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
                       }`}
                     >
-                      {item.customIconUrl ? (
-                        <img
-                          src={item.customIconUrl}
-                          alt={item.name}
-                          className="w-5 h-5 object-contain shrink-0"
-                        />
-                      ) : (
-                        Icon && <Icon className="w-5 h-5 shrink-0" />
-                      )}
+                      <Icon className="w-5 h-5 shrink-0" />
                       <span>{item.name}</span>
                     </Link>
                   );
@@ -811,15 +807,7 @@ export default function DashboardPage() {
                       : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
                   }`}
                 >
-                  {item.customIconUrl ? (
-                    <img
-                      src={item.customIconUrl}
-                      alt={item.name}
-                      className="w-5 h-5 object-contain shrink-0"
-                    />
-                  ) : (
-                    Icon && <Icon className="w-5 h-5 shrink-0" />
-                  )}
+                  <Icon className="w-5 h-5 shrink-0" />
                   <span>{item.name}</span>
                 </Link>
               );
@@ -958,6 +946,34 @@ export default function DashboardPage() {
             />
           </div>
 
+          <div className="bg-white border-2 border-slate-200/90 text-slate-900 pt-6 px-6 pb-0 sm:pt-8 sm:px-9 sm:pb-0 rounded-[2.5rem] shadow-md relative overflow-hidden flex flex-row items-end justify-between gap-4">
+            <div className="space-y-3 max-w-[60%] sm:max-w-lg z-10 pb-6 sm:pb-9">
+              <h3 className="text-xl sm:text-3xl font-black leading-tight text-[#0F172A]">
+                Chat with Otto
+              </h3>
+              <p className="text-xs sm:text-sm font-semibold text-slate-600 leading-relaxed">
+                Ask Otto for drawing tips, shading help, proportions advice, and instant creative guidance anytime!
+              </p>
+              <div className="pt-1">
+                <Link
+                  href="/otto-chat"
+                  onClick={triggerHaptic}
+                  className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider border-b-4 border-blue-800 hover:bg-blue-700 active:border-b-0 active:translate-y-1 transition-all shadow-md"
+                >
+                  <span>Chat</span>
+                  <MessageCircle className="w-4 h-4 stroke-[2.5]" />
+                </Link>
+              </div>
+            </div>
+            <div className="w-28 h-32 sm:w-40 sm:h-44 shrink-0 z-10 flex items-end justify-end overflow-hidden select-none pointer-events-none">
+              <img
+                src={OTTO_CHAT_CARD_IMAGE_URL}
+                alt="Chat with Otto"
+                className="w-full h-full object-contain object-bottom block"
+              />
+            </div>
+          </div>
+
           <div className="bg-[#F0F6FF] border-2 border-blue-200/80 text-slate-900 p-6 sm:p-9 rounded-[2.5rem] shadow-md relative overflow-hidden flex flex-row items-center justify-between gap-4">
             <div className="space-y-3 max-w-[62%] sm:max-w-lg z-10">
               <h3 className="text-xl sm:text-3xl font-black leading-tight text-[#0F172A]">
@@ -1033,6 +1049,26 @@ export default function DashboardPage() {
         </section>
       </main>
 
+      <DashboardTour
+        isOpen={showNavTour}
+        onFinish={() => {
+          if (typeof window !== "undefined") {
+            localStorage.setItem(NAV_TOUR_STORAGE_KEY, "true");
+          }
+          setShowNavTour(false);
+          if ((Number(profile?.streak) || 1) <= 1) {
+            setShowConfetti(true);
+          }
+        }}
+      />
+
+      <ConfettiBurst
+        trigger={showConfetti}
+        onComplete={() => setShowConfetti(false)}
+      />
+
+      <FloatingChatBubble />
+
       {!showStreakPopup && !isMobileSidebarOpen && (
         <div
           className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden ${
@@ -1079,24 +1115,6 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
-
-      <DashboardTour
-        isOpen={showNavTour}
-        onFinish={() => {
-          if (typeof window !== "undefined") {
-            localStorage.setItem(NAV_TOUR_STORAGE_KEY, "true");
-          }
-          setShowNavTour(false);
-          if ((Number(profile?.streak) || 1) <= 1) {
-            setShowConfetti(true);
-          }
-        }}
-      />
-
-      <ConfettiBurst
-        trigger={showConfetti}
-        onComplete={() => setShowConfetti(false)}
-      />
     </div>
   );
 }

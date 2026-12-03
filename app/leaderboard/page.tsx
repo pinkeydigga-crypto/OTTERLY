@@ -5,11 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowLeft, Share2, X, LayoutDashboard,
-  Swords, Scan, Trophy, Compass, User, Settings, Flame, PanelLeft,
+  Swords, HelpCircle, Scan, Trophy, Compass, User, Settings, Flame, PanelLeft,
   Palette, Grid, ShieldAlert, Sparkles
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import LoadingScreen from "@/components/LoadingScreen";
+import FloatingChatBubble from "@/components/FloatingChatBubble";
 import { useOfflineGuard } from "@/hooks/useOfflineGuard";
 
 interface ProfileUser {
@@ -297,6 +298,7 @@ export default function LeaderboardPage() {
     { name: "Practice", path: "/practice", icon: Palette },
     { name: "Grid Maker", path: "/grid-maker", icon: Grid },
     { name: "Challenges", path: "/challenges", icon: Swords },
+    { name: "Quiz", path: "/quiz", icon: HelpCircle },
     { name: "Scan", path: "/scan", icon: Scan },
     { name: "Leaderboard", path: "/leaderboard", active: true, icon: Trophy },
     { name: "Learning Path", path: "/learning-path", icon: Compass },
@@ -309,31 +311,31 @@ export default function LeaderboardPage() {
       path: "/dashboard",
       label: "Home",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[26px] h-[26px]",
     },
     {
       path: "/challenges",
       label: "Challenges",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[26px] h-[26px]",
     },
     {
-      path: "/otto-chat",
-      label: "Otto Chat",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chatnav.png",
-      sizeClass: "w-[26px] h-[26px]"
+      path: "/quiz",
+      label: "Quiz",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
+      sizeClass: "w-[46px] h-[46px] scale-110",
     },
     {
       path: "/scan",
       label: "Scan",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/tools",
@@ -384,7 +386,7 @@ export default function LeaderboardPage() {
   const modalRank = currentUser?.rank ?? 0;
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F6FAFF] flex flex-col md:flex-row tracking-tight font-sans pb-28 md:pb-0">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F6FAFF] flex flex-col md:flex-row tracking-tight font-sans pb-24 md:pb-0 relative">
       <style jsx global>{`
         @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700;800&family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
         .font-badge {
@@ -805,6 +807,8 @@ export default function LeaderboardPage() {
         </div>
       </main>
 
+      <FloatingChatBubble />
+
       {!isMobileSidebarOpen && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
@@ -820,9 +824,13 @@ export default function LeaderboardPage() {
                     aria-label={item.label}
                     className="group relative w-full h-full flex flex-col items-center justify-center focus:outline-none select-none cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-150 pointer-events-auto"
                   >
-                    <div className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
-                      isActive ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]" : "w-[38px] h-[38px]"
-                    }`}>
+                    <div
+                      className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
+                        isActive
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]"
+                          : "w-[38px] h-[38px]"
+                      }`}
+                    >
                       <div className="relative flex items-center justify-center w-full h-full">
                         <img
                           alt={item.label}

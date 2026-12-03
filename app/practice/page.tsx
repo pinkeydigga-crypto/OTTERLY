@@ -193,6 +193,7 @@ export default function PracticePage() {
     { name: "Tools", path: "/tools", icon: Sparkles },
     { name: "Otto Chat", path: "/otto-chat", customIconUrl: CHAT_NAV_ICON_URL },
     { name: "Challenges", path: "/challenges", icon: Swords },
+    { name: "Quiz", path: "/quiz", icon: HelpCircle },
     { name: "Scan", path: "/scan", icon: Scan },
     { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
     { name: "Learning Path", path: "/learning-path", icon: Compass },
@@ -201,6 +202,43 @@ export default function PracticePage() {
   ];
 
   const mobileGamifiedNav = [
+    {
+      path: "/dashboard",
+      label: "Home",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
+      sizeClass: "w-[26px] h-[26px]",
+    },
+    {
+      path: "/challenges",
+      label: "Challenges",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
+      sizeClass: "w-[26px] h-[26px]",
+    },
+    {
+      path: "/quiz",
+      label: "Quiz",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
+      sizeClass: "w-[46px] h-[46px] scale-110",
+    },
+    {
+      path: "/scan",
+      label: "Scan",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
+      sizeClass: "w-[30px] h-[30px]",
+    },
+    {
+      path: "/leaderboard",
+      label: "Leaderboard",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
+      sizeClass: "w-[30px] h-[30px]",
+    },
+    {
+      path: "/tools",
+      label: "Tools",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
+      sizeClass: "w-[26px] h-[26px]",
+    },
+  ];
     {
       path: "/dashboard",
       label: "Home",
@@ -483,6 +521,41 @@ export default function PracticePage() {
 
       {!isMobileSidebarOpen && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
+          <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
+            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
+              {mobileGamifiedNav.map((item) => {
+                const isActive = item.path === "/scan"; // <-- yahan apna current route daal lena
+
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.path}
+                    onClick={triggerHaptic}
+                    aria-label={item.label}
+                    className="group relative w-full h-full flex flex-col items-center justify-center focus:outline-none select-none cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-150 pointer-events-auto"
+                  >
+                    <div
+                      className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
+                        isActive
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]"
+                          : "w-[38px] h-[38px]"
+                      }`}
+                    >
+                      <div className="relative flex items-center justify-center w-full h-full">
+                        <img
+                          alt={item.label}
+                          className={`${item.sizeClass} object-contain rounded-lg drop-shadow-sm select-none`}
+                          src={item.iconUrl}
+                        />
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+      )}
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
             <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
               {mobileGamifiedNav.map((item) => {

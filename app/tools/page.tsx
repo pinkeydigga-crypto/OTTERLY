@@ -7,6 +7,7 @@ import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import { useOfflineGuard } from "@/hooks/useOfflineGuard";
 import LoadingScreen from "@/components/LoadingScreen";
+import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
   LayoutDashboard,
   Swords,
@@ -21,7 +22,8 @@ import {
   PanelLeft,
   ChevronRight,
   MoreHorizontal,
-  X
+  X,
+  HelpCircle,
 } from "lucide-react";
 
 interface Profile {
@@ -103,6 +105,7 @@ export default function ToolsPage() {
     { name: "Practice", path: "/practice", icon: Palette },
     { name: "Grid Maker", path: "/grid-maker", icon: Grid },
     { name: "Challenges", path: "/challenges", icon: Swords },
+    { name: "Quiz", path: "/quiz", icon: HelpCircle },
     { name: "Scan", path: "/scan", icon: Scan },
     { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
     { name: "Learning Path", path: "/learning-path", icon: Compass },
@@ -121,37 +124,37 @@ export default function ToolsPage() {
       path: "/dashboard",
       label: "Home",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[32px] h-[32px]"
     },
     {
       path: "/challenges",
       label: "Challenges",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]"
+      sizeClass: "w-[32px] h-[32px]"
     },
     {
-      path: "/otto-chat",
-      label: "Otto Chat",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chatnav.png",
-      sizeClass: "w-[26px] h-[26px]"
+      path: "/quiz",
+      label: "Quiz",
+      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
+      sizeClass: "w-[32px] h-[32px]"
     },
     {
       path: "/scan",
       label: "Scan",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[36px] h-[36px]"
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
-      sizeClass: "w-[30px] h-[30px]"
+      sizeClass: "w-[36px] h-[36px]"
     },
     {
       path: "/tools",
       label: "Tools",
       iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
-      sizeClass: "w-[26px] h-[26px]",
+      sizeClass: "w-[32px] h-[32px]",
       isCustomIcon: false
     }
   ];
@@ -377,10 +380,12 @@ export default function ToolsPage() {
         </p>
       </main>
 
+      <FloatingChatBubble />
+
       {!isMobileSidebarOpen && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[430px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
-            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
+            <nav className="w-full max-w-md mx-auto h-[62px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
               {mobileGamifiedNav.map((item) => {
                 const isActive = item.path === "/tools";
 
@@ -394,7 +399,7 @@ export default function ToolsPage() {
                   >
                     <div
                       className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
-                        isActive ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]" : "w-[38px] h-[38px]"
+                        isActive ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[52px] h-[42px]" : "w-[44px] h-[44px]"
                       }`}
                     >
                       <div className="relative flex items-center justify-center w-full h-full">
