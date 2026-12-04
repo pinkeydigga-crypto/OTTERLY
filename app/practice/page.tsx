@@ -4,10 +4,22 @@ import React, { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import PracticeCanvas from "@/components/PracticeCanvas";
-import { 
-  Download, RotateCcw, LayoutDashboard,
-  Swords, Scan, Trophy, Compass, User, Settings, PanelLeft,
-  X, ShieldAlert, AlertCircle, Sparkles, MoreHorizontal
+import {
+  Download,
+  RotateCcw,
+  LayoutDashboard,
+  Swords,
+  Scan,
+  Trophy,
+  Compass,
+  User,
+  Settings,
+  PanelLeft,
+  X,
+  ShieldAlert,
+  AlertCircle,
+  Sparkles,
+  HelpCircle,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -32,12 +44,14 @@ export default function PracticePage() {
   const [loading, setLoading] = useState(true);
   const [isVerified, setIsVerified] = useState<boolean | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  
+
   const [rateLimitError, setRateLimitError] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState<number>(0);
 
-  const logoUrl = "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/LOGO.png";
-  const mascotImageUrl = "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/DRAW%20OTTO.png";
+  const logoUrl =
+    "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/LOGO.png";
+  const mascotImageUrl =
+    "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/DRAW%20OTTO.png";
 
   const triggerHaptic = () => {
     if (typeof window !== "undefined" && "vibrate" in navigator) {
@@ -58,7 +72,9 @@ export default function PracticePage() {
     setLoading(true);
 
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       const user = session?.user || (await supabase.auth.getUser()).data.user;
 
       if (!user) {
@@ -125,8 +141,11 @@ export default function PracticePage() {
           mins > 0 ? `${mins}m ` : ""
         }${secs}s wait karke try karein.`
       );
-      
-      localStorage.setItem("practice_downloads_log", JSON.stringify(validTimestamps));
+
+      localStorage.setItem(
+        "practice_downloads_log",
+        JSON.stringify(validTimestamps)
+      );
       return;
     }
 
@@ -161,12 +180,14 @@ export default function PracticePage() {
         setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
 
         const updatedDownloads = [...validTimestamps, now];
-        localStorage.setItem("practice_downloads_log", JSON.stringify(updatedDownloads));
+        localStorage.setItem(
+          "practice_downloads_log",
+          JSON.stringify(updatedDownloads)
+        );
 
         setCooldown(10);
         setIsSaving(false);
       }, "image/png");
-
     } catch (error: unknown) {
       console.error("Failed to save drawing:", error);
       alert("Drawing save karne me error aaya.");
@@ -205,74 +226,43 @@ export default function PracticePage() {
     {
       path: "/dashboard",
       label: "Home",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
+      iconUrl:
+        "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
       sizeClass: "w-[26px] h-[26px]",
     },
     {
       path: "/challenges",
       label: "Challenges",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
+      iconUrl:
+        "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
       sizeClass: "w-[26px] h-[26px]",
     },
     {
       path: "/quiz",
       label: "Quiz",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
+      iconUrl:
+        "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
       sizeClass: "w-[46px] h-[46px] scale-110",
     },
     {
       path: "/scan",
       label: "Scan",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
+      iconUrl:
+        "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
+      iconUrl:
+        "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/tools",
       label: "Tools",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
-      sizeClass: "w-[26px] h-[26px]",
-    },
-  ];
-    {
-      path: "/dashboard",
-      label: "Home",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]"
-    },
-    {
-      path: "/challenges",
-      label: "Challenges",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]"
-    },
-    {
-      path: "/otto-chat",
-      label: "Otto Chat",
-      iconUrl: CHAT_NAV_ICON_URL,
-      sizeClass: "w-[26px] h-[26px]"
-    },
-    {
-      path: "/scan",
-      label: "Scan",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
-      sizeClass: "w-[30px] h-[30px]"
-    },
-    {
-      path: "/leaderboard",
-      label: "Leaderboard",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
-      sizeClass: "w-[30px] h-[30px]"
-    },
-   {
-      path: "/tools",
-      label: "Tools",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
+      iconUrl:
+        "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
       sizeClass: "w-[26px] h-[26px]",
     },
   ];
@@ -317,7 +307,6 @@ export default function PracticePage() {
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F6FAFF] flex flex-col md:flex-row tracking-tight font-sans pb-28 md:pb-0">
-
       <header className="md:hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -459,7 +448,6 @@ export default function PracticePage() {
       </aside>
 
       <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-5xl mx-auto w-full space-y-6">
-
         <div className="bg-white p-6 sm:p-8 rounded-[2.5rem] border-2 border-slate-100 shadow-xs">
           <div className="w-full flex flex-row items-center justify-between gap-4">
             <div className="text-left flex-1 space-y-1">
@@ -488,7 +476,10 @@ export default function PracticePage() {
           </div>
         )}
 
-        <div ref={containerRef} className="w-full bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-xs overflow-hidden p-2 sm:p-4">
+        <div
+          ref={containerRef}
+          className="w-full bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-xs overflow-hidden p-2 sm:p-4"
+        >
           <PracticeCanvas />
         </div>
 
@@ -516,7 +507,6 @@ export default function PracticePage() {
               : "Download"}
           </button>
         </div>
-
       </main>
 
       {!isMobileSidebarOpen && (
@@ -524,7 +514,7 @@ export default function PracticePage() {
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
             <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
               {mobileGamifiedNav.map((item) => {
-                const isActive = item.path === "/scan"; // <-- yahan apna current route daal lena
+                const isActive = item.path === "/practice";
 
                 return (
                   <Link
@@ -556,38 +546,6 @@ export default function PracticePage() {
           </div>
         </div>
       )}
-          <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
-            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
-              {mobileGamifiedNav.map((item) => {
-                const isActive = item.path === "/practice";
-
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.path}
-                    onClick={triggerHaptic}
-                    aria-label={item.label}
-                    className="group relative w-full h-full flex flex-col items-center justify-center focus:outline-none select-none cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-150 pointer-events-auto"
-                  >
-                    <div className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
-                      isActive ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]" : "w-[38px] h-[38px]"
-                    }`}>
-                      <div className="relative flex items-center justify-center w-full h-full">
-                        <img
-                          alt={item.label}
-                          className={`${item.sizeClass} object-contain rounded-lg drop-shadow-sm select-none`}
-                          src={item.iconUrl}
-                        />
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-        </div>
-      )}
-
     </div>
   );
 }
