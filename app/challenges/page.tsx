@@ -7,7 +7,7 @@ import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
   ArrowLeft, CheckCircle2, LayoutDashboard,
   Swords, Scan, Trophy, Compass, User, Settings, PanelLeft, X, ChevronRight,
-  Sparkles, Check, ShieldAlert, Palette, Grid, Zap, RefreshCw, Star, Volume2, VolumeX, Info, Ghost
+  Sparkles, Check, ShieldAlert, Palette, Grid, Zap, RefreshCw, Star, Volume2, VolumeX, Info, Ghost, Lightbulb
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { updateActivityStreak } from "@/lib/streak";
@@ -140,6 +140,68 @@ interface LocalChallenge {
   previewImage: string;
   steps: TutorialStep[];
 }
+
+type DifficultyLevel = "beginner" | "intermediate" | "advanced";
+
+interface LevelCardTheme {
+  cardBg: string;
+  border: string;
+  divider: string;
+  shadow: string;
+  previewBox: string;
+  pillBg: string;
+  pillText: string;
+  pillBorder: string;
+  tipBox: string;
+  tipLabel: string;
+  mutedBtn: string;
+  mutedBtnHover: string;
+}
+
+const LEVEL_CARD_THEMES: Record<DifficultyLevel, LevelCardTheme> = {
+  beginner: {
+    cardBg: "bg-[#FFF5D9]",
+    border: "border-[#F3DFAD]",
+    divider: "border-[#F3DFAD]/85",
+    shadow: "shadow-[0_8px_24px_rgba(180,130,50,0.08)]",
+    previewBox: "bg-[#FFFDF7] border-[#F3DFAD]/90",
+    pillBg: "bg-[#FFFDF7]",
+    pillText: "text-[#B45309]",
+    pillBorder: "border-[#F3DFAD]",
+    tipBox: "bg-[#FFFDF7] border-[#F3DFAD]",
+    tipLabel: "text-[#D97706]",
+    mutedBtn: "bg-[#F6E9C6]",
+    mutedBtnHover: "hover:bg-[#EFE0B5]",
+  },
+  intermediate: {
+    cardBg: "bg-[#EAF3FF]",
+    border: "border-[#C9DFFA]",
+    divider: "border-[#C9DFFA]/85",
+    shadow: "shadow-[0_8px_24px_rgba(37,99,235,0.08)]",
+    previewBox: "bg-[#F7FAFF] border-[#C9DFFA]/90",
+    pillBg: "bg-[#F7FAFF]",
+    pillText: "text-[#1D4ED8]",
+    pillBorder: "border-[#C9DFFA]",
+    tipBox: "bg-[#F7FAFF] border-[#C9DFFA]",
+    tipLabel: "text-[#2563EB]",
+    mutedBtn: "bg-[#D9E8FC]",
+    mutedBtnHover: "hover:bg-[#C8DDF9]",
+  },
+  advanced: {
+    cardBg: "bg-[#F0EDFF]",
+    border: "border-[#D5CEFA]",
+    divider: "border-[#D5CEFA]/85",
+    shadow: "shadow-[0_8px_24px_rgba(124,58,237,0.08)]",
+    previewBox: "bg-[#FAF9FF] border-[#D5CEFA]/90",
+    pillBg: "bg-[#FAF9FF]",
+    pillText: "text-[#6D28D9]",
+    pillBorder: "border-[#D5CEFA]",
+    tipBox: "bg-[#FAF9FF] border-[#D5CEFA]",
+    tipLabel: "text-[#7C3AED]",
+    mutedBtn: "bg-[#E2DCFC]",
+    mutedBtnHover: "hover:bg-[#D5CCF9]",
+  },
+};
 
 const PARROT_STEPS: TutorialStep[] = [
   {
@@ -1259,7 +1321,7 @@ export default function ChallengesPage() {
 
   const [showClaimModal, setShowClaimModal] = useState<boolean>(false);
   const [claimBurstKey, setClaimBurstKey] = useState<number>(0);
-  const [selectedDifficulty, setSelectedDifficulty] = useState<"beginner" | "intermediate" | "advanced">("beginner");
+  const [selectedDifficulty, setSelectedDifficulty] = useState<DifficultyLevel>("beginner");
   const [showLevelModal, setShowLevelModal] = useState<boolean>(false);
 
   const logoUrl = "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/LOGO.png";
@@ -1505,7 +1567,7 @@ export default function ChallengesPage() {
     });
   }, [claimMascotUrl]);
 
-  const handleSelectLevel = (level: "beginner" | "intermediate" | "advanced") => {
+  const handleSelectLevel = (level: DifficultyLevel) => {
     triggerHaptic();
     setSelectedDifficulty(level);
     setShowLevelModal(false);
@@ -1548,7 +1610,7 @@ export default function ChallengesPage() {
         .maybeSingle();
 
       if (profile?.skill_level) {
-        const fetchedLevel = String(profile.skill_level).toLowerCase() as "beginner" | "intermediate" | "advanced";
+        const fetchedLevel = String(profile.skill_level).toLowerCase() as DifficultyLevel;
         if (["beginner", "intermediate", "advanced"].includes(fetchedLevel)) {
           setSelectedDifficulty(fetchedLevel);
         }
@@ -1724,6 +1786,7 @@ export default function ChallengesPage() {
   );
 
   const currentChallenge = LOCAL_CHALLENGES.find(c => c.id === activeChallengeId) || LOCAL_CHALLENGES[0];
+  const activeTheme = LEVEL_CARD_THEMES[currentChallenge.difficulty] || LEVEL_CARD_THEMES.beginner;
   const activeStepList = currentChallenge.steps;
   const isCurrentDone = completedChallenges.includes(currentChallenge.id);
   const isLastStep = currentStep === activeStepList.length - 1;
@@ -1886,7 +1949,7 @@ export default function ChallengesPage() {
                 ].map((item) => (
                   <button
                     key={item.level}
-                    onClick={() => handleSelectLevel(item.level as "beginner" | "intermediate" | "advanced")}
+                    onClick={() => handleSelectLevel(item.level as DifficultyLevel)}
                     className="px-5 py-3 rounded-full border border-slate-200 bg-white hover:bg-blue-600 hover:text-white hover:border-blue-600 text-slate-700 font-bold text-sm transition-all shadow-2xs hover:shadow-md active:scale-95 cursor-pointer"
                   >
                     {item.label}
@@ -2055,7 +2118,7 @@ export default function ChallengesPage() {
 
             <div className="space-y-5">
               {filteredChallenges.length === 0 ? (
-                <div className="bg-[#DCEBFE] rounded-[2rem] p-8 border border-blue-200/80 text-center space-y-2">
+                <div className={`${LEVEL_CARD_THEMES[selectedDifficulty].cardBg} rounded-[2rem] p-8 border ${LEVEL_CARD_THEMES[selectedDifficulty].border} text-center space-y-2`}>
                   <p className="text-sm font-black text-slate-700">No challenges available for this level yet.</p>
                   <p className="text-xs font-bold text-slate-500">Try changing your level to explore more challenges!</p>
                 </div>
@@ -2064,16 +2127,17 @@ export default function ChallengesPage() {
                   const isDone = completedChallenges.includes(challenge.id);
                   const isGhostOn = Boolean(ghostModeByChallenge[challenge.id]);
                   const isInfoOpen = openGhostInfoId === challenge.id;
+                  const theme = LEVEL_CARD_THEMES[challenge.difficulty] || LEVEL_CARD_THEMES.beginner;
 
                   return (
                     <div
                       key={challenge.id}
-                      className="relative rounded-[2rem] border border-blue-200/80 shadow-[0_8px_24px_rgba(37,99,235,0.08)] bg-white flex flex-col"
+                      className={`relative rounded-[2rem] border ${theme.border} ${theme.shadow} ${theme.cardBg} flex flex-col`}
                     >
                       {isInfoOpen && (
                         <div className="absolute right-4 bottom-24 z-40 w-64 bg-slate-900 text-white rounded-2xl p-3 shadow-xl border border-slate-700/80 text-[11px] leading-snug space-y-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-black text-blue-300 flex items-center gap-1">
+                            <span className="font-black text-amber-300 flex items-center gap-1">
                               <Ghost className="w-3.5 h-3.5" /> Ghost Mode
                             </span>
                             <button
@@ -2091,18 +2155,18 @@ export default function ChallengesPage() {
                         </div>
                       )}
 
-                      <div className="relative bg-white px-5 pt-5 pb-4 overflow-hidden rounded-t-[2rem]">
+                      <div className={`relative ${theme.cardBg} px-5 pt-5 pb-4 overflow-hidden rounded-t-[2rem]`}>
                         <div
                           style={{ animationDelay: "1s", animationDuration: "4s" }}
                           className="pointer-events-none inset-y-0 left-0 w-24 sm:w-28 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-card-shine z-30 absolute"
                         />
 
-                        <div className="pointer-events-none -top-10 -left-10 w-28 h-28 rounded-full bg-blue-100/75 absolute" />
-                        <div className="pointer-events-none -bottom-6 -right-8 w-24 h-24 rounded-full bg-blue-100/65 absolute" />
+                        <div className="pointer-events-none -top-10 -left-10 w-28 h-28 rounded-full bg-white/45 absolute" />
+                        <div className="pointer-events-none -bottom-6 -right-8 w-24 h-24 rounded-full bg-white/45 absolute" />
 
                         <div className="pointer-events-none top-3.5 right-4 flex items-center gap-1 rotate-12 opacity-80 absolute">
-                          <span className="w-2.5 h-0.5 rounded-full bg-blue-300" />
-                          <span className="w-2.5 h-0.5 rounded-full bg-blue-300" />
+                          <span className="w-2.5 h-0.5 rounded-full bg-white/80" />
+                          <span className="w-2.5 h-0.5 rounded-full bg-white/80" />
                         </div>
 
                         {isDone && (
@@ -2113,7 +2177,7 @@ export default function ChallengesPage() {
                           </div>
                         )}
 
-                        <div className="relative z-20 w-full h-36 sm:h-44 flex items-center justify-center">
+                        <div className={`relative z-20 w-full h-36 sm:h-44 flex items-center justify-center ${theme.previewBox} rounded-2xl border p-2`}>
                           <img
                             src={challenge.previewImage}
                             alt={challenge.title}
@@ -2122,7 +2186,7 @@ export default function ChallengesPage() {
                         </div>
                       </div>
 
-                      <div className="bg-[#DCEBFE] px-5 pt-4 pb-5 space-y-3.5 border-t border-blue-200/80 relative z-20 rounded-b-[2rem]">
+                      <div className={`${theme.cardBg} px-5 pt-4 pb-5 space-y-3.5 border-t ${theme.divider} relative z-20 rounded-b-[2rem]`}>
                         <div>
                           <h2 className="font-black text-[#0F172A] text-base sm:text-lg leading-snug">
                             {challenge.title}
@@ -2133,16 +2197,16 @@ export default function ChallengesPage() {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                          <span className="flex items-center gap-1 text-amber-600 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-full">
+                          <span className={`flex items-center gap-1 ${theme.pillText} ${theme.pillBg} border ${theme.pillBorder} px-3 py-1 rounded-full`}>
                             <Zap className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
                             +{challenge.xp} XP
                           </span>
 
-                          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wide border bg-white text-[#2563EB] border-blue-200/90">
+                          <span className={`px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wide border ${theme.pillBg} ${theme.pillText} ${theme.pillBorder}`}>
                             {challenge.stepsCount} STEPS
                           </span>
 
-                          <div className="inline-flex items-center gap-1 bg-white border border-blue-200/90 rounded-full pl-2.5 pr-1.5 py-0.5">
+                          <div className={`inline-flex items-center gap-1 bg-white border ${theme.pillBorder} rounded-full pl-2.5 pr-1.5 py-0.5`}>
                             <button
                               type="button"
                               onClick={() => {
@@ -2155,7 +2219,7 @@ export default function ChallengesPage() {
                               className="inline-flex items-center gap-1.5 text-[11px] font-black text-slate-700 cursor-pointer"
                               aria-pressed={isGhostOn}
                             >
-                              <Ghost className={`w-3.5 h-3.5 ${isGhostOn ? "text-blue-600" : "text-slate-500"}`} />
+                              <Ghost className={`w-3.5 h-3.5 ${isGhostOn ? theme.pillText : "text-slate-500"}`} />
                               <span>Ghost</span>
                               <span
                                 className={`w-7 h-4 rounded-full p-0.5 transition-colors flex items-center ${
@@ -2174,11 +2238,21 @@ export default function ChallengesPage() {
                                 setOpenGhostInfoId((prev) => (prev === challenge.id ? null : challenge.id));
                               }}
                               aria-label="What is Ghost Mode?"
-                              className="w-4 h-4 rounded-full text-slate-500 hover:text-blue-600 flex items-center justify-center cursor-pointer shrink-0"
+                              className="w-4 h-4 rounded-full text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer shrink-0"
                             >
                               <Info className="w-3 h-3" />
                             </button>
                           </div>
+                        </div>
+
+                        <div className={`${theme.tipBox} border rounded-2xl px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-slate-700`}>
+                          <Lightbulb className="w-4 h-4 text-[#F97316] fill-[#FBBF24] shrink-0" />
+                          <span>
+                            <span className={`font-black ${theme.tipLabel} uppercase tracking-wide mr-1`}>
+                              PRO TIPS:
+                            </span>
+                            {challenge.steps[1]?.tips[0] || "Start with light strokes and keep shapes balanced."}
+                          </span>
                         </div>
 
                         <button
@@ -2207,14 +2281,14 @@ export default function ChallengesPage() {
             </div>
           </>
         ) : (
-          <div className="bg-white rounded-[2rem] p-4 sm:p-5 border border-slate-200/80 shadow-2xs space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-2.5">
+          <div className={`${activeTheme.cardBg} rounded-[2rem] p-4 sm:p-5 border ${activeTheme.border} ${activeTheme.shadow} space-y-4`}>
+            <div className={`flex justify-between items-center border-b ${activeTheme.divider} pb-2.5`}>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black bg-blue-50 text-blue-600 px-3 py-1 rounded-xl">
+                <span className={`text-[11px] font-black ${activeTheme.pillBg} ${activeTheme.pillText} border ${activeTheme.pillBorder} px-3 py-1 rounded-xl`}>
                   Step {currentStep + 1} of {activeStepList.length}
                 </span>
                 {isGhostEnabledForCurrent && (
-                  <span className="text-[11px] font-black bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-xl inline-flex items-center gap-1">
+                  <span className="text-[11px] font-black bg-white/80 text-indigo-600 px-2.5 py-1 rounded-xl inline-flex items-center gap-1">
                     <Ghost className="w-3 h-3" /> Ghost {isGhostStepActive ? "20%" : "ON"}
                   </span>
                 )}
@@ -2225,7 +2299,7 @@ export default function ChallengesPage() {
                   stopSweetBgMusic();
                   setActiveView('hub');
                 }}
-                className="text-xs font-black text-slate-500 hover:text-slate-800 bg-slate-100 px-3 py-1.5 rounded-xl transition cursor-pointer"
+                className={`text-xs font-black text-slate-700 hover:text-slate-900 ${activeTheme.mutedBtn} ${activeTheme.mutedBtnHover} px-3 py-1.5 rounded-xl transition cursor-pointer`}
               >
                 Exit Mission
               </button>
@@ -2234,7 +2308,7 @@ export default function ChallengesPage() {
             <div>
               <h3 className="text-base sm:text-lg font-black text-slate-900">{activeStepList[currentStep].title}</h3>
               {activeStepList[currentStep].instruction && (
-                <p className="text-xs font-bold text-slate-500 mt-0.5 leading-relaxed">
+                <p className="text-xs font-bold text-slate-600 mt-0.5 leading-relaxed">
                   {activeStepList[currentStep].instruction}
                 </p>
               )}
@@ -2253,23 +2327,15 @@ export default function ChallengesPage() {
                   )}
                 </div>
 
-                <div className="relative bg-blue-50/80 border border-blue-200 rounded-2xl px-5 py-3 shadow-2xs max-w-xs text-center sm:text-left">
-                  <div className="hidden sm:block -right-2.5 top-1/2 -translate-y-1/2 w-0 h-0 border-t-8 border-t-transparent border-l-[10px] border-l-blue-200 border-b-8 border-b-transparent absolute">
-                    <div className="-top-[7px] w-0 h-0 border-t-[7px] border-t-transparent border-l-[9px] border-l-blue-50 border-b-[7px] border-b-transparent right-[1px] absolute" />
-                  </div>
-
-                  <div className="block sm:hidden -top-2.5 left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-l-transparent border-b-[10px] border-b-blue-200 border-r-8 border-r-transparent absolute">
-                    <div className="top-[1px] w-0 h-0 border-l-[7px] border-l-transparent border-b-[9px] border-b-blue-50 border-r-[7px] border-r-transparent -left-[7px] absolute" />
-                  </div>
-
-                  <p className="text-sm font-extrabold text-blue-950">
+                <div className={`relative ${activeTheme.tipBox} border rounded-2xl px-5 py-3 shadow-2xs max-w-xs text-center sm:text-left`}>
+                  <p className="text-sm font-extrabold text-slate-900">
                     <TypewriterText text={activeStepList[currentStep].typewriterText || ""} speed={50} />
                   </p>
                 </div>
 
               </div>
             ) : (
-              <div key={currentStep} className="w-full h-48 sm:h-56 flex items-center justify-center relative overflow-hidden bg-slate-50/50 rounded-2xl">
+              <div key={currentStep} className={`w-full h-48 sm:h-56 flex items-center justify-center relative overflow-hidden ${activeTheme.previewBox} border rounded-2xl`}>
                 {activeStepList[currentStep].imageUrl && (
                   <img
                     src={activeStepList[currentStep].imageUrl!}
@@ -2283,13 +2349,13 @@ export default function ChallengesPage() {
             )}
 
             {currentStep !== 0 && activeStepList[currentStep].tips?.length > 0 && (
-              <div className="bg-amber-50/60 border border-amber-200/60 p-3 rounded-2xl space-y-1.5">
-                <h4 className="text-[11px] font-black text-amber-700 uppercase tracking-wider flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5" /> Pro Tips:
+              <div className={`${activeTheme.tipBox} border p-3.5 rounded-2xl space-y-1.5`}>
+                <h4 className={`text-[11px] font-black ${activeTheme.tipLabel} uppercase tracking-wider flex items-center gap-1.5`}>
+                  <Lightbulb className="w-4 h-4 text-[#F97316] fill-[#FBBF24]" /> PRO TIPS:
                 </h4>
                 <ul className="space-y-1">
                   {activeStepList[currentStep].tips.map((tip, idx) => (
-                    <li key={idx} className="text-xs font-bold text-slate-600 flex items-center gap-2">
+                    <li key={idx} className="text-xs font-bold text-slate-700 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> {tip}
                     </li>
                   ))}
@@ -2297,14 +2363,14 @@ export default function ChallengesPage() {
               </div>
             )}
 
-            <div className="flex justify-between items-center pt-2 border-t border-slate-100">
+            <div className={`flex justify-between items-center pt-2 border-t ${activeTheme.divider}`}>
               <button
                 onClick={() => {
                   triggerHaptic();
                   setCurrentStep(prev => Math.max(0, prev - 1));
                 }}
                 disabled={currentStep === 0}
-                className="px-4 py-2 rounded-xl font-black text-xs bg-slate-100 text-slate-600 hover:bg-slate-200 disabled:opacity-40 transition cursor-pointer"
+                className={`px-4 py-2 rounded-xl font-black text-xs ${activeTheme.mutedBtn} text-slate-700 ${activeTheme.mutedBtnHover} disabled:opacity-40 transition cursor-pointer`}
               >
                 Previous
               </button>

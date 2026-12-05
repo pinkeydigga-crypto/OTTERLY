@@ -3,7 +3,6 @@ import { createClient } from "@supabase/supabase-js";
 
 export const maxDuration = 60;
 
-const apiKey = process.env.GEMINI_API_KEY || "";
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || "";
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
@@ -11,11 +10,37 @@ const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/jpg"
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB
 const MAX_BASE64_CHARS = Math.ceil((MAX_IMAGE_BYTES * 4) / 3) + 200;
 
+const TOTAL_BUDGET_MS = 38000;
+const MAX_CEILING_MS = 40000;
+const PER_CALL_TIMEOUT_MS = 12000;
+
+function parseKeys(...values: (string | undefined)[]): string[] {
+  const list: string[] = [];
+  for (const val of values) {
+    if (!val) continue;
+    for (const part of val.split(",")) {
+      const clean = part.trim();
+      if (clean && !list.includes(clean)) {
+        list.push(clean);
+      }
+    }
+  }
+  return list;
+}
+
+const GEMINI_KEYS = parseKeys(process.env.GEMINI_KEYS, process.env.GEMINI_API_KEY);
+const GROQ_KEYS = parseKeys(process.env.GROQ_KEYS, process.env.GROQ_API_KEY);
+
 const MODELS_TO_TRY = [
   "gemini-3.8-flash",
   "gemini-3.6-flash",
   "gemini-3.5-flash-lite",
   "gemini-1.5-flash",
+];
+
+const GROQ_VISION_MODELS = [
+  "meta-llama/llama-4-scout-17b-16e-instruct",
+  "llama-3.2-11b-vision-preview",
 ];
 
 const supabaseAdmin =
@@ -30,9 +55,8 @@ const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 function isRateLimited(key: string): boolean {
   const now = Date.now();
   const windowMs = 60 * 1000;
-  const maxRequests = 10;
+  const maxRequests = 15;
 
-  // Periodic cleanup to avoid unbounded memory growth
   if (rateLimitMap.size > 2000) {
     for (const [k, v] of rateLimitMap.entries()) {
       if (now > v.resetTime) {
@@ -42,7 +66,6 @@ function isRateLimited(key: string): boolean {
   }
 
   const record = rateLimitMap.get(key);
-
   if (!record || now > record.resetTime) {
     rateLimitMap.set(key, { count: 1, resetTime: now + windowMs });
     return false;
@@ -81,7 +104,42 @@ function detectImageMime(buffer: Buffer): "image/jpeg" | "image/png" | "image/we
   return null;
 }
 
-function normalizeAiResult(raw: Record<string, unknown>): Record<string, unknown> | null {
+function normalizeSkillLevel(rawLevel: unknown): "Beginner" | "Intermediate" | "Advanced" {
+  if (typeof rawLevel !== "string") return "Beginner";
+  const lower = rawLevel.trim().toLowerCase();
+  if (lower.startsWith("adv")) return "Advanced";
+  if (lower.startsWith("int")) return "Intermediate";
+  return "Beginner";
+}
+
+function extractJsonObject(rawText: string): Record<string, unknown> | null {
+  const cleanJsonText = rawText.replace(/```json\n?|\n?```/g, "").trim();
+  try {
+    const parsed = JSON.parse(cleanJsonText);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+  } catch {
+    const start = cleanJsonText.indexOf("{");
+    const end = cleanJsonText.lastIndexOf("}");
+    if (start !== -1 && end !== -1 && end > start) {
+      try {
+        const sliced = JSON.parse(cleanJsonText.slice(start, end + 1));
+        if (sliced && typeof sliced === "object" && !Array.isArray(sliced)) {
+          return sliced as Record<string, unknown>;
+        }
+      } catch {
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+function normalizeAiResult(
+  raw: Record<string, unknown> | null,
+  userSkillLevel: "Beginner" | "Intermediate" | "Advanced"
+): Record<string, unknown> | null {
   if (!raw || typeof raw !== "object") return null;
 
   const isDrawing =
@@ -102,36 +160,66 @@ function normalizeAiResult(raw: Record<string, unknown>): Record<string, unknown
   const rawScore = Number(raw.score);
   const score = Number.isFinite(rawScore)
     ? Math.max(0, Math.min(100, Math.round(rawScore)))
-    : 50;
+    : userSkillLevel === "Beginner"
+    ? 48
+    : userSkillLevel === "Intermediate"
+    ? 68
+    : 85;
 
-  const allowedSkills = new Set(["Beginner", "Intermediate", "Advanced"]);
-  const skillLevel =
-    typeof raw.skillLevel === "string" && allowedSkills.has(raw.skillLevel)
-      ? raw.skillLevel
-      : score <= 50
-      ? "Beginner"
-      : score <= 75
-      ? "Intermediate"
-      : "Advanced";
+  const toPoints = (val: unknown, fallback: string[], maxCount: number) => {
+    if (!Array.isArray(val)) return fallback.slice(0, maxCount);
+    const cleaned = val
+      .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+      .map((s) => s.trim().slice(0, 420))
+      .slice(0, maxCount);
+    return cleaned.length >= 2
+      ? cleaned
+      : cleaned.length === 1
+      ? [cleaned[0], fallback[1]]
+      : fallback.slice(0, maxCount);
+  };
 
-  const toStringArray = (val: unknown) =>
-    Array.isArray(val)
-      ? val.filter((x): x is string => typeof x === "string").map((s) => s.slice(0, 500)).slice(0, 6)
-      : [];
+  // 2 short ~1-line points for strengths
+  const strengths = toPoints(
+    raw.strengths,
+    [
+      "Clear main subject shape with balanced placement on the page.",
+      "Steady pencil strokes with a clean, easy-to-read overall look.",
+    ],
+    2
+  );
+
+  // 2 ~4-line points for areasToImprove
+  const areasToImprove = toPoints(
+    raw.areasToImprove,
+    [
+      "Use light construction lines first to check proportions and symmetry before adding darker outlines. A steadier value transition between light and shadow will also give the form clearer depth.",
+      "Soften harsh edges where forms turn away from the light so the shading blends naturally. Keeping one consistent light direction across the subject will make the drawing feel more cohesive.",
+    ],
+    2
+  );
+
+  // Short ~2-line practice drill
+  const practiceRecommendation =
+    typeof raw.practiceRecommendation === "string" && raw.practiceRecommendation.trim()
+      ? raw.practiceRecommendation.trim().slice(0, 260)
+      : "Spend 15 minutes on light proportion guides and smooth shading gradients. Try today's Challenges or Practice Canvas to keep improving.";
+
+  const motivationalFeedback =
+    typeof raw.motivationalFeedback === "string" && raw.motivationalFeedback.trim()
+      ? raw.motivationalFeedback.trim().slice(0, 200)
+      : `Nice work for a ${userSkillLevel} artist—keep sketching every day!`;
 
   return {
     isDrawing: true,
-    artCategory: typeof raw.artCategory === "string" ? raw.artCategory.slice(0, 120) : "Artwork",
+    artCategory: typeof raw.artCategory === "string" ? raw.artCategory.slice(0, 100) : "Artwork",
     score,
-    skillLevel,
-    strengths: toStringArray(raw.strengths),
-    areasToImprove: toStringArray(raw.areasToImprove),
-    actionableImprovements: toStringArray(raw.actionableImprovements),
-    practiceRecommendation:
-      typeof raw.practiceRecommendation === "string" ? raw.practiceRecommendation.slice(0, 1000) : "",
-    motivationalFeedback:
-      typeof raw.motivationalFeedback === "string" ? raw.motivationalFeedback.slice(0, 600) : "",
-    message: typeof raw.message === "string" ? raw.message.slice(0, 300) : "",
+    skillLevel: userSkillLevel,
+    strengths,
+    areasToImprove,
+    practiceRecommendation,
+    motivationalFeedback,
+    message: "",
   };
 }
 
@@ -146,9 +234,153 @@ const getTodayLocalDate = () => {
   return `${year}-${month}-${day}`;
 };
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+function buildPrompt(skillLevel: "Beginner" | "Intermediate" | "Advanced"): string {
+  const toneGuide =
+    skillLevel === "Beginner"
+      ? "Beginner level: simple, easy English without complex art jargon."
+      : skillLevel === "Intermediate"
+      ? "Intermediate level: clear, practical English on proportions and shading."
+      : "Advanced level: clear, helpful English on values, edges, and form planes.";
+
+  return `You are Otto, a friendly art mentor. Level: ${skillLevel}. ${toneGuide}
+If NOT a drawing/sketch/painting/design, return ONLY:
+{"isDrawing":false,"message":"Please upload a valid artwork, sketch, or drawing. Otto AI only analyzes art. (#106)"}
+
+Exact format rules:
+1. "strengths": EXACTLY 2 short points, each 1 short sentence (~10-15 words, ~1 line).
+2. "areasToImprove": EXACTLY 2 points, each around 3-4 lines (~36-48 words) in simple, clear English.
+3. "practiceRecommendation": 1 short 2-line paragraph (~24-34 words) with a quick drill and nudge to try Challenges or Practice Canvas.
+4. "motivationalFeedback": 1 short encouraging sentence.
+
+JSON only:
+{"isDrawing":true,"artCategory":"...","score":65,"skillLevel":"${skillLevel}","strengths":["...","..."],"areasToImprove":["...","..."],"practiceRecommendation":"...","motivationalFeedback":"...","message":""}`;
+}
+
+interface ProviderAttemptResult {
+  parsed: Record<string, unknown> | null;
+  keyExhausted: boolean;
+}
+
+async function tryGemini(
+  apiKey: string,
+  modelName: string,
+  promptText: string,
+  detectedMime: string,
+  base64Data: string,
+  remainingMs: number
+): Promise<ProviderAttemptResult> {
+  const controller = new AbortController();
+  const timeoutMs = Math.max(4000, Math.min(PER_CALL_TIMEOUT_MS, remainingMs));
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const apiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
+      {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { text: promptText },
+                { inlineData: { mimeType: detectedMime, data: base64Data } },
+              ],
+            },
+          ],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.3,
+            maxOutputTokens: 700,
+          },
+        }),
+      }
+    );
+
+    if (!apiResponse.ok) {
+      const keyExhausted =
+        apiResponse.status === 429 ||
+        apiResponse.status === 401 ||
+        apiResponse.status === 403;
+      return { parsed: null, keyExhausted };
+    }
+
+    const data = await apiResponse.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (typeof rawText !== "string" || !rawText.trim()) {
+      return { parsed: null, keyExhausted: false };
+    }
+    return { parsed: extractJsonObject(rawText), keyExhausted: false };
+  } catch {
+    return { parsed: null, keyExhausted: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function tryGroq(
+  apiKey: string,
+  modelName: string,
+  promptText: string,
+  dataUrl: string,
+  remainingMs: number
+): Promise<ProviderAttemptResult> {
+  const controller = new AbortController();
+  const timeoutMs = Math.max(4000, Math.min(PER_CALL_TIMEOUT_MS, remainingMs));
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: modelName,
+        temperature: 0.3,
+        max_tokens: 700,
+        response_format: { type: "json_object" },
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: promptText },
+              { type: "image_url", image_url: { url: dataUrl } },
+            ],
+          },
+        ],
+      }),
+    });
+
+    if (!res.ok) {
+      const keyExhausted =
+        res.status === 429 || res.status === 401 || res.status === 403;
+      return { parsed: null, keyExhausted };
+    }
+
+    const data = await res.json();
+    const rawText = data?.choices?.[0]?.message?.content;
+    if (typeof rawText !== "string" || !rawText.trim()) {
+      return { parsed: null, keyExhausted: false };
+    }
+    return { parsed: extractJsonObject(rawText), keyExhausted: false };
+  } catch {
+    return { parsed: null, keyExhausted: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export async function POST(req: Request) {
+  const startTime = Date.now();
+  const deadline = startTime + Math.min(TOTAL_BUDGET_MS, MAX_CEILING_MS);
+
   try {
     const forwardedFor = req.headers.get("x-forwarded-for");
     const realIp = req.headers.get("x-real-ip");
@@ -228,13 +460,15 @@ export async function POST(req: Request) {
     const body = await req.json().catch(() => null);
     const todayStr = getTodayLocalDate();
 
+    // Fetch last_scanned_at and user's skill_level before scanning
     const { data: profileData, error: dbQueryError } = await supabaseAdmin
       .from("profiles")
-      .select("last_scanned_at")
+      .select("last_scanned_at, skill_level")
       .eq("id", verifiedUserId)
       .maybeSingle();
 
     const previousLastScannedAt: string | null = profileData?.last_scanned_at ?? null;
+    const userSkillLevel = normalizeSkillLevel(profileData?.skill_level);
 
     if (!dbQueryError && previousLastScannedAt) {
       const lastScanDate = new Date(previousLastScannedAt);
@@ -256,7 +490,7 @@ export async function POST(req: Request) {
       }
     }
 
-    if (!apiKey) {
+    if (GEMINI_KEYS.length === 0 && GROQ_KEYS.length === 0) {
       return NextResponse.json(
         { isDrawing: false, message: "Something went wrong. Please try again later. (#102)", errorCode: "#102" },
         { status: 500 }
@@ -310,100 +544,61 @@ export async function POST(req: Request) {
       );
     }
 
-    const promptText = `
-      You are "Otto", an expert, highly encouraging, and insightful art mentor.
-      Analyze the uploaded artwork in detail using rich, descriptive, and professional yet simple English. Make the points descriptive and detailed.
+    const promptText = buildPrompt(userSkillLevel);
+    const dataUrl = `data:${detectedMime};base64,${base64Data}`;
 
-      SCORING CRITERIA:
-- 0-30: Rough/scribbled.
-- 31-50: Beginner level.
-- 51-70: Intermediate attempt.
-- 71-88: Skilled artwork.
-- 89-100: Exceptional / Masterpiece.
+    let rawParsed: Record<string, unknown> | null = null;
 
-      VALIDATION RULE:
-      If not related to art/drawing/design:
-      Return ONLY: {"isDrawing": false, "message": "Please upload a valid artwork, sketch, or drawing. Otto AI only analyzes art. (#106)"}
-
-      PROMO INSTRUCTION:
-      In the 'practiceRecommendation' or 'motivationalFeedback', naturally include a short, friendly nudge or advice for the user to try out daily step-by-step challenges in the 'Challenges' section regularly or practice directly on the digital 'Practice Canvas' to build consistency.
-
-      RETURN STRICTLY VALID JSON ONLY following this exact structure:
-      {
-        "isDrawing": true,
-        "artCategory": "Detected Category Name",
-        "score": 65,
-        "skillLevel": "Intermediate",
-        "strengths": [
-          "First detailed sentence describing a strong artistic point.",
-          "Second detailed sentence highlighting shading, texture, or form definition.",
-          "Third detailed sentence praising emotional expression, creativity, or visual balance."
-        ],
-        "areasToImprove": [
-          "First detailed sentence pointing out proportion, perspective, or contrast adjustment needed.",
-          "Second detailed sentence highlighting edge control, detailing, or lighting consistency."
-        ],
-        "actionableImprovements": ["Provide concrete technical steps to refine the artwork."],
-        "practiceRecommendation": "Write a rich, 2-3 sentence daily practice drill, and naturally add a short friendly promo advice to explore the 'Challenges' section or use the digital 'Practice Canvas' for daily streak growth.",
-        "motivationalFeedback": "Keep your encouragement warm, catchy, and inspiring!",
-        "message": ""
-      }
-    `;
-
-    let jsonResult: Record<string, unknown> | null = null;
-
-    modelLoop: for (const modelName of MODELS_TO_TRY) {
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-          const apiResponse = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
-            {
-              method: "POST",
-              signal: controller.signal,
-              headers: {
-                "Content-Type": "application/json",
-                "x-goog-api-key": apiKey,
-              },
-              body: JSON.stringify({
-                contents: [
-                  {
-                    parts: [
-                      { text: promptText },
-                      { inlineData: { mimeType: detectedMime, data: base64Data } },
-                    ],
-                  },
-                ],
-                generationConfig: {
-                  responseMimeType: "application/json",
-                  temperature: 0.3,
-                },
-              }),
-            }
-          ).finally(() => clearTimeout(timeoutId));
-
-          if (apiResponse.ok) {
-            const data = await apiResponse.json();
-            const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (rawText) {
-              const cleanJsonText = rawText.replace(/```json\n?|\n?```/g, "").trim();
-              const parsed = JSON.parse(cleanJsonText);
-              const normalized = normalizeAiResult(parsed);
-              if (normalized) {
-                jsonResult = normalized;
-                break modelLoop;
-              }
-            }
-          } else {
-            if (attempt === 1) await sleep(500);
+    // 1. Try Gemini keys & models first (fast-skip key if exhausted/rate-limited)
+    if (GEMINI_KEYS.length > 0 && Date.now() < deadline) {
+      geminiLoop: for (const gemKey of GEMINI_KEYS) {
+        for (const modelName of MODELS_TO_TRY) {
+          const rem = deadline - Date.now();
+          if (rem <= 1500) break geminiLoop;
+          const { parsed, keyExhausted } = await tryGemini(
+            gemKey,
+            modelName,
+            promptText,
+            detectedMime,
+            base64Data,
+            rem
+          );
+          if (parsed) {
+            rawParsed = parsed;
+            break geminiLoop;
           }
-        } catch {
-          if (attempt === 1) await sleep(500);
+          if (keyExhausted) {
+            break;
+          }
         }
       }
     }
+
+    // 2. Fallback to Groq keys if Gemini keys exhaust or fail
+    if (!rawParsed && GROQ_KEYS.length > 0 && Date.now() < deadline) {
+      groqLoop: for (const gKey of GROQ_KEYS) {
+        for (const gModel of GROQ_VISION_MODELS) {
+          const rem = deadline - Date.now();
+          if (rem <= 1500) break groqLoop;
+          const { parsed, keyExhausted } = await tryGroq(
+            gKey,
+            gModel,
+            promptText,
+            dataUrl,
+            rem
+          );
+          if (parsed) {
+            rawParsed = parsed;
+            break groqLoop;
+          }
+          if (keyExhausted) {
+            break;
+          }
+        }
+      }
+    }
+
+    const jsonResult = normalizeAiResult(rawParsed, userSkillLevel);
 
     if (!jsonResult) {
       return NextResponse.json(

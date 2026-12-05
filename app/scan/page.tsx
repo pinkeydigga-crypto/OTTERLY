@@ -53,6 +53,32 @@ interface Profile {
   avatar_url: string;
   xp: number;
   last_scanned_at?: string | null;
+  skill_level?: string | null;
+}
+
+function DisappearingDots() {
+  // 1 -> 2 -> 3 sequential disappear cycle
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setStep((prev) => (prev + 1) % 4);
+    }, 380);
+    return () => clearInterval(interval);
+  }, []);
+
+  // step 0: 3 dots visible, step 1: 3rd disappears, step 2: 2nd disappears, step 3: 1st disappears
+  const dot1Visible = step < 3;
+  const dot2Visible = step < 2;
+  const dot3Visible = step < 1;
+
+  return (
+    <span className="inline-flex items-center gap-0.5 ml-0.5" aria-hidden="true">
+      <span className={`transition-opacity duration-200 ${dot1Visible ? "opacity-100" : "opacity-0"}`}>.</span>
+      <span className={`transition-opacity duration-200 ${dot2Visible ? "opacity-100" : "opacity-0"}`}>.</span>
+      <span className={`transition-opacity duration-200 ${dot3Visible ? "opacity-100" : "opacity-0"}`}>.</span>
+    </span>
+  );
 }
 
 function OneTimeGifMascot({ gifUrl, durationMs = 3000 }: { gifUrl: string; durationMs?: number }) {
@@ -162,7 +188,7 @@ export default function ScanPage() {
         } else {
           const { data: profileData } = await supabase
             .from("profiles")
-            .select("id, name, email, avatar_url, xp, last_scanned_at")
+            .select("id, name, email, avatar_url, xp, last_scanned_at, skill_level")
             .eq("id", user.id)
             .maybeSingle();
 
@@ -197,6 +223,7 @@ export default function ScanPage() {
               avatar_url: user.user_metadata?.avatar_url || `https://api.dicebear.com/7.x/bottts/svg?seed=${user.id}`,
               xp: 0,
               last_scanned_at: null,
+              skill_level: "Beginner",
             });
           }
         }
@@ -269,6 +296,7 @@ export default function ScanPage() {
     };
 
     reader.onloadend = () => {
+      const dataUrl = reader.result as string;
       const img = new Image();
       img.onerror = () => {
         setErrorMessage("Invalid or corrupted image file.");
@@ -277,28 +305,32 @@ export default function ScanPage() {
       };
 
       img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const MAX_WIDTH = 700;
-        const scaleFactor = MAX_WIDTH / img.width;
+        // Keep user's original image pixel dimensions intact unless oversized (>2000px)
+        const SAFE_MAX_PX = 2000;
+        const maxSide = Math.max(img.width, img.height);
 
-        if (scaleFactor < 1) {
-          canvas.width = MAX_WIDTH;
-          canvas.height = img.height * scaleFactor;
-        } else {
-          canvas.width = img.width;
-          canvas.height = img.height;
+        if (maxSide <= SAFE_MAX_PX && (file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/webp")) {
+          setSelectedImage(dataUrl);
+          setAnalysis(null);
+          setErrorMessage(null);
+          return;
         }
+
+        const scale = maxSide > SAFE_MAX_PX ? SAFE_MAX_PX / maxSide : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
 
         const ctx = canvas.getContext("2d");
         ctx?.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-        const compressedBase64 = canvas.toDataURL("image/jpeg", 0.7);
-        setSelectedImage(compressedBase64);
+        const outputBase64 = canvas.toDataURL("image/jpeg", 0.9);
+        setSelectedImage(outputBase64);
         setAnalysis(null);
         setErrorMessage(null);
       };
 
-      img.src = reader.result as string;
+      img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   };
@@ -350,7 +382,7 @@ export default function ScanPage() {
       }
 
       if (!res.ok) {
-        setErrorMessage(data.message || "Otto AI is facing high demand. Please try again in a few minutes.");
+        setErrorMessage(data.message || "Otto AI is facing high demand. Please try again.");
         return;
       }
 
@@ -604,7 +636,7 @@ export default function ScanPage() {
               </h2>
               <p className="text-xs font-bold text-slate-500 max-w-xs">
                 Upload your hand-drawn sketch, painting, or digital artwork to
-                receive structured professional feedback.
+                receive structured feedback tailored to your level.
               </p>
             </div>
 
@@ -624,7 +656,7 @@ export default function ScanPage() {
                 </span>
               </div>
               <p className="text-sm font-bold text-slate-500">
-                Upload a clear image of your drawing to start analysis . it might take 1-2 minutes .
+                Upload a clear image of your drawing to start analysis . process might take 30 sec to 1 min .
               </p>
             </div>
 
@@ -748,7 +780,10 @@ export default function ScanPage() {
                 {isAnalyzing ? (
                   <>
                     <RefreshCw className="w-5 h-5 animate-spin" />
-                    <span>Otto AI Scanning Artwork...</span>
+                    <span>
+                      Otto AI Scanning Artwork
+                      <DisappearingDots />
+                    </span>
                   </>
                 ) : (
                   <>
@@ -819,7 +854,7 @@ export default function ScanPage() {
                       <span>Key Artistic Strengths</span>
                     </div>
                     <ul className="space-y-2.5 pl-1">
-                      {analysis.strengths.map((item, idx) => (
+                      {analysis.strengths.slice(0, 2).map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-xs font-extrabold text-emerald-950 leading-relaxed">
                           <span className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
                           <span>{item}</span>
@@ -836,7 +871,7 @@ export default function ScanPage() {
                       <span>Primary Areas to Refine</span>
                     </div>
                     <ul className="space-y-2.5 pl-1">
-                      {analysis.areasToImprove.map((item, idx) => (
+                      {analysis.areasToImprove.slice(0, 2).map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-xs font-extrabold text-amber-950 leading-relaxed">
                           <span className="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0" />
                           <span>{item}</span>
