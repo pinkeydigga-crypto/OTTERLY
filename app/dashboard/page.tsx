@@ -44,6 +44,14 @@ interface Profile {
   created_at?: string;
 }
 
+const MAX_WHEEL_XP = 100;
+
+const clampWheelXp = (val: unknown) => {
+  const num = Number(val);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  return Math.min(num, MAX_WHEEL_XP);
+};
+
 const QUIZ_NAV_ICON_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png";
 
@@ -263,7 +271,7 @@ export default function DashboardPage() {
               prev
                 ? {
                     ...prev,
-                    ...(cachedXp ? { xp: Number(cachedXp) } : {}),
+                    ...(cachedXp ? { xp: clampWheelXp(cachedXp) } : {}),
                     ...(cachedName ? { name: cachedName } : {}),
                   }
                 : prev
@@ -287,9 +295,13 @@ export default function DashboardPage() {
                   parsed.profile?.last_login?.split("T")[0] === todayStr;
 
                 if (isFresh && parsed.profile) {
-                  setProfile(parsed.profile);
+                  const clampedCachedProfile: Profile = {
+                    ...parsed.profile,
+                    xp: clampWheelXp(parsed.profile.xp),
+                  };
+                  setProfile(clampedCachedProfile);
                   setUserRank(parsed.rankLabel || "-");
-                  applyOnboardingOrStreakState(parsed.profile, todayStr);
+                  applyOnboardingOrStreakState(clampedCachedProfile, todayStr);
                   setLoading(false);
                   return;
                 }
@@ -320,7 +332,10 @@ export default function DashboardPage() {
           return;
         }
 
-        let activeProfile: Profile = profileData;
+        let activeProfile: Profile = {
+          ...profileData,
+          xp: clampWheelXp(profileData.xp),
+        };
         const lastLoginRaw = profileData.last_login;
         const lastLoginStr = lastLoginRaw ? lastLoginRaw.split("T")[0] : null;
         const createdAtLocalStr = profileData.created_at
@@ -340,11 +355,13 @@ export default function DashboardPage() {
               .select("id, name, email, avatar_url, xp, streak, last_login, created_at")
               .maybeSingle();
 
-            activeProfile = updatedProfile || {
-              ...profileData,
-              streak: profileData.streak || 1,
-              last_login: todayStr,
-            };
+            activeProfile = updatedProfile
+              ? { ...updatedProfile, xp: clampWheelXp(updatedProfile.xp) }
+              : {
+                  ...activeProfile,
+                  streak: profileData.streak || 1,
+                  last_login: todayStr,
+                };
           } else {
             const newStreak = (Number(profileData.streak) || 1) + 1;
 
@@ -358,11 +375,13 @@ export default function DashboardPage() {
               .select("id, name, email, avatar_url, xp, streak, last_login, created_at")
               .maybeSingle();
 
-            activeProfile = updatedProfile || {
-              ...profileData,
-              streak: newStreak,
-              last_login: todayStr,
-            };
+            activeProfile = updatedProfile
+              ? { ...updatedProfile, xp: clampWheelXp(updatedProfile.xp) }
+              : {
+                  ...activeProfile,
+                  streak: newStreak,
+                  last_login: todayStr,
+                };
           }
         }
 
@@ -472,7 +491,7 @@ export default function DashboardPage() {
     const handleXpUpdated = (e: Event) => {
       const customEvent = e as CustomEvent<number>;
       if (typeof customEvent.detail === "number") {
-        const nextXp = Number(customEvent.detail);
+        const nextXp = clampWheelXp(customEvent.detail);
         let updatedProfileForRank: Profile | null = null;
 
         setProfile((prev) => {
@@ -512,7 +531,7 @@ export default function DashboardPage() {
     return <LoadingScreen />;
   }
 
-  const userXp = Number(profile?.xp) || 0;
+  const userXp = clampWheelXp(profile?.xp);
   const userStreak = Number(profile?.streak) || 0;
   const rawUserName = profile?.name || profile?.email?.split("@")[0] || "Artist";
   const sanitizedName = sanitizeString(rawUserName);

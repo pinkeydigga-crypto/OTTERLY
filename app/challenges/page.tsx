@@ -1786,7 +1786,6 @@ export default function ChallengesPage() {
   );
 
   const currentChallenge = LOCAL_CHALLENGES.find(c => c.id === activeChallengeId) || LOCAL_CHALLENGES[0];
-  const activeTheme = LEVEL_CARD_THEMES[currentChallenge.difficulty] || LEVEL_CARD_THEMES.beginner;
   const activeStepList = currentChallenge.steps;
   const isCurrentDone = completedChallenges.includes(currentChallenge.id);
   const isLastStep = currentStep === activeStepList.length - 1;
@@ -2245,16 +2244,6 @@ export default function ChallengesPage() {
                           </div>
                         </div>
 
-                        <div className={`${theme.tipBox} border rounded-2xl px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-slate-700`}>
-                          <Lightbulb className="w-4 h-4 text-[#F97316] fill-[#FBBF24] shrink-0" />
-                          <span>
-                            <span className={`font-black ${theme.tipLabel} uppercase tracking-wide mr-1`}>
-                              PRO TIPS:
-                            </span>
-                            {challenge.steps[1]?.tips[0] || "Start with light strokes and keep shapes balanced."}
-                          </span>
-                        </div>
-
                         <button
                           onClick={() => {
                             triggerHaptic();
@@ -2281,14 +2270,14 @@ export default function ChallengesPage() {
             </div>
           </>
         ) : (
-          <div className={`${activeTheme.cardBg} rounded-[2rem] p-4 sm:p-5 border ${activeTheme.border} ${activeTheme.shadow} space-y-4`}>
-            <div className={`flex justify-between items-center border-b ${activeTheme.divider} pb-2.5`}>
+          <div className="bg-white rounded-[2rem] p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4">
+            <div className="flex justify-between items-center border-b border-slate-200 pb-2.5">
               <div className="flex items-center gap-2">
-                <span className={`text-[11px] font-black ${activeTheme.pillBg} ${activeTheme.pillText} border ${activeTheme.pillBorder} px-3 py-1 rounded-xl`}>
+                <span className="text-[11px] font-black bg-white text-slate-800 border border-slate-200 px-3 py-1 rounded-xl">
                   Step {currentStep + 1} of {activeStepList.length}
                 </span>
                 {isGhostEnabledForCurrent && (
-                  <span className="text-[11px] font-black bg-white/80 text-indigo-600 px-2.5 py-1 rounded-xl inline-flex items-center gap-1">
+                  <span className="text-[11px] font-black bg-white text-indigo-600 border border-slate-200 px-2.5 py-1 rounded-xl inline-flex items-center gap-1">
                     <Ghost className="w-3 h-3" /> Ghost {isGhostStepActive ? "20%" : "ON"}
                   </span>
                 )}
@@ -2299,7 +2288,7 @@ export default function ChallengesPage() {
                   stopSweetBgMusic();
                   setActiveView('hub');
                 }}
-                className={`text-xs font-black text-slate-700 hover:text-slate-900 ${activeTheme.mutedBtn} ${activeTheme.mutedBtnHover} px-3 py-1.5 rounded-xl transition cursor-pointer`}
+                className="text-xs font-black text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl transition cursor-pointer"
               >
                 Exit Mission
               </button>
@@ -2327,7 +2316,7 @@ export default function ChallengesPage() {
                   )}
                 </div>
 
-                <div className={`relative ${activeTheme.tipBox} border rounded-2xl px-5 py-3 shadow-2xs max-w-xs text-center sm:text-left`}>
+                <div className="relative bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-2xs max-w-xs text-center sm:text-left">
                   <p className="text-sm font-extrabold text-slate-900">
                     <TypewriterText text={activeStepList[currentStep].typewriterText || ""} speed={50} />
                   </p>
@@ -2335,7 +2324,7 @@ export default function ChallengesPage() {
 
               </div>
             ) : (
-              <div key={currentStep} className={`w-full h-48 sm:h-56 flex items-center justify-center relative overflow-hidden ${activeTheme.previewBox} border rounded-2xl`}>
+              <div key={currentStep} className="w-full h-48 sm:h-56 flex items-center justify-center relative overflow-hidden bg-white border border-slate-200 rounded-2xl">
                 {activeStepList[currentStep].imageUrl && (
                   <img
                     src={activeStepList[currentStep].imageUrl!}
@@ -2349,8 +2338,8 @@ export default function ChallengesPage() {
             )}
 
             {currentStep !== 0 && activeStepList[currentStep].tips?.length > 0 && (
-              <div className={`${activeTheme.tipBox} border p-3.5 rounded-2xl space-y-1.5`}>
-                <h4 className={`text-[11px] font-black ${activeTheme.tipLabel} uppercase tracking-wider flex items-center gap-1.5`}>
+              <div className="bg-white border border-slate-200 p-3.5 rounded-2xl space-y-1.5">
+                <h4 className="text-[11px] font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                   <Lightbulb className="w-4 h-4 text-[#F97316] fill-[#FBBF24]" /> PRO TIPS:
                 </h4>
                 <ul className="space-y-1">
@@ -2363,14 +2352,14 @@ export default function ChallengesPage() {
               </div>
             )}
 
-            <div className={`flex justify-between items-center pt-2 border-t ${activeTheme.divider}`}>
+            <div className="flex justify-between items-center pt-2 border-t border-slate-200">
               <button
                 onClick={() => {
                   triggerHaptic();
                   setCurrentStep(prev => Math.max(0, prev - 1));
                 }}
                 disabled={currentStep === 0}
-                className={`px-4 py-2 rounded-xl font-black text-xs ${activeTheme.mutedBtn} text-slate-700 ${activeTheme.mutedBtnHover} disabled:opacity-40 transition cursor-pointer`}
+                className="px-4 py-2 rounded-xl font-black text-xs bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition cursor-pointer"
               >
                 Previous
               </button>
@@ -2379,8 +2368,8 @@ export default function ChallengesPage() {
                 onClick={toggleMute}
                 className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
                   isMuted
-                    ? "bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100"
-                    : "bg-blue-50 border-blue-200 text-blue-600 hover:bg-blue-100"
+                    ? "bg-white border-slate-200 text-rose-600 hover:bg-slate-50"
+                    : "bg-white border-slate-200 text-blue-600 hover:bg-slate-50"
                 }`}
                 title={isMuted ? "Unmute Music" : "Mute Music"}
               >

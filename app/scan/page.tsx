@@ -174,6 +174,21 @@ export default function ScanPage() {
     }
   };
 
+  const playErrorSound = useCallback(() => {
+    if (typeof window === "undefined") return;
+    try {
+      window.dispatchEvent(new CustomEvent("otterleo:error-sound"));
+    } catch {}
+  }, []);
+
+  const reportError = useCallback(
+    (msg: string) => {
+      setErrorMessage(msg);
+      playErrorSound();
+    },
+    [playErrorSound]
+  );
+
   useEffect(() => {
     const checkUser = async () => {
       try {
@@ -278,20 +293,20 @@ export default function ScanPage() {
 
     const extension = file.name.split(".").pop()?.toLowerCase() || "";
     if (!ALLOWED_EXTENSIONS.includes(extension) || !ALLOWED_MIME_TYPES.includes(file.type)) {
-      setErrorMessage("Please upload a valid artwork image format (JPG, PNG, or WEBP).");
+      reportError("Please upload a valid artwork image format (JPG, PNG, or WEBP).");
       e.target.value = "";
       return;
     }
 
     if (file.size > MAX_FILE_SIZE_BYTES) {
-      setErrorMessage("Image size is too large. Please upload an image under 5MB.");
+      reportError("Image size is too large. Please upload an image under 5MB.");
       e.target.value = "";
       return;
     }
 
     const reader = new FileReader();
     reader.onerror = () => {
-      setErrorMessage("Unable to read image file. Please try again.");
+      reportError("Unable to read image file. Please try again.");
       e.target.value = "";
     };
 
@@ -299,7 +314,7 @@ export default function ScanPage() {
       const dataUrl = reader.result as string;
       const img = new Image();
       img.onerror = () => {
-        setErrorMessage("Invalid or corrupted image file.");
+        reportError("Invalid or corrupted image file.");
         setSelectedImage(null);
         e.target.value = "";
       };
@@ -346,7 +361,7 @@ export default function ScanPage() {
     } = await supabase.auth.getSession();
 
     if (!session || !session.access_token) {
-      setErrorMessage("Please login again to scan.");
+      reportError("Please login again to scan.");
       setIsAnalyzing(false);
       router.replace("/login");
       return;
@@ -367,13 +382,13 @@ export default function ScanPage() {
       const data: AIAnalysisResult = await res.json();
 
       if (res.status === 401) {
-        setErrorMessage(data.message || "Please login again to scan.");
+        reportError(data.message || "Please login again to scan.");
         router.replace("/login");
         return;
       }
 
       if (res.status === 423 || data.lockActive) {
-        setErrorMessage(data.message || "Your scan limit is out. Come back tomorrow!");
+        reportError(data.message || "Your scan limit is out. Come back tomorrow!");
         setIsLockedToday(true);
         const nextMidnight = new Date();
         nextMidnight.setHours(24, 0, 0, 0);
@@ -382,12 +397,12 @@ export default function ScanPage() {
       }
 
       if (!res.ok) {
-        setErrorMessage(data.message || "Otto AI is facing high demand. Please try again.");
+        reportError(data.message || "Otto AI is facing high demand. Please try again.");
         return;
       }
 
       if (data.isDrawing === false) {
-        setErrorMessage(data.message || "Please upload a valid artwork image.");
+        reportError(data.message || "Please upload a valid artwork image.");
         return;
       }
 
@@ -401,7 +416,7 @@ export default function ScanPage() {
 
       setAnalysis(data);
     } catch {
-      setErrorMessage("Unable to connect to Otto AI server. Please try again.");
+      reportError("Unable to connect to Otto AI server. Please try again.");
     } finally {
       setIsAnalyzing(false);
     }
