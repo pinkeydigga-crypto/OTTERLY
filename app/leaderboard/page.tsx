@@ -4,9 +4,17 @@ import React, { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowLeft, Share2, X, LayoutDashboard,
-  Swords, HelpCircle, Scan, Trophy, Compass, User, Settings, Flame, PanelLeft,
-  Palette, Grid, ShieldAlert, Sparkles
+  ArrowLeft,
+  Share2,
+  X,
+  Home,
+  Swords,
+  Trophy,
+  User,
+  Settings,
+  Flame,
+  PanelLeft,
+  ShieldAlert,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -32,11 +40,31 @@ interface LeaderboardRpcRow {
   created_at?: string;
 }
 
+const HOME_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/dahbord.png";
+
+const CHALLENGES_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/challanges.png";
+
+const LEADERBOARD_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/leaderboard.png";
+
+const TOOLS_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/toolsnav.png";
+
 const PAGE_SIZE = 50;
 const AUTO_REFRESH_MS = 5 * 60 * 1000;
 
 const SHARE_TEMPLATE_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/rank1.jpeg";
+
+const SIDEBAR_ITEMS = [
+  { name: "Home", path: "/dashboard", icon: Home },
+  { name: "Challenges", path: "/challenges", icon: Swords },
+  { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
+  { name: "Profile", path: "/profile", icon: User },
+  { name: "Settings", path: "/settings", icon: Settings },
+];
 
 export default function LeaderboardPage() {
   const isOffline = useOfflineGuard();
@@ -292,56 +320,30 @@ export default function LeaderboardPage() {
     ? leaderboardData.some((u) => u.id === currentUser.id)
     : false;
 
-  const desktopNavItems = [
-    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { name: "Tools", path: "/tools", icon: Sparkles },
-    { name: "Practice", path: "/practice", icon: Palette },
-    { name: "Grid Maker", path: "/grid-maker", icon: Grid },
-    { name: "Challenges", path: "/challenges", icon: Swords },
-    { name: "Quiz", path: "/quiz", icon: HelpCircle },
-    { name: "Scan", path: "/scan", icon: Scan },
-    { name: "Leaderboard", path: "/leaderboard", active: true, icon: Trophy },
-    { name: "Learning Path", path: "/learning-path", icon: Compass },
-    { name: "Profile", path: "/profile", icon: User },
-    { name: "Settings", path: "/settings", icon: Settings },
-  ];
-
   const mobileGamifiedNav = [
     {
       path: "/dashboard",
       label: "Home",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]",
+      iconUrl: HOME_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/challenges",
       label: "Challenges",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]",
-    },
-    {
-      path: "/quiz",
-      label: "Quiz",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
-      sizeClass: "w-[46px] h-[46px] scale-110",
-    },
-    {
-      path: "/scan",
-      label: "Scan",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
+      iconUrl: CHALLENGES_NAV_ICON_URL,
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
+      iconUrl: LEADERBOARD_NAV_ICON_URL,
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/tools",
       label: "Tools",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
-      sizeClass: "w-[26px] h-[26px]",
+      iconUrl: TOOLS_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
   ];
 
@@ -438,7 +440,7 @@ export default function LeaderboardPage() {
             }}
           />
 
-          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-between shadow-2xl z-10 overflow-y-auto">
+          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-start shadow-2xl z-10 overflow-hidden select-none">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <Image
@@ -460,9 +462,10 @@ export default function LeaderboardPage() {
                 </button>
               </div>
 
-              <nav className="space-y-1.5 overflow-y-auto max-h-[calc(100vh-200px)]">
-                {desktopNavItems.map((item) => {
+              <nav className="space-y-2.5">
+                {SIDEBAR_ITEMS.map((item) => {
                   const Icon = item.icon;
+                  const isActive = item.path === "/leaderboard";
                   return (
                     <Link
                       key={item.name}
@@ -471,40 +474,24 @@ export default function LeaderboardPage() {
                         triggerHaptic();
                         setIsMobileSidebarOpen(false);
                       }}
-                      className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                        item.active
+                      className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
+                        isActive
                           ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                          : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       }`}
                     >
-                      <Icon className="w-5 h-5 shrink-0" />
+                      <Icon className="w-6 h-6 shrink-0" />
                       <span>{item.name}</span>
                     </Link>
                   );
                 })}
               </nav>
             </div>
-
-            {currentUser && (
-              <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
-                <Image
-                  src={currentUser.avatar_url}
-                  alt={currentUser.full_name}
-                  width={40}
-                  height={40}
-                  className="w-10 h-10 rounded-xl object-cover bg-blue-100"
-                />
-                <div className="overflow-hidden">
-                  <p className="text-sm font-black text-[#0F172A] truncate">{currentUser.full_name}</p>
-                  <p className="text-xs font-bold text-blue-600">Level {Math.floor(currentUser.xp_points / 100) + 1}</p>
-                </div>
-              </div>
-            )}
           </aside>
         </div>
       )}
 
-      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-between p-6 shrink-0 h-screen sticky top-0">
+      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-start p-6 shrink-0 h-screen fixed top-0 left-0 overflow-hidden select-none z-30">
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <Image
@@ -517,46 +504,31 @@ export default function LeaderboardPage() {
             />
           </div>
 
-          <nav className="space-y-1.5">
-            {desktopNavItems.map((item) => {
+          <nav className="space-y-2.5">
+            {SIDEBAR_ITEMS.map((item) => {
               const Icon = item.icon;
+              const isActive = item.path === "/leaderboard";
               return (
                 <Link
                   key={item.name}
                   href={item.path}
                   onClick={triggerHaptic}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                    item.active
+                  className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
+                    isActive
                       ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                   }`}
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
+                  <Icon className="w-6 h-6 shrink-0" />
                   <span>{item.name}</span>
                 </Link>
               );
             })}
           </nav>
         </div>
-
-        {currentUser && (
-          <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
-            <Image
-              src={currentUser.avatar_url}
-              alt={currentUser.full_name}
-              width={40}
-              height={40}
-              className="w-10 h-10 rounded-xl object-cover bg-blue-100"
-            />
-            <div className="overflow-hidden">
-              <p className="text-sm font-black text-[#0F172A] truncate">{currentUser.full_name}</p>
-              <p className="text-xs font-bold text-blue-600">Level {Math.floor(currentUser.xp_points / 100) + 1}</p>
-            </div>
-          </div>
-        )}
       </aside>
 
-      <main className="flex-1 p-3 sm:p-6 md:p-8 max-w-5xl mx-auto w-full min-w-0 space-y-5 overflow-y-auto">
+      <main className="flex-1 md:pl-64 p-3 sm:p-6 md:p-8 max-w-5xl mx-auto w-full min-w-0 space-y-5 overflow-y-auto">
         <div className="flex items-center justify-between gap-2">
           <Link
             href="/dashboard"
@@ -812,7 +784,7 @@ export default function LeaderboardPage() {
       {!isMobileSidebarOpen && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
-            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
+            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-4 items-stretch justify-items-center relative px-3">
               {mobileGamifiedNav.map((item) => {
                 const isActive = item.path === "/leaderboard";
 
@@ -827,8 +799,8 @@ export default function LeaderboardPage() {
                     <div
                       className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
                         isActive
-                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]"
-                          : "w-[38px] h-[38px]"
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[52px] h-[38px]"
+                          : "w-[40px] h-[40px]"
                       }`}
                     >
                       <div className="relative flex items-center justify-center w-full h-full">

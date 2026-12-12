@@ -7,29 +7,21 @@ import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import { useOfflineGuard } from "@/hooks/useOfflineGuard";
 import LoadingScreen from "@/components/LoadingScreen";
-import XpWheel from "@/components/xpwheel";
 import DashboardTour from "@/components/DashboardTour";
 import ConfettiBurst from "@/components/ConfettiBurst";
 import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
-  LayoutDashboard,
+  Home,
   Swords,
-  Scan,
   Trophy,
-  Compass,
   User,
   Settings,
   Star,
   Flame,
   PanelLeft,
-  ChevronRight,
   Palette,
   ArrowRight,
-  Sparkles,
   X,
-  Grid,
-  Lightbulb,
-  HelpCircle,
   MessageCircle,
 } from "lucide-react";
 
@@ -44,16 +36,17 @@ interface Profile {
   created_at?: string;
 }
 
-const MAX_WHEEL_XP = 100;
+const HOME_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/dahbord.png";
 
-const clampWheelXp = (val: unknown) => {
-  const num = Number(val);
-  if (!Number.isFinite(num) || num <= 0) return 0;
-  return Math.min(num, MAX_WHEEL_XP);
-};
+const CHALLENGES_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/challanges.png";
 
-const QUIZ_NAV_ICON_URL =
-  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png";
+const LEADERBOARD_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/leaderboard.png";
+
+const TOOLS_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/toolsnav.png";
 
 const OTTO_CHAT_CARD_IMAGE_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chat.jpeg";
@@ -66,6 +59,14 @@ const DASHBOARD_CACHE_TTL_MS = 90 * 1000;
 const NAV_TOUR_STORAGE_KEY = "otterleo_nav_tour_done_v1";
 const STREAK_POPUP_DATE_KEY = "streak_popup_shown_date";
 
+const SIDEBAR_ITEMS = [
+  { name: "Home", path: "/dashboard", icon: Home },
+  { name: "Challenges", path: "/challenges", icon: Swords },
+  { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
+  { name: "Profile", path: "/profile", icon: User },
+  { name: "Settings", path: "/settings", icon: Settings },
+];
+
 const getLocalDateString = (date = new Date()) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -75,6 +76,12 @@ const getLocalDateString = (date = new Date()) => {
 
 const sanitizeString = (str: string) => {
   return str.replace(/<[^>]*>?/gm, "").trim();
+};
+
+const normalizeXp = (val: unknown) => {
+  const num = Number(val);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  return num;
 };
 
 export default function DashboardPage() {
@@ -271,7 +278,7 @@ export default function DashboardPage() {
               prev
                 ? {
                     ...prev,
-                    ...(cachedXp ? { xp: clampWheelXp(cachedXp) } : {}),
+                    ...(cachedXp ? { xp: normalizeXp(cachedXp) } : {}),
                     ...(cachedName ? { name: cachedName } : {}),
                   }
                 : prev
@@ -295,13 +302,13 @@ export default function DashboardPage() {
                   parsed.profile?.last_login?.split("T")[0] === todayStr;
 
                 if (isFresh && parsed.profile) {
-                  const clampedCachedProfile: Profile = {
+                  const normalizedCachedProfile: Profile = {
                     ...parsed.profile,
-                    xp: clampWheelXp(parsed.profile.xp),
+                    xp: normalizeXp(parsed.profile.xp),
                   };
-                  setProfile(clampedCachedProfile);
+                  setProfile(normalizedCachedProfile);
                   setUserRank(parsed.rankLabel || "-");
-                  applyOnboardingOrStreakState(clampedCachedProfile, todayStr);
+                  applyOnboardingOrStreakState(normalizedCachedProfile, todayStr);
                   setLoading(false);
                   return;
                 }
@@ -334,7 +341,7 @@ export default function DashboardPage() {
 
         let activeProfile: Profile = {
           ...profileData,
-          xp: clampWheelXp(profileData.xp),
+          xp: normalizeXp(profileData.xp),
         };
         const lastLoginRaw = profileData.last_login;
         const lastLoginStr = lastLoginRaw ? lastLoginRaw.split("T")[0] : null;
@@ -356,7 +363,7 @@ export default function DashboardPage() {
               .maybeSingle();
 
             activeProfile = updatedProfile
-              ? { ...updatedProfile, xp: clampWheelXp(updatedProfile.xp) }
+              ? { ...updatedProfile, xp: normalizeXp(updatedProfile.xp) }
               : {
                   ...activeProfile,
                   streak: profileData.streak || 1,
@@ -376,7 +383,7 @@ export default function DashboardPage() {
               .maybeSingle();
 
             activeProfile = updatedProfile
-              ? { ...updatedProfile, xp: clampWheelXp(updatedProfile.xp) }
+              ? { ...updatedProfile, xp: normalizeXp(updatedProfile.xp) }
               : {
                   ...activeProfile,
                   streak: newStreak,
@@ -491,7 +498,7 @@ export default function DashboardPage() {
     const handleXpUpdated = (e: Event) => {
       const customEvent = e as CustomEvent<number>;
       if (typeof customEvent.detail === "number") {
-        const nextXp = clampWheelXp(customEvent.detail);
+        const nextXp = normalizeXp(customEvent.detail);
         let updatedProfileForRank: Profile | null = null;
 
         setProfile((prev) => {
@@ -531,7 +538,7 @@ export default function DashboardPage() {
     return <LoadingScreen />;
   }
 
-  const userXp = clampWheelXp(profile?.xp);
+  const userXp = normalizeXp(profile?.xp);
   const userStreak = Number(profile?.streak) || 0;
   const rawUserName = profile?.name || profile?.email?.split("@")[0] || "Artist";
   const sanitizedName = sanitizeString(rawUserName);
@@ -587,61 +594,34 @@ export default function DashboardPage() {
     touchEndX.current = null;
   };
 
-  const navItems = [
-    { name: "Dashboard", path: "/dashboard", active: true, icon: LayoutDashboard },
-    { name: "Tools", path: "/tools", icon: Sparkles },
-    { name: "Challenges", path: "/challenges", icon: Swords },
-    { name: "Quiz", path: "/quiz", icon: HelpCircle },
-    { name: "Scan", path: "/scan", icon: Scan },
-    { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
-    { name: "Learning Path", path: "/learning-path", icon: Compass },
-    { name: "Profile", path: "/profile", icon: User },
-    { name: "Settings", path: "/settings", icon: Settings },
-  ];
-
   const mobileGamifiedNav = [
     {
       tourId: "nav-tour-home",
       path: "/dashboard",
       label: "Home",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]",
+      iconUrl: HOME_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       tourId: "nav-tour-challenges",
       path: "/challenges",
       label: "Challenges",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]",
-    },
-    {
-      tourId: "nav-tour-quiz",
-      path: "/quiz",
-      label: "Quiz",
-      iconUrl: QUIZ_NAV_ICON_URL,
-      sizeClass: "w-[46px] h-[46px] scale-110",
-    },
-    {
-      tourId: "nav-tour-scan",
-      path: "/scan",
-      label: "Scan",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
+      iconUrl: CHALLENGES_NAV_ICON_URL,
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       tourId: "nav-tour-leaderboard",
       path: "/leaderboard",
       label: "Leaderboard",
-      iconUrl:
-        "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
+      iconUrl: LEADERBOARD_NAV_ICON_URL,
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       tourId: "nav-tour-tools",
       path: "/tools",
       label: "Tools",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
-      sizeClass: "w-[26px] h-[26px]",
+      iconUrl: TOOLS_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
   ];
 
@@ -738,7 +718,7 @@ export default function DashboardPage() {
               setIsMobileSidebarOpen(false);
             }}
           />
-          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-between shadow-2xl z-10">
+          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-start shadow-2xl z-10 overflow-hidden select-none">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <Image
@@ -759,9 +739,10 @@ export default function DashboardPage() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <nav className="space-y-1.5 overflow-y-auto max-h-[calc(100vh-200px)]">
-                {navItems.map((item) => {
+              <nav className="space-y-2.5">
+                {SIDEBAR_ITEMS.map((item) => {
                   const Icon = item.icon;
+                  const isActive = item.path === "/dashboard";
                   return (
                     <Link
                       key={item.name}
@@ -770,37 +751,24 @@ export default function DashboardPage() {
                         triggerHaptic();
                         setIsMobileSidebarOpen(false);
                       }}
-                      className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                        item.path === "/dashboard"
+                      className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
+                        isActive
                           ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                          : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       }`}
                     >
-                      <Icon className="w-5 h-5 shrink-0" />
+                      <Icon className="w-6 h-6 shrink-0" />
                       <span>{item.name}</span>
                     </Link>
                   );
                 })}
               </nav>
             </div>
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
-              <Image
-                src={profile?.avatar_url || "https://api.dicebear.com/7.x/bottts/svg?seed=BlueBot"}
-                alt="User Avatar"
-                width={40}
-                height={40}
-                className="w-10 h-10 rounded-xl object-cover bg-blue-100"
-              />
-              <div className="overflow-hidden">
-                <p className="text-sm font-black text-[#0F172A] truncate">{formattedUserName}</p>
-                <p className="text-xs font-bold text-blue-600">Level {Math.floor(userXp / 100) + 1}</p>
-              </div>
-            </div>
           </aside>
         </div>
       )}
 
-      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-between p-6 shrink-0">
+      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-start p-6 shrink-0 h-screen fixed top-0 left-0 overflow-hidden select-none z-30">
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <Image
@@ -812,43 +780,31 @@ export default function DashboardPage() {
               priority
             />
           </div>
-          <nav className="space-y-1.5">
-            {navItems.map((item) => {
+          <nav className="space-y-2.5">
+            {SIDEBAR_ITEMS.map((item) => {
               const Icon = item.icon;
+              const isActive = item.path === "/dashboard";
               return (
                 <Link
                   key={item.name}
                   href={item.path}
                   onClick={triggerHaptic}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                    item.path === "/dashboard"
+                  className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
+                    isActive
                       ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                   }`}
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
+                  <Icon className="w-6 h-6 shrink-0" />
                   <span>{item.name}</span>
                 </Link>
               );
             })}
           </nav>
         </div>
-        <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
-          <Image
-            src={profile?.avatar_url || "https://api.dicebear.com/7.x/bottts/svg?seed=BlueBot"}
-            alt="User Avatar"
-            width={40}
-            height={40}
-            className="w-10 h-10 rounded-xl object-cover bg-blue-100"
-          />
-          <div className="overflow-hidden">
-            <p className="text-sm font-black text-[#0F172A] truncate">{formattedUserName}</p>
-            <p className="text-xs font-bold text-blue-600">Level {Math.floor(userXp / 100) + 1}</p>
-          </div>
-        </div>
       </aside>
 
-      <main className="flex-1 p-4 sm:p-8 max-w-7xl mx-auto space-y-6 overflow-y-auto w-full">
+      <main className="flex-1 md:pl-64 p-4 sm:p-8 max-w-7xl mx-auto space-y-6 overflow-y-auto w-full">
         <div
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
@@ -952,10 +908,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <section className="w-full overflow-hidden min-w-0">
-          <XpWheel />
-        </section>
-
         <section className="space-y-4">
           <div className="relative w-full min-h-[120px] sm:min-h-[150px] rounded-[2rem] bg-[#EBF3FF]/80 border border-blue-100/90 overflow-hidden flex items-center justify-center p-3 sm:p-4">
             <img
@@ -1019,52 +971,6 @@ export default function DashboardPage() {
               />
             </div>
           </div>
-
-          <div className="bg-[#2563EB] text-white p-6 sm:p-9 rounded-[2.5rem] shadow-xl relative overflow-hidden flex flex-row items-center justify-between gap-4">
-            <div className="space-y-3 max-w-[65%] sm:max-w-lg z-10">
-              <h3 className="text-xl sm:text-3xl font-black leading-tight text-white">
-                Grid Maker
-              </h3>
-              <p className="text-xs sm:text-sm font-semibold text-blue-100 leading-relaxed">
-                Create custom reference grids to keep your proportions, angles, and symmetry spot-on.
-              </p>
-              <div className="pt-1">
-                <Link
-                  href="/grid-maker"
-                  onClick={triggerHaptic}
-                  className="inline-flex items-center gap-1.5 bg-white text-[#2563EB] px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-slate-200 border-b-4 border-b-slate-300 hover:bg-slate-50 active:border-b-2 active:translate-y-[2px] transition-all"
-                >
-                  Open Grid Maker <ChevronRight className="w-4 h-4 stroke-[3]" />
-                </Link>
-              </div>
-            </div>
-            <div className="w-24 h-24 sm:w-36 sm:h-36 bg-white/10 rounded-3xl flex items-center justify-center border-2 border-white/20 shrink-0 z-10 overflow-hidden">
-              <Grid className="w-12 h-12 sm:w-16 sm:h-16 text-white" />
-            </div>
-          </div>
-
-          <div className="bg-[#F3E8FF] border-2 border-purple-200/90 text-slate-900 p-6 sm:p-9 rounded-[2.5rem] shadow-md relative overflow-hidden flex flex-row items-center justify-between gap-4">
-            <div className="space-y-3 max-w-[65%] sm:max-w-lg z-10">
-              <h3 className="text-xl sm:text-3xl font-black leading-tight text-[#1E1B4B]">
-                Idea Generator
-              </h3>
-              <p className="text-xs sm:text-sm font-semibold text-purple-900/75 leading-relaxed">
-                Stuck on what to sketch next? Generate fresh drawing prompts and creative ideas in seconds.
-              </p>
-              <div className="pt-1">
-                <Link
-                  href="/generator"
-                  onClick={triggerHaptic}
-                  className="inline-flex items-center gap-1.5 bg-purple-600 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider border-b-4 border-purple-800 hover:bg-purple-700 active:border-b-0 active:translate-y-1 transition-all shadow-md"
-                >
-                  Generate Ideas <ChevronRight className="w-4 h-4 stroke-[3]" />
-                </Link>
-              </div>
-            </div>
-            <div className="w-24 h-24 sm:w-36 sm:h-36 bg-purple-200/70 rounded-3xl flex items-center justify-center border-2 border-purple-300/80 shrink-0 z-10 overflow-hidden">
-              <Lightbulb className="w-12 h-12 sm:w-16 sm:h-16 text-purple-700" />
-            </div>
-          </div>
         </section>
       </main>
 
@@ -1096,7 +1002,7 @@ export default function DashboardPage() {
         >
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
             <nav
-              className={`w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2 ${
+              className={`w-full max-w-md mx-auto h-[56px] grid grid-cols-4 items-stretch justify-items-center relative px-3 ${
                 showNavTour ? "pointer-events-none" : ""
               }`}
             >
@@ -1115,8 +1021,8 @@ export default function DashboardPage() {
                     <div
                       className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
                         isActive
-                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]"
-                          : "w-[38px] h-[38px]"
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[52px] h-[38px]"
+                          : "w-[40px] h-[40px]"
                       }`}
                     >
                       <div className="relative flex items-center justify-center w-full h-full">

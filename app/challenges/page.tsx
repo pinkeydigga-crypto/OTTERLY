@@ -5,9 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
-  ArrowLeft, CheckCircle2, LayoutDashboard,
-  Swords, Scan, Trophy, Compass, User, Settings, PanelLeft, X, ChevronRight,
-  Sparkles, Check, ShieldAlert, Palette, Grid, Zap, RefreshCw, Star, Volume2, VolumeX, Info, Ghost, Lightbulb
+  ArrowLeft, CheckCircle2, Home,
+  Swords, Trophy, User, Settings, PanelLeft, X, ChevronRight,
+  Sparkles, Check, ShieldAlert, Zap, RefreshCw, Star, Volume2, VolumeX, Info, Ghost, Lightbulb
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { updateActivityStreak } from "@/lib/streak";
@@ -16,8 +16,25 @@ import LoadingScreen from "@/components/LoadingScreen";
 
 const MAX_CHALLENGE_XP = 200;
 
-const QUIZ_NAV_ICON_URL =
-  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png";
+const HOME_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/dahbord.png";
+
+const CHALLENGES_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/challanges.png";
+
+const LEADERBOARD_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/leaderboard.png";
+
+const TOOLS_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/toolsnav.png";
+
+const SIDEBAR_ITEMS = [
+  { name: "Home", path: "/dashboard", icon: Home },
+  { name: "Challenges", path: "/challenges", icon: Swords },
+  { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
+  { name: "Profile", path: "/profile", icon: User },
+  { name: "Settings", path: "/settings", icon: Settings },
+];
 
 declare global {
   interface Window {
@@ -386,7 +403,7 @@ const CAR_STEPS: TutorialStep[] = [
     step: 5,
     title: "Step 5: Add Window Shine, Shading and Shadow",
     instruction: "Add small shine lines on the windows, shade the tires and body lightly, and draw a ground shadow below.",
-    tips: ["Keep window highlights clean", "Blend the ground shadow softly"],
+    tips: ["Keep window highlights clean", "Blend the ground shadow smoothly"],
     imageUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/car4.jpeg"
   }
 ];
@@ -1795,55 +1812,30 @@ export default function ChallengesPage() {
     activeStepList.length > 2 &&
     currentStep >= activeStepList.length - 2;
 
-  const desktopNavItems = [
-    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { name: "Tools", path: "/tools", icon: Sparkles },
-    { name: "Practice", path: "/practice", icon: Palette },
-    { name: "Grid Maker", path: "/grid-maker", icon: Grid },
-    { name: "Challenges", path: "/challenges", active: true, icon: Swords },
-    { name: "Scan", path: "/scan", icon: Scan },
-    { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
-    { name: "Learning Path", path: "/learning-path", icon: Compass },
-    { name: "Profile", path: "/profile", icon: User },
-    { name: "Settings", path: "/settings", icon: Settings },
-  ];
-
   const mobileGamifiedNav = [
     {
       path: "/dashboard",
       label: "Home",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[26px] h-[26px]",
+      iconUrl: HOME_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/challenges",
       label: "Challenges",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[26px] h-[26px]",
-    },
-    {
-      path: "/quiz",
-      label: "Quiz",
-      iconUrl: QUIZ_NAV_ICON_URL,
-      sizeClass: "w-[46px] h-[46px] scale-110",
-    },
-    {
-      path: "/scan",
-      label: "Scan",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
+      iconUrl: CHALLENGES_NAV_ICON_URL,
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
+      iconUrl: LEADERBOARD_NAV_ICON_URL,
       sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/tools",
       label: "Tools",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
-      sizeClass: "w-[26px] h-[26px]",
+      iconUrl: TOOLS_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
   ];
 
@@ -1992,7 +1984,7 @@ export default function ChallengesPage() {
             onClick={() => setIsMobileSidebarOpen(false)}
           />
 
-          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-between shadow-2xl z-10">
+          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-start shadow-2xl z-10 overflow-hidden select-none">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <Image
@@ -2011,9 +2003,10 @@ export default function ChallengesPage() {
                 </button>
               </div>
 
-              <nav className="space-y-1.5 overflow-y-auto max-h-[calc(100vh-140px)]">
-                {desktopNavItems.map((item) => {
+              <nav className="space-y-2.5">
+                {SIDEBAR_ITEMS.map((item) => {
                   const Icon = item.icon;
+                  const isActive = item.path === "/challenges";
                   return (
                     <Link
                       key={item.name}
@@ -2022,13 +2015,13 @@ export default function ChallengesPage() {
                         triggerHaptic();
                         setIsMobileSidebarOpen(false);
                       }}
-                      className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                        item.active
+                      className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
+                        isActive
                           ? "bg-[#2563EB] text-white border-b-4 border-blue-800"
-                          : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       }`}
                     >
-                      <Icon className="w-5 h-5 shrink-0" />
+                      <Icon className="w-6 h-6 shrink-0" />
                       <span>{item.name}</span>
                     </Link>
                   );
@@ -2039,7 +2032,7 @@ export default function ChallengesPage() {
         </div>
       )}
 
-      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-between p-6 shrink-0">
+      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-start p-6 shrink-0 h-screen fixed top-0 left-0 overflow-hidden select-none z-30">
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <Image
@@ -2052,21 +2045,22 @@ export default function ChallengesPage() {
             />
           </div>
 
-          <nav className="space-y-1.5">
-            {desktopNavItems.map((item) => {
+          <nav className="space-y-2.5">
+            {SIDEBAR_ITEMS.map((item) => {
               const Icon = item.icon;
+              const isActive = item.path === "/challenges";
               return (
                 <Link
                   key={item.name}
                   href={item.path}
                   onClick={triggerHaptic}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                    item.active
+                  className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
+                    isActive
                       ? "bg-[#2563EB] text-white border-b-4 border-blue-800"
-                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                   }`}
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
+                  <Icon className="w-6 h-6 shrink-0" />
                   <span>{item.name}</span>
                 </Link>
               );
@@ -2075,7 +2069,7 @@ export default function ChallengesPage() {
         </div>
       </aside>
 
-      <main className="flex-1 p-4 sm:p-6 max-w-2xl mx-auto w-full space-y-4 overflow-y-auto">
+      <main className="flex-1 md:pl-64 p-4 sm:p-6 max-w-2xl mx-auto w-full space-y-4 overflow-y-auto">
 
         <div className="hidden md:flex items-center justify-between">
           <Link
@@ -2419,7 +2413,7 @@ export default function ChallengesPage() {
       {!isMobileSidebarOpen && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
-            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
+            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-4 items-stretch justify-items-center relative px-3">
               {mobileGamifiedNav.map((item) => {
                 const isActive = item.path === "/challenges";
 
@@ -2434,8 +2428,8 @@ export default function ChallengesPage() {
                     <div
                       className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
                         isActive
-                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[48px] h-[36px]"
-                          : "w-[38px] h-[38px]"
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[52px] h-[38px]"
+                          : "w-[40px] h-[40px]"
                       }`}
                     >
                       <div className="relative flex items-center justify-center w-full h-full">

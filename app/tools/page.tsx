@@ -9,45 +9,44 @@ import { useOfflineGuard } from "@/hooks/useOfflineGuard";
 import LoadingScreen from "@/components/LoadingScreen";
 import FloatingChatBubble from "@/components/FloatingChatBubble";
 import {
-  LayoutDashboard,
+  Home,
   Swords,
-  Scan,
   Trophy,
-  Compass,
   User,
   Settings,
-  Palette,
-  Grid,
-  Sparkles,
   PanelLeft,
   ChevronRight,
-  MoreHorizontal,
   X,
-  HelpCircle,
 } from "lucide-react";
 
-interface Profile {
-  id: string;
-  name: string;
-  username: string;
-  email: string;
-  avatar_url: string;
-  xp: number;
-  streak: number;
-}
+const HOME_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/dahbord.png";
 
-const sanitizeString = (str: string) => {
-  return str.replace(/<[^>]*>?/gm, "").trim();
-};
+const CHALLENGES_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/challanges.png";
+
+const LEADERBOARD_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/leaderboard.png";
+
+const TOOLS_NAV_ICON_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/toolsnav.png";
+
+const SIDEBAR_ITEMS = [
+  { name: "Home", path: "/dashboard", icon: Home },
+  { name: "Challenges", path: "/challenges", icon: Swords },
+  { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
+  { name: "Profile", path: "/profile", icon: User },
+  { name: "Settings", path: "/settings", icon: Settings },
+];
 
 export default function ToolsPage() {
   const router = useRouter();
   const isOffline = useOfflineGuard();
 
-  const logoUrl = "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/LOGO.png";
+  const logoUrl =
+    "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/LOGO.png";
 
   const [loading, setLoading] = useState(true);
-  const [profile, setProfile] = useState<Profile | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   const triggerHaptic = () => {
@@ -58,105 +57,56 @@ export default function ToolsPage() {
     }
   };
 
-  const fetchUserData = useCallback(async () => {
+  const verifySession = useCallback(async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       const user = session?.user || (await supabase.auth.getUser()).data.user;
 
-      if (!user) {
-        if (!isOffline && typeof window !== "undefined" && navigator.onLine) {
-          router.replace("/login");
-        }
-        return;
-      }
-
-      const { data: profileData } = await supabase
-        .from("profiles")
-        .select("id, name, username, email, avatar_url, xp, streak")
-        .eq("id", user.id)
-        .maybeSingle();
-
-      if (profileData) {
-        setProfile(profileData);
+      if (!user && !isOffline && typeof window !== "undefined" && navigator.onLine) {
+        router.replace("/login");
       }
     } catch (err) {
-      console.error("Tools profile fetch error:", err);
+      console.error("Tools session check error:", err);
     } finally {
       setLoading(false);
     }
   }, [router, isOffline]);
 
   useEffect(() => {
-    fetchUserData();
-  }, [fetchUserData]);
+    void verifySession();
+  }, [verifySession]);
 
   if (loading) {
     return <LoadingScreen />;
   }
 
-  const rawUserName = profile?.name || profile?.username || "Artist";
-  const sanitizedName = sanitizeString(rawUserName);
-  const formattedUserName = `${sanitizedName.charAt(0).toUpperCase()}${sanitizedName.slice(1)}!`;
-  const userXp = Number(profile?.xp) || 0;
-
-  const navItems = [
-    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { name: "Tools", path: "/tools", active: true, icon: Sparkles },
-    { name: "Practice", path: "/practice", icon: Palette },
-    { name: "Grid Maker", path: "/grid-maker", icon: Grid },
-    { name: "Challenges", path: "/challenges", icon: Swords },
-    { name: "Quiz", path: "/quiz", icon: HelpCircle },
-    { name: "Scan", path: "/scan", icon: Scan },
-    { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
-    { name: "Learning Path", path: "/learning-path", icon: Compass },
-    { name: "Profile", path: "/profile", icon: User },
-    { name: "Settings", path: "/settings", icon: Settings }
-  ];
-
-  const mobileGamifiedNav: Array<{
-    path: string;
-    label: string;
-    iconUrl: string;
-    sizeClass: string;
-    isCustomIcon?: boolean;
-  }> = [
+  const mobileGamifiedNav = [
     {
       path: "/dashboard",
       label: "Home",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/HOME.png",
-      sizeClass: "w-[32px] h-[32px]"
+      iconUrl: HOME_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/challenges",
       label: "Challenges",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/SWORD.png",
-      sizeClass: "w-[32px] h-[32px]"
-    },
-    {
-      path: "/quiz",
-      label: "Quiz",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otterleo_quiz_icon.png",
-      sizeClass: "w-[32px] h-[32px]"
-    },
-    {
-      path: "/scan",
-      label: "Scan",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/EYES%20NAV.png",
-      sizeClass: "w-[36px] h-[36px]"
+      iconUrl: CHALLENGES_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/leaderboard",
       label: "Leaderboard",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/Glossy%20Golden%20Crown%20Icon%20(2)%20(1).png",
-      sizeClass: "w-[36px] h-[36px]"
+      iconUrl: LEADERBOARD_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
     },
     {
       path: "/tools",
       label: "Tools",
-      iconUrl: "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/settingnav.png",
-      sizeClass: "w-[32px] h-[32px]",
-      isCustomIcon: false
-    }
+      iconUrl: TOOLS_NAV_ICON_URL,
+      sizeClass: "w-[30px] h-[30px]",
+    },
   ];
 
   return (
@@ -194,7 +144,7 @@ export default function ToolsPage() {
               setIsMobileSidebarOpen(false);
             }}
           />
-          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-between shadow-2xl z-10">
+          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-start shadow-2xl z-10 overflow-hidden select-none">
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <Image
@@ -215,10 +165,9 @@ export default function ToolsPage() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <nav className="space-y-1.5 overflow-y-auto max-h-[calc(100vh-200px)]">
-                {navItems.map((item) => {
+              <nav className="space-y-2.5">
+                {SIDEBAR_ITEMS.map((item) => {
                   const Icon = item.icon;
-                  const isCurrent = item.path === "/tools";
                   return (
                     <Link
                       key={item.name}
@@ -227,37 +176,20 @@ export default function ToolsPage() {
                         triggerHaptic();
                         setIsMobileSidebarOpen(false);
                       }}
-                      className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                        isCurrent
-                          ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                          : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                      }`}
+                      className="flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                     >
-                      <Icon className="w-5 h-5 shrink-0" />
+                      <Icon className="w-6 h-6 shrink-0" />
                       <span>{item.name}</span>
                     </Link>
                   );
                 })}
               </nav>
             </div>
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
-              <Image
-                src={profile?.avatar_url || "https://api.dicebear.com/7.x/bottts/svg?seed=BlueBot"}
-                alt="User Avatar"
-                width={40}
-                height={40}
-                className="w-10 h-10 rounded-xl object-cover bg-blue-100"
-              />
-              <div className="overflow-hidden">
-                <p className="text-sm font-black text-[#0F172A] truncate">{formattedUserName}</p>
-                <p className="text-xs font-bold text-blue-600">Level {Math.floor(userXp / 100) + 1}</p>
-              </div>
-            </div>
           </aside>
         </div>
       )}
 
-      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-between p-6 shrink-0">
+      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-start p-6 shrink-0 h-screen fixed top-0 left-0 overflow-hidden select-none z-30">
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <Image
@@ -269,44 +201,26 @@ export default function ToolsPage() {
               priority
             />
           </div>
-          <nav className="space-y-1.5">
-            {navItems.map((item) => {
+          <nav className="space-y-2.5">
+            {SIDEBAR_ITEMS.map((item) => {
               const Icon = item.icon;
-              const isCurrent = item.path === "/tools";
               return (
                 <Link
                   key={item.name}
                   href={item.path}
                   onClick={triggerHaptic}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-black text-sm transition-all ${
-                    isCurrent
-                      ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-                  }`}
+                  className="flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
+                  <Icon className="w-6 h-6 shrink-0" />
                   <span>{item.name}</span>
                 </Link>
               );
             })}
           </nav>
         </div>
-        <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
-          <Image
-            src={profile?.avatar_url || "https://api.dicebear.com/7.x/bottts/svg?seed=BlueBot"}
-            alt="User Avatar"
-            width={40}
-            height={40}
-            className="w-10 h-10 rounded-xl object-cover bg-blue-100"
-          />
-          <div className="overflow-hidden">
-            <p className="text-sm font-black text-[#0F172A] truncate">{formattedUserName}</p>
-            <p className="text-xs font-bold text-blue-600">Level {Math.floor(userXp / 100) + 1}</p>
-          </div>
-        </div>
       </aside>
 
-      <main className="flex-1 p-4 sm:p-8 max-w-5xl mx-auto space-y-6 overflow-y-auto w-full pb-16">
+      <main className="flex-1 md:pl-64 p-4 sm:p-8 max-w-5xl mx-auto space-y-6 overflow-y-auto w-full pb-16">
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-black text-[#0B192C] tracking-tight">Settings and Profile</h1>
           <p className="text-xs sm:text-sm font-semibold text-slate-500">Manage your profile and account settings.</p>
@@ -383,9 +297,9 @@ export default function ToolsPage() {
       <FloatingChatBubble />
 
       {!isMobileSidebarOpen && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[430px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto z-[399] transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden">
           <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
-            <nav className="w-full max-w-md mx-auto h-[62px] grid grid-cols-6 items-stretch justify-items-center relative px-2">
+            <nav className="w-full max-w-md mx-auto h-[56px] grid grid-cols-4 items-stretch justify-items-center relative px-3">
               {mobileGamifiedNav.map((item) => {
                 const isActive = item.path === "/tools";
 
@@ -399,19 +313,17 @@ export default function ToolsPage() {
                   >
                     <div
                       className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
-                        isActive ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[52px] h-[42px]" : "w-[44px] h-[44px]"
+                        isActive
+                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[52px] h-[38px]"
+                          : "w-[40px] h-[40px]"
                       }`}
                     >
                       <div className="relative flex items-center justify-center w-full h-full">
-                        {item.isCustomIcon ? (
-                          <MoreHorizontal className="w-6 h-6 text-slate-700 drop-shadow-sm select-none" />
-                        ) : (
-                          <img
-                            alt={item.label}
-                            className={`${item.sizeClass} object-contain drop-shadow-sm select-none`}
-                            src={item.iconUrl}
-                          />
-                        )}
+                        <img
+                          alt={item.label}
+                          className={`${item.sizeClass} object-contain rounded-lg drop-shadow-sm select-none`}
+                          src={item.iconUrl}
+                        />
                       </div>
                     </div>
                   </Link>

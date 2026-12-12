@@ -179,7 +179,6 @@ function normalizeAiResult(
       : fallback.slice(0, maxCount);
   };
 
-  // 2 short ~1-line points for strengths
   const strengths = toPoints(
     raw.strengths,
     [
@@ -189,7 +188,6 @@ function normalizeAiResult(
     2
   );
 
-  // 2 ~4-line points for areasToImprove
   const areasToImprove = toPoints(
     raw.areasToImprove,
     [
@@ -199,7 +197,6 @@ function normalizeAiResult(
     2
   );
 
-  // Short ~2-line practice drill
   const practiceRecommendation =
     typeof raw.practiceRecommendation === "string" && raw.practiceRecommendation.trim()
       ? raw.practiceRecommendation.trim().slice(0, 260)
@@ -226,15 +223,10 @@ function normalizeAiResult(
 const isValidUUID = (id: string) =>
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
-const getTodayLocalDate = () => {
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
-
-function buildPrompt(skillLevel: "Beginner" | "Intermediate" | "Advanced"): string {
+function buildPrompt(
+  skillLevel: "Beginner" | "Intermediate" | "Advanced",
+  challengeContext?: string
+): string {
   const toneGuide =
     skillLevel === "Beginner"
       ? "Beginner level: simple, easy English without complex art jargon."
@@ -242,7 +234,11 @@ function buildPrompt(skillLevel: "Beginner" | "Intermediate" | "Advanced"): stri
       ? "Intermediate level: clear, practical English on proportions and shading."
       : "Advanced level: clear, helpful English on values, edges, and form planes.";
 
-  return `You are Otto, a friendly art mentor. Level: ${skillLevel}. ${toneGuide}
+  const contextLine = challengeContext
+    ? `Challenge Focus: ${challengeContext}. Evaluate how well the artwork matches this challenge.`
+    : "";
+
+  return `You are Otto, a friendly art mentor. Level: ${skillLevel}. ${toneGuide} ${contextLine}
 If NOT a drawing/sketch/painting/design, return ONLY:
 {"isDrawing":false,"message":"Please upload a valid artwork, sketch, or drawing. Otto AI only analyzes art. (#106)"}
 
@@ -458,41 +454,22 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json().catch(() => null);
-    const todayStr = getTodayLocalDate();
 
-    // Fetch last_scanned_at and user's skill_level before scanning
-    const { data: profileData, error: dbQueryError } = await supabaseAdmin
+    const { data: profileData } = await supabaseAdmin
       .from("profiles")
-      .select("last_scanned_at, skill_level")
+      .select("skill_level")
       .eq("id", verifiedUserId)
       .maybeSingle();
 
-    const previousLastScannedAt: string | null = profileData?.last_scanned_at ?? null;
     const userSkillLevel = normalizeSkillLevel(profileData?.skill_level);
-
-    if (!dbQueryError && previousLastScannedAt) {
-      const lastScanDate = new Date(previousLastScannedAt);
-      const lastYear = lastScanDate.getFullYear();
-      const lastMonth = String(lastScanDate.getMonth() + 1).padStart(2, "0");
-      const lastDay = String(lastScanDate.getDate()).padStart(2, "0");
-      const dbScanDateStr = `${lastYear}-${lastMonth}-${lastDay}`;
-
-      if (dbScanDateStr === todayStr) {
-        return NextResponse.json(
-          {
-            isDrawing: false,
-            lockActive: true,
-            message: "Your scan limit is out. Come back tomorrow!",
-            errorCode: "#101",
-          },
-          { status: 423 }
-        );
-      }
-    }
 
     if (GEMINI_KEYS.length === 0 && GROQ_KEYS.length === 0) {
       return NextResponse.json(
-        { isDrawing: false, message: "Something went wrong. Please try again later. (#102)", errorCode: "#102" },
+        {
+          isDrawing: false,
+          message: "Something went wrong. Please try again later. (#102)",
+          errorCode: "#102",
+        },
         { status: 500 }
       );
     }
@@ -503,6 +480,11 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
+    const challengeContext =
+      typeof body.challengeTitle === "string" && body.challengeTitle.trim()
+        ? body.challengeTitle.trim().slice(0, 140)
+        : undefined;
 
     const imageStr = body.image;
     let declaredMime = "image/jpeg";
@@ -516,14 +498,22 @@ export async function POST(req: Request) {
 
     if (!ALLOWED_MIME_TYPES.includes(declaredMime)) {
       return NextResponse.json(
-        { isDrawing: false, message: "Format not supported. Please upload JPG, PNG, or WEBP. (#105)", errorCode: "#105" },
+        {
+          isDrawing: false,
+          message: "Format not supported. Please upload JPG, PNG, or WEBP. (#105)",
+          errorCode: "#105",
+        },
         { status: 400 }
       );
     }
 
     if (base64Data.length > MAX_BASE64_CHARS) {
       return NextResponse.json(
-        { isDrawing: false, message: "Image size too large. Maximum allowed limit is 5MB. (#104)", errorCode: "#104" },
+        {
+          isDrawing: false,
+          message: "Image size too large. Maximum allowed limit is 5MB. (#104)",
+          errorCode: "#104",
+        },
         { status: 400 }
       );
     }
@@ -531,7 +521,11 @@ export async function POST(req: Request) {
     const buffer = Buffer.from(base64Data, "base64");
     if (buffer.length === 0 || buffer.length > MAX_IMAGE_BYTES) {
       return NextResponse.json(
-        { isDrawing: false, message: "Image size too large. Maximum allowed limit is 5MB. (#104)", errorCode: "#104" },
+        {
+          isDrawing: false,
+          message: "Image size too large. Maximum allowed limit is 5MB. (#104)",
+          errorCode: "#104",
+        },
         { status: 400 }
       );
     }
@@ -544,12 +538,11 @@ export async function POST(req: Request) {
       );
     }
 
-    const promptText = buildPrompt(userSkillLevel);
+    const promptText = buildPrompt(userSkillLevel, challengeContext);
     const dataUrl = `data:${detectedMime};base64,${base64Data}`;
 
     let rawParsed: Record<string, unknown> | null = null;
 
-    // 1. Try Gemini keys & models first (fast-skip key if exhausted/rate-limited)
     if (GEMINI_KEYS.length > 0 && Date.now() < deadline) {
       geminiLoop: for (const gemKey of GEMINI_KEYS) {
         for (const modelName of MODELS_TO_TRY) {
@@ -574,7 +567,6 @@ export async function POST(req: Request) {
       }
     }
 
-    // 2. Fallback to Groq keys if Gemini keys exhaust or fail
     if (!rawParsed && GROQ_KEYS.length > 0 && Date.now() < deadline) {
       groqLoop: for (const gKey of GROQ_KEYS) {
         for (const gModel of GROQ_VISION_MODELS) {
@@ -607,29 +599,9 @@ export async function POST(req: Request) {
       );
     }
 
-    const isDrawingValid =
-      jsonResult.isDrawing === true ||
-      jsonResult.isDrawing === "true" ||
-      String(jsonResult.isDrawing).toLowerCase() === "true";
-
-    if (isDrawingValid) {
-      const nowTimestampz = new Date().toISOString();
-      let updateQuery = supabaseAdmin
-        .from("profiles")
-        .update({ last_scanned_at: nowTimestampz })
-        .eq("id", verifiedUserId);
-
-      if (previousLastScannedAt) {
-        updateQuery = updateQuery.eq("last_scanned_at", previousLastScannedAt);
-      } else {
-        updateQuery = updateQuery.is("last_scanned_at", null);
-      }
-
-      await updateQuery;
-    }
-
     if (!jsonResult.message) {
-      jsonResult.message = "Please upload a valid artwork, sketch, or drawing. Otto AI only analyzes art. (#106)";
+      jsonResult.message =
+        "Please upload a valid artwork, sketch, or drawing. Otto AI only analyzes art. (#106)";
     }
 
     return NextResponse.json(jsonResult, { status: 200 });
