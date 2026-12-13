@@ -9,19 +9,13 @@ import { useOfflineGuard } from "@/hooks/useOfflineGuard";
 import LoadingScreen from "@/components/LoadingScreen";
 import DashboardTour from "@/components/DashboardTour";
 import ConfettiBurst from "@/components/ConfettiBurst";
-import FloatingChatBubble from "@/components/FloatingChatBubble";
+import OtterleoNavShell, { triggerNavHaptic } from "@/components/OtterleoNavShell";
 import {
-  Home,
-  Swords,
   Trophy,
-  User,
-  Settings,
   Star,
   Flame,
-  PanelLeft,
   Palette,
   ArrowRight,
-  X,
   MessageCircle,
 } from "lucide-react";
 
@@ -36,18 +30,6 @@ interface Profile {
   created_at?: string;
 }
 
-const HOME_NAV_ICON_URL =
-  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/dahbord.png";
-
-const CHALLENGES_NAV_ICON_URL =
-  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/challanges.png";
-
-const LEADERBOARD_NAV_ICON_URL =
-  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/leaderboard.png";
-
-const TOOLS_NAV_ICON_URL =
-  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/toolsnav.png";
-
 const OTTO_CHAT_CARD_IMAGE_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/chat.jpeg";
 
@@ -58,14 +40,6 @@ const DASHBOARD_CACHE_KEY = "otterleo_dashboard_cache_v1";
 const DASHBOARD_CACHE_TTL_MS = 90 * 1000;
 const NAV_TOUR_STORAGE_KEY = "otterleo_nav_tour_done_v1";
 const STREAK_POPUP_DATE_KEY = "streak_popup_shown_date";
-
-const SIDEBAR_ITEMS = [
-  { name: "Home", path: "/dashboard", icon: Home },
-  { name: "Challenges", path: "/challenges", icon: Swords },
-  { name: "Leaderboard", path: "/leaderboard", icon: Trophy },
-  { name: "Profile", path: "/profile", icon: User },
-  { name: "Settings", path: "/settings", icon: Settings },
-];
 
 const getLocalDateString = (date = new Date()) => {
   const year = date.getFullYear();
@@ -90,13 +64,10 @@ export default function DashboardPage() {
 
   const welcomeMascotUrl =
     "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/otto%20dahsbaord%20mascot.png";
-  const logoUrl =
-    "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/LOGO.png";
 
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [userRank, setUserRank] = useState<number | string>("-");
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showStreakPopup, setShowStreakPopup] = useState(false);
   const [showNavTour, setShowNavTour] = useState(false);
@@ -114,11 +85,7 @@ export default function DashboardPage() {
   }, [profile]);
 
   const triggerHaptic = () => {
-    if (typeof window !== "undefined" && "vibrate" in navigator) {
-      try {
-        navigator.vibrate(15);
-      } catch {}
-    }
+    triggerNavHaptic();
   };
 
   const playCelebrationSound = useCallback(async () => {
@@ -594,53 +561,22 @@ export default function DashboardPage() {
     touchEndX.current = null;
   };
 
-  const mobileGamifiedNav = [
-    {
-      tourId: "nav-tour-home",
-      path: "/dashboard",
-      label: "Home",
-      iconUrl: HOME_NAV_ICON_URL,
-      sizeClass: "w-[30px] h-[30px]",
-    },
-    {
-      tourId: "nav-tour-challenges",
-      path: "/challenges",
-      label: "Challenges",
-      iconUrl: CHALLENGES_NAV_ICON_URL,
-      sizeClass: "w-[30px] h-[30px]",
-    },
-    {
-      tourId: "nav-tour-leaderboard",
-      path: "/leaderboard",
-      label: "Leaderboard",
-      iconUrl: LEADERBOARD_NAV_ICON_URL,
-      sizeClass: "w-[30px] h-[30px]",
-    },
-    {
-      tourId: "nav-tour-tools",
-      path: "/tools",
-      label: "Tools",
-      iconUrl: TOOLS_NAV_ICON_URL,
-      sizeClass: "w-[30px] h-[30px]",
-    },
-  ];
-
   const currentSlideData = slidesData[currentSlide];
 
   return (
-    <div className="min-h-screen bg-[#F6FAFF] flex flex-col md:flex-row tracking-tight pb-24 md:pb-0 font-sans overflow-x-hidden relative">
+    <>
       {showStreakPopup && userStreak > 1 && (
         <div className="fixed inset-0 z-[9999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-white rounded-[2.5rem] max-w-sm w-full overflow-hidden shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 border border-slate-100">
             <div className="relative bg-[#0D47A1] pt-6 pb-4 px-6 flex items-center justify-between overflow-hidden shadow-inner">
-              <Star className="absolute top-2.5 left-4 w-4 h-4 text-amber-200 fill-amber-200 opacity-90 pointer-events-none animate-pulse" />
-              <Star className="absolute bottom-2 left-[18%] w-3.5 h-3.5 text-yellow-300 fill-yellow-300 opacity-80 pointer-events-none" />
-              <Star className="absolute top-3 left-[34%] w-3 h-3 text-orange-300 fill-orange-300 opacity-85 pointer-events-none" />
-              <Star className="absolute bottom-3 left-[48%] w-4 h-4 text-amber-100 fill-amber-100 opacity-90 pointer-events-none animate-pulse" />
-              <Star className="absolute top-2 right-[38%] w-3.5 h-3.5 text-yellow-200 fill-yellow-200 opacity-80 pointer-events-none" />
-              <Star className="absolute bottom-2 right-[24%] w-3 h-3 text-amber-300 fill-amber-300 opacity-85 pointer-events-none" />
-              <Star className="absolute top-3 right-12 w-4 h-4 text-orange-200 fill-orange-200 opacity-90 pointer-events-none animate-pulse" />
-              <Star className="absolute bottom-3 right-3 w-3.5 h-3.5 text-yellow-100 fill-yellow-100 opacity-80 pointer-events-none" />
+              <Star className="top-2.5 left-4 w-4 h-4 text-amber-200 fill-amber-200 opacity-90 pointer-events-none animate-pulse absolute" />
+              <Star className="bottom-2 left-[18%] w-3.5 h-3.5 text-yellow-300 fill-yellow-300 opacity-80 pointer-events-none absolute" />
+              <Star className="top-3 left-[34%] w-3 h-3 text-orange-300 fill-orange-300 opacity-85 pointer-events-none absolute" />
+              <Star className="bottom-3 left-[48%] w-4 h-4 text-amber-100 fill-amber-100 opacity-90 pointer-events-none animate-pulse absolute" />
+              <Star className="top-2 right-[38%] w-3.5 h-3.5 text-yellow-200 fill-yellow-200 opacity-80 pointer-events-none absolute" />
+              <Star className="bottom-2 right-[24%] w-3 h-3 text-amber-300 fill-amber-300 opacity-85 pointer-events-none absolute" />
+              <Star className="top-3 right-12 w-4 h-4 text-orange-200 fill-orange-200 opacity-90 pointer-events-none animate-pulse absolute" />
+              <Star className="bottom-3 right-3 w-3.5 h-3.5 text-yellow-100 fill-yellow-100 opacity-80 pointer-events-none absolute" />
 
               <div className="relative z-20 flex items-center gap-3 bg-white/15 backdrop-blur-md border border-white/25 px-5 py-3 rounded-2xl text-white shadow-md">
                 <div className="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center shadow-lg shrink-0">
@@ -671,6 +607,7 @@ export default function DashboardPage() {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => {
                   triggerHaptic();
                   setShowStreakPopup(false);
@@ -685,126 +622,13 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <header className="md:hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => {
-              triggerHaptic();
-              setIsMobileSidebarOpen(true);
-            }}
-            className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-all border border-slate-200"
-            aria-label="Open sidebar"
-          >
-            <PanelLeft className="w-5 h-5" />
-          </button>
-
-          <Image
-            src={logoUrl}
-            alt="Otterleo Logo"
-            width={120}
-            height={48}
-            className="h-10 w-auto object-contain"
-            priority
-          />
-        </div>
-      </header>
-
-      {isMobileSidebarOpen && (
-        <div className="fixed inset-0 z-[9999] md:hidden flex">
-          <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
-            onClick={() => {
-              triggerHaptic();
-              setIsMobileSidebarOpen(false);
-            }}
-          />
-          <aside className="relative w-72 bg-white h-full p-6 flex flex-col justify-start shadow-2xl z-10 overflow-hidden select-none">
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <Image
-                  src={logoUrl}
-                  alt="Otterleo Logo"
-                  width={120}
-                  height={48}
-                  className="h-10 w-auto object-contain"
-                />
-                <button
-                  onClick={() => {
-                    triggerHaptic();
-                    setIsMobileSidebarOpen(false);
-                  }}
-                  className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-all border border-slate-200"
-                  aria-label="Close sidebar"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <nav className="space-y-2.5">
-                {SIDEBAR_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = item.path === "/dashboard";
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.path}
-                      onClick={() => {
-                        triggerHaptic();
-                        setIsMobileSidebarOpen(false);
-                      }}
-                      className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
-                        isActive
-                          ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                      }`}
-                    >
-                      <Icon className="w-6 h-6 shrink-0" />
-                      <span>{item.name}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-          </aside>
-        </div>
-      )}
-
-      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-start p-6 shrink-0 h-screen fixed top-0 left-0 overflow-hidden select-none z-30">
-        <div className="space-y-8">
-          <div className="flex items-center gap-3">
-            <Image
-              src={logoUrl}
-              alt="Otterleo Logo"
-              width={160}
-              height={64}
-              className="h-14 sm:h-16 w-auto object-contain"
-              priority
-            />
-          </div>
-          <nav className="space-y-2.5">
-            {SIDEBAR_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = item.path === "/dashboard";
-              return (
-                <Link
-                  key={item.name}
-                  href={item.path}
-                  onClick={triggerHaptic}
-                  className={`flex items-center gap-3.5 px-5 py-4 rounded-2xl font-black text-base transition-all ${
-                    isActive
-                      ? "bg-[#2563EB] text-white border-b-4 border-blue-800 active:border-b-0 active:translate-y-1"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                  }`}
-                >
-                  <Icon className="w-6 h-6 shrink-0" />
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      </aside>
-
-      <main className="flex-1 md:pl-64 p-4 sm:p-8 max-w-7xl mx-auto space-y-6 overflow-y-auto w-full">
+      <OtterleoNavShell
+        activePath="/dashboard"
+        outerClassName="min-h-screen bg-[#F6FAFF] flex flex-col md:flex-row tracking-tight pb-24 md:pb-0 font-sans overflow-x-hidden relative"
+        mainClassName="flex-1 md:pl-64 p-4 sm:p-8 max-w-7xl mx-auto space-y-6 overflow-y-auto w-full"
+        hideBottomNav={showStreakPopup}
+        bottomNavTourActive={showNavTour}
+      >
         <div
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
@@ -850,6 +674,7 @@ export default function DashboardPage() {
               {slidesData.map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => {
                     triggerHaptic();
                     setCurrentSlide(idx);
@@ -972,74 +797,25 @@ export default function DashboardPage() {
             </div>
           </div>
         </section>
-      </main>
 
-      <DashboardTour
-        isOpen={showNavTour}
-        onFinish={() => {
-          if (typeof window !== "undefined") {
-            localStorage.setItem(NAV_TOUR_STORAGE_KEY, "true");
-          }
-          setShowNavTour(false);
-          if ((Number(profile?.streak) || 1) <= 1) {
-            setShowConfetti(true);
-          }
-        }}
-      />
+        <DashboardTour
+          isOpen={showNavTour}
+          onFinish={() => {
+            if (typeof window !== "undefined") {
+              localStorage.setItem(NAV_TOUR_STORAGE_KEY, "true");
+            }
+            setShowNavTour(false);
+            if ((Number(profile?.streak) || 1) <= 1) {
+              setShowConfetti(true);
+            }
+          }}
+        />
 
-      <ConfettiBurst
-        trigger={showConfetti}
-        onComplete={() => setShowConfetti(false)}
-      />
-
-      <FloatingChatBubble />
-
-      {!showStreakPopup && !isMobileSidebarOpen && (
-        <div
-          className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:right-auto sm:w-[410px] sm:mx-auto transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden ${
-            showNavTour ? "z-[10002]" : "z-[399]"
-          }`}
-        >
-          <div className="w-full rounded-full border transition-colors duration-300 pointer-events-auto backdrop-blur-2xl shadow-2xl overflow-hidden bg-[#F0F6FF]/95 border-blue-100/80 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
-            <nav
-              className={`w-full max-w-md mx-auto h-[56px] grid grid-cols-4 items-stretch justify-items-center relative px-3 ${
-                showNavTour ? "pointer-events-none" : ""
-              }`}
-            >
-              {mobileGamifiedNav.map((item) => {
-                const isActive = item.path === "/dashboard";
-
-                return (
-                  <Link
-                    key={item.label}
-                    id={item.tourId}
-                    href={item.path}
-                    onClick={triggerHaptic}
-                    aria-label={item.label}
-                    className="group relative w-full h-full flex flex-col items-center justify-center focus:outline-none select-none cursor-pointer hover:scale-105 active:scale-95 transition-transform duration-150 pointer-events-auto"
-                  >
-                    <div
-                      className={`relative flex flex-col items-center justify-center rounded-full transition-all duration-200 ${
-                        isActive
-                          ? "bg-sky-100/70 border border-[#03A9F4]/70 shadow-xs w-[52px] h-[38px]"
-                          : "w-[40px] h-[40px]"
-                      }`}
-                    >
-                      <div className="relative flex items-center justify-center w-full h-full">
-                        <img
-                          alt={item.label}
-                          className={`${item.sizeClass} object-contain rounded-lg drop-shadow-sm select-none`}
-                          src={item.iconUrl}
-                        />
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-        </div>
-      )}
-    </div>
+        <ConfettiBurst
+          trigger={showConfetti}
+          onComplete={() => setShowConfetti(false)}
+        />
+      </OtterleoNavShell>
+    </>
   );
 }
