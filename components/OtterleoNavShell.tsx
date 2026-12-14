@@ -72,6 +72,8 @@ interface OtterleoNavShellProps {
   outerClassName?: string;
   outerStyle?: React.CSSProperties;
   mainClassName?: string;
+  hideSidebar?: boolean;
+  hideMobileHeader?: boolean;
   hideBottomNav?: boolean;
   hideChatBubble?: boolean;
   bottomNavTourActive?: boolean;
@@ -83,6 +85,8 @@ export default function OtterleoNavShell({
   outerClassName,
   outerStyle,
   mainClassName,
+  hideSidebar = false,
+  hideMobileHeader = false,
   hideBottomNav = false,
   hideChatBubble = false,
   bottomNavTourActive = false,
@@ -173,35 +177,41 @@ export default function OtterleoNavShell({
       style={outerStyle}
       className={
         outerClassName ??
-        "min-h-screen bg-[#F8FAFC] flex flex-col md:flex-row tracking-tight font-sans pb-24 md:pb-0 overflow-x-hidden relative"
+        `min-h-screen bg-[#F8FAFC] flex flex-col ${
+          hideSidebar ? "" : "md:flex-row"
+        } tracking-tight font-sans ${
+          hideBottomNav ? "" : "pb-24 md:pb-0"
+        } overflow-x-hidden relative`
       }
     >
-      <header className="md:hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              triggerNavHaptic();
-              setIsMobileSidebarOpen(true);
-            }}
-            className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-all border border-slate-200 cursor-pointer"
-            aria-label="Open sidebar"
-          >
-            <PanelLeft className="w-5 h-5" />
-          </button>
+      {!hideMobileHeader && (
+        <header className="md:hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                triggerNavHaptic();
+                setIsMobileSidebarOpen(true);
+              }}
+              className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-all border border-slate-200 cursor-pointer"
+              aria-label="Open sidebar"
+            >
+              <PanelLeft className="w-5 h-5" />
+            </button>
 
-          <Image
-            src={LOGO_URL}
-            alt="Otterleo Logo"
-            width={120}
-            height={48}
-            className="h-10 w-auto object-contain"
-            priority
-          />
-        </div>
-      </header>
+            <Image
+              src={LOGO_URL}
+              alt="Otterleo Logo"
+              width={120}
+              height={48}
+              className="h-10 w-auto object-contain"
+              priority
+            />
+          </div>
+        </header>
+      )}
 
-      {isMobileSidebarOpen && (
+      {!hideMobileHeader && isMobileSidebarOpen && (
         <div className="fixed inset-0 z-[9999] md:hidden flex">
           <div
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
@@ -238,26 +248,30 @@ export default function OtterleoNavShell({
         </div>
       )}
 
-      <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-start p-6 shrink-0 h-screen fixed top-0 left-0 overflow-y-auto select-none z-30">
-        <div className="space-y-7">
-          <div className="flex items-center gap-3">
-            <Image
-              src={LOGO_URL}
-              alt="Otterleo Logo"
-              width={160}
-              height={64}
-              className="h-14 sm:h-16 w-auto object-contain"
-              priority
-            />
+      {!hideSidebar && (
+        <aside className="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col justify-start p-6 shrink-0 h-screen fixed top-0 left-0 overflow-y-auto select-none z-30">
+          <div className="space-y-7">
+            <div className="flex items-center gap-3">
+              <Image
+                src={LOGO_URL}
+                alt="Otterleo Logo"
+                width={160}
+                height={64}
+                className="h-14 sm:h-16 w-auto object-contain"
+                priority
+              />
+            </div>
+            {renderSidebarNav(false)}
           </div>
-          {renderSidebarNav(false)}
-        </div>
-      </aside>
+        </aside>
+      )}
 
       <main
         className={
           mainClassName ??
-          "flex-1 md:pl-64 p-4 sm:p-6 max-w-5xl mx-auto w-full space-y-5 overflow-y-auto"
+          `flex-1 ${
+            hideSidebar ? "" : "md:pl-64"
+          } p-4 sm:p-6 max-w-5xl mx-auto w-full space-y-5 overflow-y-auto`
         }
       >
         {children}
@@ -265,7 +279,7 @@ export default function OtterleoNavShell({
 
       {!hideChatBubble && <FloatingChatBubble />}
 
-      {!hideBottomNav && !isMobileSidebarOpen && (
+      {!hideBottomNav && (hideMobileHeader || !isMobileSidebarOpen) && (
         <div
           className={`fixed bottom-4 left-3 right-3 sm:left-auto sm:right-auto sm:w-[430px] sm:mx-auto transition-all duration-300 translate-y-0 opacity-100 pointer-events-none lg:hidden ${
             bottomNavTourActive ? "z-[10002]" : "z-[399]"

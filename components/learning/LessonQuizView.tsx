@@ -2,13 +2,28 @@
 
 import React, { useState } from "react";
 import { Check, Lightbulb, ArrowRight, RotateCcw, AlertCircle } from "lucide-react";
-import { LearningLesson } from "@/types/learning-path";
+import { ArtworkKey, LearningLesson } from "@/types/learning-path";
 import { LessonArtwork } from "./LessonArtworks";
 
 interface LessonQuizViewProps {
   lesson: LearningLesson;
   onBack: () => void;
   onPassQuiz: () => void;
+}
+
+function getOptionArtwork(optionText: string): ArtworkKey | undefined {
+  const normalized = optionText.trim().toLowerCase();
+
+  if (normalized.includes("circle")) return "circle-shape";
+  if (normalized.includes("square")) return "square-shape";
+  if (normalized.includes("triangle")) return "triangle-shape";
+  if (normalized.includes("rectangle")) return "rectangle-shape";
+  if (normalized.includes("straight")) return "straight-line";
+  if (normalized.includes("curved")) return "curved-line";
+  if (normalized.includes("zigzag")) return "zigzag-line";
+  if (normalized.includes("wavy")) return "wavy-line";
+
+  return undefined;
 }
 
 export default function LessonQuizView({
@@ -56,26 +71,13 @@ export default function LessonQuizView({
                   : "border-slate-200/80"
               }`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-3">
-                  <span className="w-7 h-7 rounded-full bg-[#2563EB] text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-                    {q.number}
-                  </span>
-                  <h3 className="text-sm sm:text-base font-black text-slate-900 leading-snug">
-                    {q.question}
-                  </h3>
-                </div>
-
-                {(q.artwork || q.imageUrl) && (
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center">
-                    <LessonArtwork
-                      artwork={q.artwork}
-                      imageUrl={q.imageUrl}
-                      alt={q.question}
-                      className="w-full h-full"
-                    />
-                  </div>
-                )}
+              <div className="flex items-start gap-3">
+                <span className="w-7 h-7 rounded-full bg-[#2563EB] text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  {q.number}
+                </span>
+                <h3 className="text-sm sm:text-base font-black text-slate-900 leading-snug">
+                  {q.question}
+                </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -84,6 +86,7 @@ export default function LessonQuizView({
                   const isSelected = picked === idx;
                   const isCorrectOption = submitted && idx === q.correctIndex;
                   const isWrongSelected = submitted && isSelected && idx !== q.correctIndex;
+                  const optionArt = getOptionArtwork(opt);
 
                   let styleClass =
                     "bg-white border-slate-200 text-slate-700 hover:border-blue-300";
@@ -103,12 +106,23 @@ export default function LessonQuizView({
                       key={idx}
                       type="button"
                       onClick={() => handleSelectOption(q.id, idx)}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold transition-all cursor-pointer ${styleClass}`}
+                      className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold transition-all cursor-pointer ${styleClass}`}
                     >
-                      <span>
-                        <strong className="mr-1.5">{letter}.</strong>
-                        {opt}
-                      </span>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        {optionArt && (
+                          <span className="w-9 h-7 rounded-xl bg-slate-50 border border-slate-200/80 px-1 py-0.5 flex items-center justify-center shrink-0">
+                            <LessonArtwork
+                              artwork={optionArt}
+                              alt={opt}
+                              className="w-full h-full"
+                            />
+                          </span>
+                        )}
+                        <span className="truncate">
+                          <strong className="mr-1.5">{letter}.</strong>
+                          {opt}
+                        </span>
+                      </div>
                       {isCorrectOption && (
                         <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />

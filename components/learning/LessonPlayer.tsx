@@ -15,11 +15,19 @@ import {
   X,
   Info,
 } from "lucide-react";
-import { LearningLesson, LessonProgressRecord } from "@/types/learning-path";
+import {
+  ExplanationCardItem,
+  LearningLesson,
+  LessonProgressRecord,
+  ShapeStepVisualKind,
+} from "@/types/learning-path";
 import { supabase } from "@/lib/supabase";
 import { LessonArtwork } from "./LessonArtworks";
 import LessonQuizView from "./LessonQuizView";
 import { getPresetForScore } from "@/lib/lesson-score-messages";
+
+const PAPER_SHEET_BG_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/paper.jpeg";
 
 interface LessonPlayerProps {
   lesson: LearningLesson;
@@ -52,6 +60,295 @@ function AnimatedDots() {
   );
 }
 
+function StepVisualGraphic({
+  visual,
+  accentHex = "#2563EB",
+}: {
+  visual: ShapeStepVisualKind;
+  accentHex?: string;
+}) {
+  switch (visual) {
+    case "circle-step-1":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <path
+            d="M 10 34 Q 36 4 62 34"
+            stroke={accentHex}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "circle-step-2":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <circle cx="36" cy="22" r="16" stroke={accentHex} strokeWidth="3.5" />
+        </svg>
+      );
+    case "circle-step-3":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <circle
+            cx="36"
+            cy="22"
+            r="16"
+            fill="#BFDBFE"
+            stroke={accentHex}
+            strokeWidth="3.5"
+          />
+        </svg>
+      );
+
+    case "square-step-1":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <line
+            x1="14"
+            y1="22"
+            x2="58"
+            y2="22"
+            stroke={accentHex}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "square-step-2":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <rect
+            x="20"
+            y="6"
+            width="32"
+            height="32"
+            stroke={accentHex}
+            strokeWidth="3.5"
+          />
+        </svg>
+      );
+    case "square-step-3":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <rect
+            x="20"
+            y="6"
+            width="32"
+            height="32"
+            fill="#DDD6FE"
+            stroke={accentHex}
+            strokeWidth="3.5"
+          />
+        </svg>
+      );
+
+    case "triangle-step-1":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <line
+            x1="33"
+            y1="8"
+            x2="18"
+            y2="36"
+            stroke={accentHex}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+          <line
+            x1="39"
+            y1="8"
+            x2="54"
+            y2="36"
+            stroke={accentHex}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "triangle-step-2":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon
+            points="36,7 16,37 56,37"
+            stroke={accentHex}
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "triangle-step-3":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon
+            points="36,7 16,37 56,37"
+            fill="#FED7AA"
+            stroke={accentHex}
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case "rectangle-step-1":
+      return (
+        <svg viewBox="0 0 80 44" className="w-16 h-9 overflow-visible" fill="none">
+          <line
+            x1="10"
+            y1="22"
+            x2="70"
+            y2="22"
+            stroke={accentHex}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "rectangle-step-2":
+      return (
+        <svg viewBox="0 0 80 44" className="w-16 h-9 overflow-visible" fill="none">
+          <rect
+            x="14"
+            y="8"
+            width="52"
+            height="28"
+            stroke={accentHex}
+            strokeWidth="3.5"
+          />
+        </svg>
+      );
+    case "rectangle-step-3":
+      return (
+        <svg viewBox="0 0 80 44" className="w-16 h-9 overflow-visible" fill="none">
+          <rect
+            x="14"
+            y="8"
+            width="52"
+            height="28"
+            fill="#BBF7D0"
+            stroke={accentHex}
+            strokeWidth="3.5"
+          />
+        </svg>
+      );
+
+    default:
+      return null;
+  }
+}
+
+function ShapeStepGuideCard({ card }: { card: ExplanationCardItem }) {
+  const accentHex = card.accentHex || "#2563EB";
+
+  if (!card.steps || card.steps.length === 0) {
+    return (
+      <div
+        className={`${card.cardBg} border rounded-3xl p-4 flex items-center justify-between gap-3`}
+      >
+        <div className="space-y-1.5 flex-1">
+          <span
+            className={`inline-block px-3 py-0.5 rounded-full text-xs font-black ${card.badgeBg}`}
+          >
+            {card.number}. {card.title}
+          </span>
+          <p className="text-xs font-bold text-slate-700 leading-relaxed">
+            {card.description}
+          </p>
+        </div>
+        <div className="w-20 h-16 shrink-0 flex items-center justify-center">
+          <LessonArtwork
+            artwork={card.artwork}
+            imageUrl={card.imageUrl}
+            alt={card.title}
+            className="w-full h-full"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`${card.cardBg} border rounded-3xl p-4 space-y-3 shadow-2xs`}
+    >
+      <div className="space-y-1">
+        <span
+          className={`inline-block px-3 py-1 rounded-xl text-xs sm:text-sm font-black ${card.badgeBg}`}
+        >
+          {card.title}
+        </span>
+        <p className="text-xs font-bold text-slate-700 leading-snug">
+          {card.description}
+        </p>
+      </div>
+
+      <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-1 sm:gap-1.5 pt-1">
+        {card.steps.map((step, index) => (
+          <React.Fragment key={step.stepNumber}>
+            <div className="flex flex-col items-center text-center gap-1.5">
+              <span
+                style={{ backgroundColor: accentHex }}
+                className="w-5 h-5 rounded-full text-white text-[11px] font-black flex items-center justify-center"
+              >
+                {step.stepNumber}
+              </span>
+
+              <div className="h-9 flex items-center justify-center">
+                <StepVisualGraphic visual={step.visual} accentHex={accentHex} />
+              </div>
+
+              <span className="text-[11px] font-bold text-slate-700 leading-tight">
+                {step.caption}
+              </span>
+            </div>
+
+            {index < card.steps!.length - 1 && (
+              <span className="text-slate-600 font-black text-xs sm:text-sm select-none -mt-3">
+                →
+              </span>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PencilStrokeGroup({ children }: { children: React.ReactNode }) {
+  return (
+    <g>
+      <g
+        stroke="#6B7280"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.22"
+        transform="translate(0.8, 1.0)"
+      >
+        {children}
+      </g>
+      <g
+        stroke="#4B5563"
+        strokeWidth="2.0"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.82"
+      >
+        {children}
+      </g>
+      <g
+        stroke="#374151"
+        strokeWidth="1.0"
+        strokeDasharray="5 3 9 2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.52"
+        transform="translate(-0.4, -0.3)"
+      >
+        {children}
+      </g>
+    </g>
+  );
+}
+
 function PencilPracticeSheet({
   tasks,
 }: {
@@ -59,136 +356,165 @@ function PencilPracticeSheet({
 }) {
   const extractCount = (label: string) => {
     const match = label.match(/\b(\d+)\b/);
-    return match ? Math.min(8, Math.max(1, Number(match[1]))) : 5;
+    return match ? Math.min(6, Math.max(1, Number(match[1]))) : 4;
   };
 
-  const renderPencilStrokes = (label: string, artwork?: string) => {
+  const renderTaskSvg = (label: string, artwork?: string) => {
     const count = extractCount(label);
     const key = `${label} ${artwork || ""}`.toLowerCase();
 
+    if (key.includes("circle")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return <circle key={idx} cx={cx} cy={22} r="14.5" />;
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
+
+    if (key.includes("square")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return <rect key={idx} x={cx - 13.5} y={8.5} width="27" height="27" />;
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
+
+    if (key.includes("triangle")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return (
+                <polygon
+                  key={idx}
+                  points={`${cx},8 ${cx - 16},36 ${cx + 16},36`}
+                />
+              );
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
+
+    if (key.includes("rectangle")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return <rect key={idx} x={cx - 32} y={11} width="64" height="22" />;
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
+
     if (key.includes("zigzag")) {
       return (
-        <div className="space-y-2">
-          {Array.from({ length: count }).map((_, idx) => (
-            <svg
-              key={idx}
-              viewBox="0 0 280 22"
-              className="w-full h-5 overflow-visible"
-            >
-              <polyline
-                points="4,17 28,5 52,17 76,5 100,17 124,5 148,17 172,5 196,17 220,5 244,17 268,5 276,12"
-                fill="none"
-                stroke="#334155"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity="0.88"
-              />
-            </svg>
-          ))}
-        </div>
+        <svg viewBox="0 0 400 38" className="w-full h-7 sm:h-8 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: Math.min(2, count) }).map((_, idx) => {
+              const yBase = idx === 0 ? 12 : 28;
+              return (
+                <polyline
+                  key={idx}
+                  points={`6,${yBase + 4} 34,${yBase - 4} 62,${yBase + 4} 90,${yBase - 4} 118,${yBase + 4} 146,${yBase - 4} 174,${yBase + 4} 202,${yBase - 4} 230,${yBase + 4} 258,${yBase - 4} 286,${yBase + 4} 314,${yBase - 4} 342,${yBase + 4} 370,${yBase - 4} 394,${yBase}`}
+                />
+              );
+            })}
+          </PencilStrokeGroup>
+        </svg>
       );
     }
 
     if (key.includes("wavy") || key.includes("wave")) {
       return (
-        <div className="space-y-2">
-          {Array.from({ length: count }).map((_, idx) => (
-            <svg
-              key={idx}
-              viewBox="0 0 280 22"
-              className="w-full h-5 overflow-visible"
-            >
-              <path
-                d="M 4 11 Q 24 2 44 11 T 84 11 T 124 11 T 164 11 T 204 11 T 244 11 T 276 11"
-                fill="none"
-                stroke="#334155"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                opacity="0.88"
-              />
-            </svg>
-          ))}
-        </div>
+        <svg viewBox="0 0 400 38" className="w-full h-7 sm:h-8 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: Math.min(2, count) }).map((_, idx) => {
+              const yBase = idx === 0 ? 12 : 28;
+              return (
+                <path
+                  key={idx}
+                  d={`M 6 ${yBase} Q 25 ${yBase - 6}, 44 ${yBase} T 82 ${yBase} T 120 ${yBase} T 158 ${yBase} T 196 ${yBase} T 234 ${yBase} T 272 ${yBase} T 310 ${yBase} T 348 ${yBase} T 394 ${yBase}`}
+                />
+              );
+            })}
+          </PencilStrokeGroup>
+        </svg>
       );
     }
 
     if (key.includes("curv") || key.includes("arc")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
       return (
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 py-1">
-          {Array.from({ length: count }).map((_, idx) => (
-            <svg
-              key={idx}
-              viewBox="0 0 90 34"
-              className="w-full h-7 overflow-visible"
-            >
-              <path
-                d="M 8 28 Q 45 4 82 28"
-                fill="none"
-                stroke="#334155"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                opacity="0.88"
-              />
-            </svg>
-          ))}
-        </div>
+        <svg viewBox="0 0 400 38" className="w-full h-7 sm:h-8 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return <path key={idx} d={`M ${cx - 26} 29 Q ${cx} 5, ${cx + 26} 29`} />;
+            })}
+          </PencilStrokeGroup>
+        </svg>
       );
     }
 
-    // Default: Straight pencil lines
+    const lineCount = Math.min(3, count);
     return (
-      <div className="space-y-2.5 py-1">
-        {Array.from({ length: count }).map((_, idx) => (
-          <div
-            key={idx}
-            className="h-[2.5px] w-full rounded-full bg-slate-700/85"
-          />
-        ))}
-      </div>
+      <svg viewBox="0 0 400 42" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+        <PencilStrokeGroup>
+          {Array.from({ length: lineCount }).map((_, idx) => {
+            const y = 9 + idx * 11;
+            return <line key={idx} x1="6" y1={y} x2="394" y2={y} />;
+          })}
+        </PencilStrokeGroup>
+      </svg>
     );
   };
 
   return (
-    <div className="relative bg-[#FCFBF7] rounded-3xl border border-stone-300/90 shadow-inner overflow-hidden">
-      {/* Subtle paper top header */}
-      <div className="bg-stone-100/90 border-b border-stone-200/90 px-4 py-2.5 flex items-center justify-between">
-        <span className="text-xs font-black text-slate-700 tracking-wide">
-          ✏️ Pencil Practice Sheet
-        </span>
-        <span className="text-[11px] font-bold text-slate-500">
-          Draw on white paper like this
-        </span>
-      </div>
+    <div className="relative w-full h-[350px] sm:h-[410px] rounded-3xl overflow-hidden border border-stone-300 shadow-md select-none bg-stone-100">
+      <img
+        src={PAPER_SHEET_BG_URL}
+        alt="Blank white paper sheet"
+        style={{ imageRendering: "auto" }}
+        className="w-full h-full object-fill pointer-events-none"
+      />
 
-      {/* Paper content with soft ruled feel */}
-      <div
-        className="p-4 sm:p-5 space-y-5"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 0)",
-          backgroundSize: "16px 16px",
-        }}
-      >
-        {tasks.map((task) => {
-          const count = extractCount(task.label);
-          return (
-            <div
-              key={task.number}
-              className="border-b border-dashed border-stone-200 pb-4 last:border-b-0 last:pb-0 space-y-2"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-xs sm:text-sm font-black text-slate-800">
-                  {task.number}. {task.label}
-                </p>
-                <span className="text-[11px] font-black text-slate-600 bg-white/90 border border-stone-200 px-2.5 py-0.5 rounded-full">
-                  {count}× pencil
-                </span>
-              </div>
-              {renderPencilStrokes(task.label, task.artwork)}
-            </div>
-          );
-        })}
+      <div className="absolute left-[9.5%] right-[13.5%] top-[8.5%] bottom-[12%] flex flex-col justify-between gap-1 overflow-hidden">
+        {tasks.map((task) => (
+          <div key={task.number} className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-extrabold text-slate-600/95 leading-none mb-0.5 truncate">
+              {task.number}. {task.label}
+            </p>
+            {renderTaskSvg(task.label, task.artwork)}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -257,6 +583,9 @@ export default function LessonPlayer({
   );
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const isLesson1 = Number(lesson.lessonNumber) === 1;
+  const stage1Heading = isLesson1 ? "Overview" : lesson.visualLearning.heading;
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -426,8 +755,7 @@ export default function LessonPlayer({
     "A temporary connection or service interruption occurred. Please try scanning again later.";
 
   return (
-    <div className="bg-white rounded-[2.2rem] border-2 border-blue-100 shadow-lg p-4 sm:p-6 space-y-5">
-      {/* Top Progress Header */}
+    <div className="bg-white/95 backdrop-blur-xs rounded-[2.2rem] border-2 border-blue-100 shadow-lg p-4 sm:p-6 space-y-5">
       <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2.5">
           <span className="w-8 h-8 rounded-full bg-[#2563EB] text-white flex items-center justify-center">
@@ -458,13 +786,10 @@ export default function LessonPlayer({
         </div>
       </div>
 
-      {/* STAGE 1: VISUAL LEARNING */}
       {stage === 1 && (
         <div className="space-y-4">
           <div>
-            <h3 className="text-lg font-black text-slate-900">
-              {lesson.visualLearning.heading}
-            </h3>
+            <h3 className="text-lg font-black text-slate-900">{stage1Heading}</h3>
             <p className="text-xs sm:text-sm font-semibold text-slate-500">
               {lesson.visualLearning.subheading}
             </p>
@@ -520,57 +845,16 @@ export default function LessonPlayer({
         </div>
       )}
 
-      {/* STAGE 2: DETAILED EXPLANATION */}
       {stage === 2 && (
         <div className="space-y-4">
           <h3 className="text-lg font-black text-slate-900">
             {lesson.explanationStep.heading}
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {lesson.explanationStep.cards.map((card) => (
-              <div
-                key={card.number}
-                className={`${card.cardBg} border rounded-3xl p-4 flex items-center justify-between gap-3`}
-              >
-                <div className="space-y-1.5 flex-1">
-                  <span
-                    className={`inline-block px-3 py-0.5 rounded-full text-xs font-black ${card.badgeBg}`}
-                  >
-                    {card.number}. {card.title}
-                  </span>
-                  <p className="text-xs font-bold text-slate-700 leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
-                <div className="w-20 h-16 shrink-0 flex items-center justify-center">
-                  <LessonArtwork
-                    artwork={card.artwork}
-                    imageUrl={card.imageUrl}
-                    alt={card.title}
-                    className="w-full h-full"
-                  />
-                </div>
-              </div>
+              <ShapeStepGuideCard key={card.number} card={card} />
             ))}
-          </div>
-
-          <div className="bg-amber-50/90 border border-amber-200 rounded-3xl p-4 space-y-2">
-            <h4 className="text-sm font-black text-slate-900 flex items-center gap-2">
-              <Lightbulb className="w-5 h-5 text-amber-500 fill-amber-400" />
-              <span>Drawing Tips:</span>
-            </h4>
-            <ul className="space-y-1.5">
-              {lesson.explanationStep.drawingTips.map((tip, idx) => (
-                <li
-                  key={idx}
-                  className="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-2"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
-                  <span>{tip}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="flex items-center justify-between pt-2">
@@ -587,14 +871,13 @@ export default function LessonPlayer({
               onClick={() => setStage(3)}
               className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
             >
-              <span>Take 4-Question Quiz</span>
+              <span>Take {lesson.quizStep.questions.length}-Question Quiz</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       )}
 
-      {/* STAGE 3: 4-QUESTION QUIZ */}
       {stage === 3 && (
         <LessonQuizView
           lesson={lesson}
@@ -603,7 +886,6 @@ export default function LessonPlayer({
         />
       )}
 
-      {/* STAGE 4: PENCIL PAPER PRACTICE */}
       {stage === 4 && (
         <div className="space-y-4">
           <div className="space-y-1">
@@ -611,7 +893,7 @@ export default function LessonPlayer({
               {lesson.practiceStep.heading}
             </h3>
             <p className="text-xs font-bold text-slate-500">
-              Practice sheet dekho aur pencil se paper par bilkul aise hi draw karo.
+              Draw like this with a pencil on white paper.
             </p>
           </div>
 
@@ -659,7 +941,6 @@ export default function LessonPlayer({
         </div>
       )}
 
-      {/* STAGE 5: AI SCAN & COMPLETION */}
       {stage === 5 && (
         <div className="space-y-4">
           {scanResult ? (
@@ -838,7 +1119,6 @@ export default function LessonPlayer({
         </div>
       )}
 
-      {/* Safe Technical Error Reason Modal */}
       {showTechReasonModal && (
         <div
           className="fixed inset-0 z-[9999] bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4"

@@ -8,7 +8,12 @@ export type ArtworkKey =
   | "circle-guide"
   | "mountain-guide"
   | "waves-guide"
-  | "lines-sheet-preview";
+  | "lines-sheet-preview"
+  | "circle-shape"
+  | "square-shape"
+  | "triangle-shape"
+  | "rectangle-shape"
+  | "shapes-sheet-preview";
 
 export type NodeIconType = "star" | "pencil" | "palette" | "sparkles";
 
@@ -21,6 +26,26 @@ export interface VisualCardItem {
   pillBorder: string;
 }
 
+export type ShapeStepVisualKind =
+  | "circle-step-1"
+  | "circle-step-2"
+  | "circle-step-3"
+  | "square-step-1"
+  | "square-step-2"
+  | "square-step-3"
+  | "triangle-step-1"
+  | "triangle-step-2"
+  | "triangle-step-3"
+  | "rectangle-step-1"
+  | "rectangle-step-2"
+  | "rectangle-step-3";
+
+export interface ShapeStepGuideItem {
+  stepNumber: 1 | 2 | 3;
+  caption: string;
+  visual: ShapeStepVisualKind;
+}
+
 export interface ExplanationCardItem {
   number: number;
   title: string;
@@ -29,6 +54,8 @@ export interface ExplanationCardItem {
   imageUrl?: string;
   cardBg: string;
   badgeBg: string;
+  accentHex?: string;
+  steps?: ShapeStepGuideItem[];
 }
 
 export interface QuizQuestionItem {
@@ -74,12 +101,7 @@ export interface LearningLesson {
   quizStep: {
     heading: string;
     quickTip: string;
-    questions: [
-      QuizQuestionItem,
-      QuizQuestionItem,
-      QuizQuestionItem,
-      QuizQuestionItem
-    ];
+    questions: QuizQuestionItem[];
   };
 
   practiceStep: {

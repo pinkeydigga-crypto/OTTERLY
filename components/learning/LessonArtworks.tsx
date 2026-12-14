@@ -120,6 +120,85 @@ export function LessonArtwork({
         </svg>
       );
 
+    case "circle-shape":
+      return (
+        <svg viewBox="0 0 120 96" className={className} fill="none">
+          <circle
+            cx="60"
+            cy="48"
+            r="34"
+            fill="#DBEAFE"
+            stroke="#2563EB"
+            strokeWidth="7"
+          />
+        </svg>
+      );
+
+    case "square-shape":
+      return (
+        <svg viewBox="0 0 120 96" className={className} fill="none">
+          <rect
+            x="28"
+            y="16"
+            width="64"
+            height="64"
+            rx="6"
+            fill="#EDE9FE"
+            stroke="#7C3AED"
+            strokeWidth="7"
+          />
+        </svg>
+      );
+
+    case "triangle-shape":
+      return (
+        <svg viewBox="0 0 120 96" className={className} fill="none">
+          <polygon
+            points="60,14 22,82 98,82"
+            fill="#FFEDD5"
+            stroke="#F97316"
+            strokeWidth="7"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case "rectangle-shape":
+      return (
+        <svg viewBox="0 0 140 96" className={className} fill="none">
+          <rect
+            x="18"
+            y="22"
+            width="104"
+            height="52"
+            rx="6"
+            fill="#DCFCE7"
+            stroke="#16A34A"
+            strokeWidth="7"
+          />
+        </svg>
+      );
+
+    case "shapes-sheet-preview":
+      return (
+        <svg viewBox="0 0 120 130" className={className} fill="none">
+          <rect
+            x="16"
+            y="10"
+            width="88"
+            height="110"
+            rx="12"
+            fill="#FFFFFF"
+            stroke="#CBD5E1"
+            strokeWidth="3"
+          />
+          <circle cx="44" cy="38" r="13" fill="#DBEAFE" stroke="#2563EB" strokeWidth="3.5" />
+          <rect x="65" y="25" width="26" height="26" rx="3" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="3.5" />
+          <polygon points="44,66 30,90 58,90" fill="#FFEDD5" stroke="#F97316" strokeWidth="3.5" strokeLinejoin="round" />
+          <rect x="63" y="69" width="30" height="18" rx="3" fill="#DCFCE7" stroke="#16A34A" strokeWidth="3.5" />
+        </svg>
+      );
+
     case "lines-sheet-preview":
       return (
         <svg viewBox="0 0 120 130" className={className} fill="none">

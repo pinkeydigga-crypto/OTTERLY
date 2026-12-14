@@ -1,8 +1,10 @@
 import { LearningLesson, LessonLevel } from "@/types/learning-path";
 import { BEGINNER_LESSON_01 } from "./beginner/lesson-01-basic-lines";
+import { BEGINNER_LESSON_02 } from "./beginner/lesson-02-basic-shapes";
 
 export const ALL_LESSONS: LearningLesson[] = [
   BEGINNER_LESSON_01,
+  BEGINNER_LESSON_02,
 ];
 
 export function getLessonsByLevel(level: LessonLevel): LearningLesson[] {
