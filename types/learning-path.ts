@@ -1,30 +1,16 @@
-export type LessonLevel = "beginner" | "intermediate" | "advanced";
-
 export type ArtworkKey =
   | "straight-line"
   | "curved-line"
   | "zigzag-line"
   | "wavy-line"
-  | "circle-guide"
-  | "mountain-guide"
-  | "waves-guide"
-  | "lines-sheet-preview"
   | "circle-shape"
   | "square-shape"
   | "triangle-shape"
   | "rectangle-shape"
-  | "shapes-sheet-preview";
-
-export type NodeIconType = "star" | "pencil" | "palette" | "sparkles";
-
-export interface VisualCardItem {
-  id: string;
-  label: string;
-  artwork?: ArtworkKey;
-  imageUrl?: string;
-  accentBg: string;
-  pillBorder: string;
-}
+  | "cube-form"
+  | "sphere-form"
+  | "cylinder-form"
+  | "cone-form";
 
 export type ShapeStepVisualKind =
   | "circle-step-1"
@@ -38,10 +24,22 @@ export type ShapeStepVisualKind =
   | "triangle-step-3"
   | "rectangle-step-1"
   | "rectangle-step-2"
-  | "rectangle-step-3";
+  | "rectangle-step-3"
+  | "cube-step-1"
+  | "cube-step-2"
+  | "cube-step-3"
+  | "sphere-step-1"
+  | "sphere-step-2"
+  | "sphere-step-3"
+  | "cylinder-step-1"
+  | "cylinder-step-2"
+  | "cylinder-step-3"
+  | "cone-step-1"
+  | "cone-step-2"
+  | "cone-step-3";
 
-export interface ShapeStepGuideItem {
-  stepNumber: 1 | 2 | 3;
+export interface ExplanationStepItem {
+  stepNumber: number;
   caption: string;
   visual: ShapeStepVisualKind;
 }
@@ -55,68 +53,64 @@ export interface ExplanationCardItem {
   cardBg: string;
   badgeBg: string;
   accentHex?: string;
-  steps?: ShapeStepGuideItem[];
+  steps?: ExplanationStepItem[];
+}
+
+export interface VisualLearningItem {
+  id: string;
+  label: string;
+  artwork?: ArtworkKey;
+  imageUrl?: string;
+  accentBg: string;
+  pillBorder: string;
 }
 
 export interface QuizQuestionItem {
   id: string;
   number: number;
   question: string;
-  options: [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
+  options: string[];
+  correctIndex: number;
   explanation: string;
-  artwork?: ArtworkKey;
-  imageUrl?: string;
 }
 
 export interface PracticeTaskItem {
   number: number;
   label: string;
   artwork?: ArtworkKey;
-  imageUrl?: string;
 }
 
 export interface LearningLesson {
   id: string;
   lessonNumber: number;
-  level: LessonLevel;
+  level: "Beginner" | "Intermediate" | "Advanced";
   title: string;
   subtitle: string;
   xpReward: number;
-  nodeIcon: NodeIconType;
-
   visualLearning: {
     heading: string;
     subheading: string;
-    items: VisualCardItem[];
+    items: VisualLearningItem[];
     rememberNote: string;
   };
-
   explanationStep: {
     heading: string;
     cards: ExplanationCardItem[];
-    drawingTips: string[];
   };
-
   quizStep: {
-    heading: string;
-    quickTip: string;
     questions: QuizQuestionItem[];
+    quickTip: string;
   };
-
   practiceStep: {
     heading: string;
     tasks: PracticeTaskItem[];
     instructions: string[];
-    sheetPreviewArtwork?: ArtworkKey;
-    sheetPreviewUrl?: string;
-    scanPromptHint: string;
   };
 }
 
 export interface LessonProgressRecord {
   lesson_id: string;
-  level: LessonLevel;
+  level: string;
   score: number;
   feedback_title: string;
   feedback_message: string;

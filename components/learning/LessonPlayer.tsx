@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import {
   Play,
   Lightbulb,
@@ -14,6 +14,9 @@ import {
   Sparkles,
   X,
   Info,
+  Plus,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import {
   ExplanationCardItem,
@@ -230,6 +233,122 @@ function StepVisualGraphic({
         </svg>
       );
 
+    case "cube-step-1":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <rect x="22" y="8" width="32" height="28" stroke="#1E293B" strokeWidth="2.4" />
+        </svg>
+      );
+    case "cube-step-2":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon points="20,16 36,7 54,16 38,25" fill="#F1F5F9" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="20,16 38,25 38,40 20,31" fill="#E2E8F0" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="38,25 54,16 54,31 38,40" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
+    case "cube-step-3":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <ellipse cx="38" cy="41" rx="18" ry="3.5" fill="#1E293B" fillOpacity="0.25" />
+          <polygon points="20,14 36,5 54,14 38,23" fill="#F8FAFC" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="20,14 38,23 38,38 20,29" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+          <polygon points="38,23 54,14 54,29 38,38" fill="#64748B" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case "sphere-step-1":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <circle cx="38" cy="22" r="15" stroke="#1E293B" strokeWidth="2.4" />
+        </svg>
+      );
+    case "sphere-step-2":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <radialGradient id="stepSphereShade" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="55%" stopColor="#E2E8F0" />
+              <stop offset="100%" stopColor="#64748B" />
+            </radialGradient>
+          </defs>
+          <circle cx="38" cy="22" r="15" fill="url(#stepSphereShade)" stroke="#1E293B" strokeWidth="2.2" />
+        </svg>
+      );
+    case "sphere-step-3":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <radialGradient id="stepSphereFull" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="50%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#1E293B" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="40" cy="39" rx="16" ry="3.5" fill="#0F172A" fillOpacity="0.32" />
+          <circle cx="38" cy="21" r="15" fill="url(#stepSphereFull)" stroke="#1E293B" strokeWidth="2.2" />
+        </svg>
+      );
+
+    case "cylinder-step-1":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <ellipse cx="38" cy="22" rx="17" ry="6.5" stroke="#1E293B" strokeWidth="2.2" />
+        </svg>
+      );
+    case "cylinder-step-2":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <path d="M 21 11 L 21 33 A 17 6.5 0 0 0 55 33 L 55 11" stroke="#1E293B" strokeWidth="2.2" />
+          <ellipse cx="38" cy="11" rx="17" ry="6.5" fill="#F8FAFC" stroke="#1E293B" strokeWidth="2.2" />
+        </svg>
+      );
+    case "cylinder-step-3":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="stepCylGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#CBD5E1" />
+              <stop offset="30%" stopColor="#F8FAFC" />
+              <stop offset="72%" stopColor="#94A3B8" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="40" cy="40" rx="18" ry="3.5" fill="#0F172A" fillOpacity="0.28" />
+          <path d="M 21 11 L 21 33 A 17 6.5 0 0 0 55 33 L 55 11 Z" fill="url(#stepCylGrad)" stroke="#1E293B" strokeWidth="2.2" />
+          <ellipse cx="38" cy="11" rx="17" ry="6.5" fill="#F8FAFC" stroke="#1E293B" strokeWidth="2.2" />
+        </svg>
+      );
+
+    case "cone-step-1":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon points="38,6 20,37 56,37" stroke="#1E293B" strokeWidth="2.2" strokeLinejoin="round" />
+        </svg>
+      );
+    case "cone-step-2":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon points="38,6 20,35 56,35" stroke="#1E293B" strokeWidth="2.2" strokeLinejoin="round" />
+          <ellipse cx="38" cy="35" rx="18" ry="5.5" stroke="#1E293B" strokeWidth="2" />
+        </svg>
+      );
+    case "cone-step-3":
+      return (
+        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="stepConeGrad" x1="0.2" y1="0.1" x2="0.95" y2="0.9">
+              <stop offset="0%" stopColor="#F8FAFC" />
+              <stop offset="50%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="40" cy="41" rx="19" ry="3.5" fill="#0F172A" fillOpacity="0.28" />
+          <path d="M 38 6 L 20 35 A 18 5.5 0 0 0 56 35 Z" fill="url(#stepConeGrad)" stroke="#1E293B" strokeWidth="2.2" strokeLinejoin="round" />
+        </svg>
+      );
+
     default:
       return null;
   }
@@ -241,7 +360,7 @@ function ShapeStepGuideCard({ card }: { card: ExplanationCardItem }) {
   if (!card.steps || card.steps.length === 0) {
     return (
       <div
-        className={`${card.cardBg} border rounded-3xl p-4 flex items-center justify-between gap-3`}
+        className={`${card.cardBg} border rounded-3xl p-4 flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200`}
       >
         <div className="space-y-1.5 flex-1">
           <span
@@ -267,7 +386,7 @@ function ShapeStepGuideCard({ card }: { card: ExplanationCardItem }) {
 
   return (
     <div
-      className={`${card.cardBg} border rounded-3xl p-4 space-y-3 shadow-2xs`}
+      className={`${card.cardBg} border rounded-3xl p-4 space-y-3 shadow-2xs animate-in fade-in slide-in-from-bottom-2 duration-200`}
     >
       <div className="space-y-1">
         <span
@@ -362,6 +481,149 @@ function PencilPracticeSheet({
   const renderTaskSvg = (label: string, artwork?: string) => {
     const count = extractCount(label);
     const key = `${label} ${artwork || ""}`.toLowerCase();
+
+    if (key.includes("cube")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          {Array.from({ length: count }).map((_, idx) => {
+            const col = idx % cols;
+            const cx = spacing * col + spacing / 2;
+            return (
+              <g key={idx}>
+                <polygon
+                  points={`${cx - 12},12 ${cx + 2},5 ${cx + 16},12 ${cx + 2},19`}
+                  fill="#F1F5F9"
+                  stroke="#374151"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+                <polygon
+                  points={`${cx - 12},12 ${cx + 2},19 ${cx + 2},35 ${cx - 12},28`}
+                  fill="#CBD5E1"
+                  stroke="#374151"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+                <polygon
+                  points={`${cx + 2},19 ${cx + 16},12 ${cx + 16},28 ${cx + 2},35`}
+                  fill="#64748B"
+                  stroke="#374151"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </g>
+            );
+          })}
+        </svg>
+      );
+    }
+
+    if (key.includes("sphere")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <defs>
+            <radialGradient id="sheetSphereShade" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="55%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#334155" />
+            </radialGradient>
+          </defs>
+          {Array.from({ length: count }).map((_, idx) => {
+            const col = idx % cols;
+            const cx = spacing * col + spacing / 2;
+            return (
+              <g key={idx}>
+                <ellipse cx={cx + 2} cy={38} rx="12" ry="3" fill="#1E293B" fillOpacity="0.22" />
+                <circle
+                  cx={cx}
+                  cy={21}
+                  r="13.5"
+                  fill="url(#sheetSphereShade)"
+                  stroke="#374151"
+                  strokeWidth="1.6"
+                />
+              </g>
+            );
+          })}
+        </svg>
+      );
+    }
+
+    if (key.includes("cylinder")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <defs>
+            <linearGradient id="sheetCylShade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#CBD5E1" />
+              <stop offset="35%" stopColor="#F8FAFC" />
+              <stop offset="100%" stopColor="#475569" />
+            </linearGradient>
+          </defs>
+          {Array.from({ length: count }).map((_, idx) => {
+            const col = idx % cols;
+            const cx = spacing * col + spacing / 2;
+            return (
+              <g key={idx}>
+                <ellipse cx={cx + 2} cy={39} rx="13" ry="3" fill="#1E293B" fillOpacity="0.22" />
+                <path
+                  d={`M ${cx - 12} 10 L ${cx - 12} 33 A 12 4.5 0 0 0 ${cx + 12} 33 L ${cx + 12} 10 Z`}
+                  fill="url(#sheetCylShade)"
+                  stroke="#374151"
+                  strokeWidth="1.6"
+                />
+                <ellipse
+                  cx={cx}
+                  cy={10}
+                  rx="12"
+                  ry="4.5"
+                  fill="#F8FAFC"
+                  stroke="#374151"
+                  strokeWidth="1.6"
+                />
+              </g>
+            );
+          })}
+        </svg>
+      );
+    }
+
+    if (key.includes("cone")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <defs>
+            <linearGradient id="sheetConeShade" x1="0.2" y1="0.1" x2="0.9" y2="0.9">
+              <stop offset="0%" stopColor="#F8FAFC" />
+              <stop offset="55%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+          {Array.from({ length: count }).map((_, idx) => {
+            const col = idx % cols;
+            const cx = spacing * col + spacing / 2;
+            return (
+              <g key={idx}>
+                <ellipse cx={cx + 2} cy={39} rx="14" ry="3" fill="#1E293B" fillOpacity="0.22" />
+                <path
+                  d={`M ${cx} 6 L ${cx - 13} 34 A 13 4.5 0 0 0 ${cx + 13} 34 Z`}
+                  fill="url(#sheetConeShade)"
+                  stroke="#374151"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+              </g>
+            );
+          })}
+        </svg>
+      );
+    }
 
     if (key.includes("circle")) {
       const cols = Math.min(4, count);
@@ -545,6 +807,39 @@ function compressImageToDataUrl(file: File, maxDim = 768): Promise<string> {
   });
 }
 
+interface BgBeatStep {
+  step: number;
+  melody?: number;
+  melDur?: number;
+  bass?: number;
+  bassDur?: number;
+  chord?: number[];
+}
+
+const BG_STEP_SEC = 0.21;
+const BG_LOOP_STEPS = 16;
+const BG_BAR_SEC = BG_LOOP_STEPS * BG_STEP_SEC;
+
+const BG_GROOVE_PATTERN: BgBeatStep[] = [
+  { step: 0, melody: 659.25, melDur: 0.14, bass: 130.81, bassDur: 0.18, chord: [523.25, 659.25, 783.99] },
+  { step: 1, melody: 783.99, melDur: 0.12 },
+  { step: 2, bass: 196.0, bassDur: 0.14 },
+  { step: 3, melody: 880.0, melDur: 0.15, bass: 220.0, bassDur: 0.15 },
+  { step: 4, melody: 783.99, melDur: 0.12, chord: [493.88, 659.25, 783.99] },
+  { step: 5, melody: 587.33, melDur: 0.13, bass: 164.81, bassDur: 0.16 },
+  { step: 6, melody: 659.25, melDur: 0.12, bass: 196.0, bassDur: 0.14 },
+  { step: 7, melody: 987.77, melDur: 0.18 },
+
+  { step: 8, melody: 880.0, melDur: 0.14, bass: 174.61, bassDur: 0.18, chord: [523.25, 698.46, 880.0] },
+  { step: 9, melody: 783.99, melDur: 0.12 },
+  { step: 10, bass: 146.83, bassDur: 0.14 },
+  { step: 11, melody: 698.46, melDur: 0.15, bass: 196.0, bassDur: 0.15 },
+  { step: 12, melody: 783.99, melDur: 0.14, chord: [587.33, 783.99, 987.77] },
+  { step: 13, melody: 659.25, melDur: 0.12, bass: 164.81, bassDur: 0.15 },
+  { step: 14, melody: 587.33, melDur: 0.12, bass: 146.83, bassDur: 0.15 },
+  { step: 15, melody: 783.99, melDur: 0.18, bass: 196.0, bassDur: 0.16 },
+];
+
 export default function LessonPlayer({
   lesson,
   existingProgress,
@@ -553,6 +848,10 @@ export default function LessonPlayer({
   onLessonCompleted,
 }: LessonPlayerProps) {
   const [stage, setStage] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [muted, setMuted] = useState(false);
+  const explanationCards = lesson.explanationStep.cards;
+  const [revealedCardCount, setRevealedCardCount] = useState<number>(1);
+
   const [scanning, setScanning] = useState(false);
   const [completingFallback, setCompletingFallback] = useState(false);
   const [previewImg, setPreviewImg] = useState<string | null>(null);
@@ -583,14 +882,363 @@ export default function LessonPlayer({
   );
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const bgAudioCtxRef = useRef<AudioContext | null>(null);
+  const bgMasterGainRef = useRef<GainNode | null>(null);
+  const bgTimerRef = useRef<number | null>(null);
+  const nextBarTimeRef = useRef<number>(0);
+  const scheduleAheadRef = useRef<(() => void) | null>(null);
+  const sfxAudioCtxRef = useRef<AudioContext | null>(null);
+  const mutedRef = useRef(muted);
+
+  useEffect(() => {
+    mutedRef.current = muted;
+  }, [muted]);
+
+  useEffect(() => {
+    setRevealedCardCount(explanationCards.length > 0 ? 1 : 0);
+  }, [lesson.id, explanationCards.length]);
+
+  const getSfxCtx = useCallback(async () => {
+    if (mutedRef.current || typeof window === "undefined") return null;
+
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof window.AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return null;
+
+      if (!sfxAudioCtxRef.current || (sfxAudioCtxRef.current.state as string) === "closed") {
+        sfxAudioCtxRef.current = new AudioCtx();
+      }
+      const ctx = sfxAudioCtxRef.current;
+      if ((ctx.state as string) === "closed") return null;
+
+      if (ctx.state === "suspended") {
+        await ctx.resume().catch(() => {});
+      }
+      if (mutedRef.current) return null;
+      return (ctx.state as string) === "closed" ? null : ctx;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const playUiTap = useCallback(async () => {
+    if (mutedRef.current) return;
+    const ctx = await getSfxCtx();
+    if (!ctx || mutedRef.current) return;
+
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(640, now);
+      osc.frequency.exponentialRampToValueAtTime(860, now + 0.065);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.075);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.085);
+    } catch {}
+  }, [getSfxCtx]);
+
+  const playCorrectSound = useCallback(async () => {
+    if (mutedRef.current) return;
+    const ctx = await getSfxCtx();
+    if (!ctx || mutedRef.current) return;
+
+    try {
+      const now = ctx.currentTime;
+      const notes = [
+        { freq: 587.33, start: 0.0, dur: 0.14 },
+        { freq: 783.99, start: 0.11, dur: 0.15 },
+        { freq: 987.77, start: 0.22, dur: 0.16 },
+        { freq: 1174.66, start: 0.33, dur: 0.32 },
+      ];
+
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t0 = now + start;
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t0);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.015, t0 + dur);
+
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.18, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      });
+    } catch {}
+  }, [getSfxCtx]);
+
+  const playWrongSound = useCallback(async () => {
+    if (mutedRef.current) return;
+    const ctx = await getSfxCtx();
+    if (!ctx || mutedRef.current) return;
+
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(210, now);
+      osc.frequency.exponentialRampToValueAtTime(115, now + 0.42);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.44);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.46);
+    } catch {}
+  }, [getSfxCtx]);
+
+  const scheduleBgBar = useCallback((ctx: AudioContext, masterGain: GainNode, startTime: number) => {
+    if (mutedRef.current) return;
+    BG_GROOVE_PATTERN.forEach((beat) => {
+      if (mutedRef.current || (ctx.state as string) === "closed") return;
+      const t0 = startTime + beat.step * BG_STEP_SEC;
+
+      if (beat.melody) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(beat.melody, t0);
+        osc.frequency.exponentialRampToValueAtTime(beat.melody * 1.012, t0 + (beat.melDur || 0.14));
+
+        const dur = beat.melDur || 0.14;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.042, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0004, t0 + dur);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      if (beat.bass) {
+        const bassOsc = ctx.createOscillator();
+        const bassGain = ctx.createGain();
+        bassOsc.type = "sine";
+        bassOsc.frequency.setValueAtTime(beat.bass, t0);
+
+        const bDur = beat.bassDur || 0.15;
+        bassGain.gain.setValueAtTime(0.0001, t0);
+        bassGain.gain.linearRampToValueAtTime(0.046, t0 + 0.014);
+        bassGain.gain.exponentialRampToValueAtTime(0.0005, t0 + bDur);
+
+        bassOsc.connect(bassGain);
+        bassGain.connect(masterGain);
+        bassOsc.start(t0);
+        bassOsc.stop(t0 + bDur + 0.02);
+      }
+
+      if (beat.chord && beat.chord.length > 0) {
+        beat.chord.forEach((freq) => {
+          const cOsc = ctx.createOscillator();
+          const cGain = ctx.createGain();
+          cOsc.type = "sine";
+          cOsc.frequency.setValueAtTime(freq, t0);
+
+          cGain.gain.setValueAtTime(0.0001, t0);
+          cGain.gain.linearRampToValueAtTime(0.015, t0 + 0.015);
+          cGain.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.13);
+
+          cOsc.connect(cGain);
+          cGain.connect(masterGain);
+          cOsc.start(t0);
+          cOsc.stop(t0 + 0.15);
+        });
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    const bgCtx = bgAudioCtxRef.current;
+    const gain = bgMasterGainRef.current;
+
+    if (muted) {
+      if (bgTimerRef.current !== null) {
+        clearTimeout(bgTimerRef.current);
+        bgTimerRef.current = null;
+      }
+      if (bgCtx && (bgCtx.state as string) !== "closed") {
+        try {
+          gain?.gain.cancelScheduledValues(bgCtx.currentTime);
+          gain?.gain.setValueAtTime(0.0001, bgCtx.currentTime);
+        } catch {}
+        bgCtx.suspend().catch(() => {});
+      }
+    } else {
+      if (bgCtx && gain && (bgCtx.state as string) !== "closed") {
+        bgCtx
+          .resume()
+          .then(() => {
+            if (mutedRef.current || (bgCtx.state as string) === "closed") return;
+            const now = bgCtx.currentTime;
+            try {
+              gain.gain.cancelScheduledValues(now);
+              gain.gain.setValueAtTime(1.0, now);
+            } catch {}
+            const barStart = now + 0.05;
+            nextBarTimeRef.current = barStart + BG_BAR_SEC;
+            scheduleBgBar(bgCtx, gain, barStart);
+            scheduleAheadRef.current?.();
+          })
+          .catch(() => {});
+      }
+    }
+  }, [muted, scheduleBgBar]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    let cancelled = false;
+
+    const startPlayfulBg = async () => {
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof window.AudioContext }).webkitAudioContext;
+        if (!AudioCtx) return;
+
+        const ctx = new AudioCtx();
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(mutedRef.current ? 0.0001 : 1.0, ctx.currentTime);
+        masterGain.connect(ctx.destination);
+
+        bgAudioCtxRef.current = ctx;
+        bgMasterGainRef.current = masterGain;
+
+        const pumpQueue = () => {
+          if (bgTimerRef.current !== null) {
+            clearTimeout(bgTimerRef.current);
+            bgTimerRef.current = null;
+          }
+          if (cancelled || mutedRef.current || (ctx.state as string) === "closed") return;
+
+          while (nextBarTimeRef.current < ctx.currentTime + 0.55) {
+            const targetStart = Math.max(nextBarTimeRef.current, ctx.currentTime + 0.03);
+            scheduleBgBar(ctx, masterGain, targetStart);
+            nextBarTimeRef.current = targetStart + BG_BAR_SEC;
+          }
+
+          bgTimerRef.current = window.setTimeout(pumpQueue, 180);
+        };
+
+        scheduleAheadRef.current = pumpQueue;
+
+        const resumeAndLoop = async () => {
+          if (cancelled || mutedRef.current || (ctx.state as string) === "closed") return;
+          if (ctx.state === "suspended") {
+            await ctx.resume().catch(() => {});
+          }
+          if (cancelled || mutedRef.current || (ctx.state as string) === "closed") return;
+
+          const firstBarStart = ctx.currentTime + 0.06;
+          nextBarTimeRef.current = firstBarStart + BG_BAR_SEC;
+          scheduleBgBar(ctx, masterGain, firstBarStart);
+          pumpQueue();
+        };
+
+        void resumeAndLoop();
+
+        const unlockOnGesture = () => {
+          if (!cancelled && !mutedRef.current && (ctx.state as string) !== "closed") {
+            void ctx.resume().then(() => {
+              if (cancelled || mutedRef.current) return;
+              if (nextBarTimeRef.current <= ctx.currentTime) {
+                const startAt = ctx.currentTime + 0.04;
+                nextBarTimeRef.current = startAt + BG_BAR_SEC;
+                scheduleBgBar(ctx, masterGain, startAt);
+              }
+              pumpQueue();
+            }).catch(() => {});
+          }
+        };
+
+        window.addEventListener("pointerdown", unlockOnGesture, { once: true });
+        window.addEventListener("keydown", unlockOnGesture, { once: true });
+
+        return () => {
+          window.removeEventListener("pointerdown", unlockOnGesture);
+          window.removeEventListener("keydown", unlockOnGesture);
+        };
+      } catch {}
+    };
+
+    let cleanupGesture: (() => void) | undefined;
+    void startPlayfulBg().then((fn) => {
+      cleanupGesture = fn;
+    });
+
+    return () => {
+      cancelled = true;
+      scheduleAheadRef.current = null;
+      if (cleanupGesture) cleanupGesture();
+      if (bgTimerRef.current !== null) {
+        clearTimeout(bgTimerRef.current);
+        bgTimerRef.current = null;
+      }
+      const ctx = bgAudioCtxRef.current;
+      const gain = bgMasterGainRef.current;
+      bgAudioCtxRef.current = null;
+      bgMasterGainRef.current = null;
+
+      if (ctx && (ctx.state as string) !== "closed") {
+        try {
+          gain?.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
+        } catch {}
+        window.setTimeout(() => {
+          if ((ctx.state as string) !== "closed") {
+            ctx.close().catch(() => {});
+          }
+        }, 120);
+      }
+
+      const sfxCtx = sfxAudioCtxRef.current;
+      sfxAudioCtxRef.current = null;
+      if (sfxCtx && (sfxCtx.state as string) !== "closed") {
+        sfxCtx.close().catch(() => {});
+      }
+    };
+  }, [scheduleBgBar]);
 
   const isLesson1 = Number(lesson.lessonNumber) === 1;
   const stage1Heading = isLesson1 ? "Overview" : lesson.visualLearning.heading;
+
+  const visibleExplanationCards = explanationCards.slice(0, revealedCardCount);
+  const allExplanationCardsRevealed = revealedCardCount >= explanationCards.length;
+
+  const handleRevealNextCard = () => {
+    void playUiTap();
+    setRevealedCardCount((prev) => Math.min(explanationCards.length, prev + 1));
+  };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || existingProgress) return;
 
+    void playUiTap();
     setScanError(null);
     setInvalidAttemptMsg(null);
     setAllowManualComplete(false);
@@ -607,6 +1255,7 @@ export default function LessonPlayer({
       if (!session?.access_token) {
         setScanErrorCode("#109");
         setScanError("Try scanning again later.");
+        void playWrongSound();
         return;
       }
 
@@ -634,6 +1283,7 @@ export default function LessonPlayer({
           setScanErrorCode(String(data?.errorCode || "#100"));
           setScanError("Try scanning again later.");
         }
+        void playWrongSound();
         return;
       }
 
@@ -641,6 +1291,7 @@ export default function LessonPlayer({
         setScanErrorCode(String(data?.errorCode || "#108"));
         setScanError("Try scanning again later.");
         setAllowManualComplete(Boolean(data?.allowManualComplete));
+        void playWrongSound();
         return;
       }
 
@@ -649,6 +1300,7 @@ export default function LessonPlayer({
           data.message ||
             "We couldn't read a clear drawing. Please draw neatly on white paper and try again."
         );
+        void playWrongSound();
         return;
       }
 
@@ -659,6 +1311,7 @@ export default function LessonPlayer({
         xpAdded: Number(data.xpAdded) || 0,
       };
       setScanResult(nextResult);
+      void playCorrectSound();
 
       onLessonCompleted(
         {
@@ -675,6 +1328,7 @@ export default function LessonPlayer({
     } catch {
       setScanErrorCode("#108");
       setScanError("Try scanning again later.");
+      void playWrongSound();
     } finally {
       setScanning(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -684,6 +1338,7 @@ export default function LessonPlayer({
   const handleCompleteAfterTimeout = async () => {
     if (!allowManualComplete || completingFallback || existingProgress) return;
 
+    void playUiTap();
     setCompletingFallback(true);
     setScanError(null);
 
@@ -695,6 +1350,7 @@ export default function LessonPlayer({
       if (!session?.access_token) {
         setScanErrorCode("#109");
         setScanError("Try scanning again later.");
+        void playWrongSound();
         return;
       }
 
@@ -714,6 +1370,7 @@ export default function LessonPlayer({
       if (!res.ok || !data?.valid) {
         setScanErrorCode(String(data?.errorCode || "#108"));
         setScanError("Try scanning again later.");
+        void playWrongSound();
         return;
       }
 
@@ -725,6 +1382,7 @@ export default function LessonPlayer({
       };
       setScanResult(nextResult);
       setAllowManualComplete(false);
+      void playCorrectSound();
 
       onLessonCompleted(
         {
@@ -741,6 +1399,7 @@ export default function LessonPlayer({
     } catch {
       setScanErrorCode("#108");
       setScanError("Try scanning again later.");
+      void playWrongSound();
     } finally {
       setCompletingFallback(false);
     }
@@ -756,33 +1415,84 @@ export default function LessonPlayer({
 
   return (
     <div className="bg-white/95 backdrop-blur-xs rounded-[2.2rem] border-2 border-blue-100 shadow-lg p-4 sm:p-6 space-y-5">
-      <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2.5">
-          <span className="w-8 h-8 rounded-full bg-[#2563EB] text-white flex items-center justify-center">
-            <Play className="w-4 h-4 fill-white" />
-          </span>
-          <div>
-            <p className="text-[11px] font-black uppercase tracking-wider text-blue-600">
-              Lesson {lesson.lessonNumber} • {lesson.level}
+      <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => {
+              void playUiTap();
+              onClose();
+            }}
+            aria-label="Back to learning path"
+            className="w-11 h-11 rounded-2xl bg-[#2563EB] hover:bg-blue-700 active:scale-95 text-white flex items-center justify-center shrink-0 shadow-sm cursor-pointer transition-all"
+          >
+            <Play className="w-5 h-5 fill-white ml-0.5" />
+          </button>
+
+          <span className="h-9 w-[1.5px] bg-blue-200/80 shrink-0" />
+
+          <div className="min-w-0">
+            <p className="text-[11px] font-black uppercase tracking-wider text-[#3B82F6] truncate">
+              LESSON {lesson.lessonNumber} • {lesson.level}
             </p>
-            <h2 className="text-base sm:text-xl font-black text-slate-900">
+            <h2 className="text-lg sm:text-2xl font-black text-[#0F172A] leading-tight truncate">
               {lesson.title}
             </h2>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-black text-[#2563EB]">
-            {stage}/5
-          </span>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close lesson"
-            className="p-2 rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100 cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-col items-center gap-1.5">
+            <span className="px-3.5 py-0.5 rounded-full bg-[#EFF6FF] border border-blue-200/80 text-xs font-black text-[#1E3A8A] leading-tight">
+              {stage} / 5
+            </span>
+            <div className="flex items-center">
+              {[1, 2, 3, 4, 5].map((stepNum, index) => (
+                <React.Fragment key={stepNum}>
+                  <span
+                    className={`w-2 h-2 rounded-full transition-colors ${
+                      stepNum <= stage ? "bg-[#2563EB]" : "bg-slate-200"
+                    }`}
+                  />
+                  {index < 4 && (
+                    <span
+                      className={`w-2 h-[1.5px] ${
+                        stepNum < stage ? "bg-[#2563EB]/60" : "bg-slate-200"
+                      }`}
+                    />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+
+          <span className="h-9 w-[1.5px] bg-blue-200/80 shrink-0" />
+
+          <div className="relative">
+            {!muted && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -top-2 -right-1.5 flex items-start gap-[2px]"
+              >
+                <span className="w-[2.5px] h-2.5 rounded-full bg-[#2563EB] -rotate-12" />
+                <span className="w-[2.5px] h-3 rounded-full bg-[#2563EB] rotate-12 -mt-0.5" />
+                <span className="w-[2.5px] h-2.5 rounded-full bg-[#2563EB] rotate-[35deg] mt-0.5" />
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setMuted((prev) => !prev)}
+              aria-label={muted ? "Unmute lesson audio" : "Mute lesson audio"}
+              aria-pressed={muted}
+              className="w-11 h-11 rounded-full bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/90 text-[#475569] flex items-center justify-center shadow-2xs cursor-pointer transition-all"
+            >
+              {muted ? (
+                <VolumeX className="w-5 h-5 stroke-[2.2]" />
+              ) : (
+                <Volume2 className="w-5 h-5 stroke-[2.2]" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -799,7 +1509,8 @@ export default function LessonPlayer({
             {lesson.visualLearning.items.map((item) => (
               <div
                 key={item.id}
-                className={`${item.accentBg} border ${item.pillBorder} rounded-3xl p-4 flex flex-col items-center justify-between gap-3`}
+                onClick={() => void playUiTap()}
+                className={`${item.accentBg} border ${item.pillBorder} rounded-3xl p-4 flex flex-col items-center justify-between gap-3 cursor-pointer transition-transform active:scale-[0.99]`}
               >
                 <LessonArtwork
                   artwork={item.artwork}
@@ -827,7 +1538,10 @@ export default function LessonPlayer({
           <div className="flex items-center justify-between pt-2">
             <button
               type="button"
-              onClick={onClose}
+              onClick={() => {
+                void playUiTap();
+                onClose();
+              }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -835,7 +1549,10 @@ export default function LessonPlayer({
             </button>
             <button
               type="button"
-              onClick={() => setStage(2)}
+              onClick={() => {
+                void playUiTap();
+                setStage(2);
+              }}
               className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
             >
               <span>Next</span>
@@ -847,33 +1564,58 @@ export default function LessonPlayer({
 
       {stage === 2 && (
         <div className="space-y-4">
-          <h3 className="text-lg font-black text-slate-900">
-            {lesson.explanationStep.heading}
-          </h3>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-lg font-black text-slate-900">
+              {lesson.explanationStep.heading}
+            </h3>
+            <span className="text-xs font-black text-[#2563EB] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+              Step {revealedCardCount}/{explanationCards.length}
+            </span>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {lesson.explanationStep.cards.map((card) => (
+            {visibleExplanationCards.map((card) => (
               <ShapeStepGuideCard key={card.number} card={card} />
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex items-center justify-between gap-3 pt-2">
             <button
               type="button"
-              onClick={() => setStage(1)}
+              onClick={() => {
+                void playUiTap();
+                setStage(1);
+              }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setStage(3)}
-              className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>Take {lesson.quizStep.questions.length}-Question Quiz</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+
+            {!allExplanationCardsRevealed ? (
+              <button
+                type="button"
+                onClick={handleRevealNextCard}
+                className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
+              >
+                <Plus className="w-4 h-4 stroke-[2.5]" />
+                <span>
+                  Next ({revealedCardCount}/{explanationCards.length})
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  void playUiTap();
+                  setStage(3);
+                }}
+                className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Take {lesson.quizStep.questions.length}-Question Quiz</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -881,6 +1623,9 @@ export default function LessonPlayer({
       {stage === 3 && (
         <LessonQuizView
           lesson={lesson}
+          onPlayTap={() => void playUiTap()}
+          onPlayCorrect={() => void playCorrectSound()}
+          onPlayWrong={() => void playWrongSound()}
           onBack={() => setStage(2)}
           onPassQuiz={() => setStage(4)}
         />
@@ -922,7 +1667,10 @@ export default function LessonPlayer({
           <div className="flex items-center justify-between pt-2">
             <button
               type="button"
-              onClick={() => setStage(3)}
+              onClick={() => {
+                void playUiTap();
+                setStage(3);
+              }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -931,7 +1679,10 @@ export default function LessonPlayer({
 
             <button
               type="button"
-              onClick={() => setStage(5)}
+              onClick={() => {
+                void playUiTap();
+                setStage(5);
+              }}
               className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
             >
               <span>Go to Scan</span>
@@ -973,7 +1724,10 @@ export default function LessonPlayer({
                 </span>
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={() => {
+                    void playUiTap();
+                    onClose();
+                  }}
                   className="px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 cursor-pointer"
                 >
                   Continue Path →
@@ -1016,7 +1770,10 @@ export default function LessonPlayer({
                       </span>
                       <button
                         type="button"
-                        onClick={() => setShowTechReasonModal(true)}
+                        onClick={() => {
+                          void playUiTap();
+                          setShowTechReasonModal(true);
+                        }}
                         aria-label="View technical error reason"
                         className="w-5 h-5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-300 inline-flex items-center justify-center cursor-pointer"
                       >
@@ -1084,7 +1841,10 @@ export default function LessonPlayer({
                 <button
                   type="button"
                   disabled={scanning}
-                  onClick={() => fileInputRef.current?.click()}
+                  onClick={() => {
+                    void playUiTap();
+                    fileInputRef.current?.click();
+                  }}
                   className="w-full sm:w-auto px-5 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 disabled:bg-blue-500 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Camera className="w-4 h-4" />
@@ -1104,7 +1864,10 @@ export default function LessonPlayer({
           <div className="flex items-center justify-between pt-2">
             <button
               type="button"
-              onClick={() => setStage(4)}
+              onClick={() => {
+                void playUiTap();
+                setStage(4);
+              }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -1122,7 +1885,10 @@ export default function LessonPlayer({
       {showTechReasonModal && (
         <div
           className="fixed inset-0 z-[9999] bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4"
-          onClick={() => setShowTechReasonModal(false)}
+          onClick={() => {
+            void playUiTap();
+            setShowTechReasonModal(false);
+          }}
         >
           <div
             className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3"
@@ -1134,7 +1900,10 @@ export default function LessonPlayer({
               </h3>
               <button
                 type="button"
-                onClick={() => setShowTechReasonModal(false)}
+                onClick={() => {
+                  void playUiTap();
+                  setShowTechReasonModal(false);
+                }}
                 aria-label="Close modal"
                 className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
               >
@@ -1153,7 +1922,10 @@ export default function LessonPlayer({
 
             <button
               type="button"
-              onClick={() => setShowTechReasonModal(false)}
+              onClick={() => {
+                void playUiTap();
+                setShowTechReasonModal(false);
+              }}
               className="w-full py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs rounded-2xl cursor-pointer"
             >
               Close

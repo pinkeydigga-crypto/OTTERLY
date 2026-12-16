@@ -13,32 +13,32 @@ const TOUR_STEPS: TourStep[] = [
   {
     targetId: "nav-tour-home",
     title: "Home",
-    subtitle: "Track XP, streaks & daily progress.",
+    subtitle: "Track XP, streaks, and daily progress.",
+  },
+  {
+    targetId: "nav-tour-learning-path",
+    title: "Learning Path",
+    subtitle: "Step-by-step lessons from basics to full sketches.",
   },
   {
     targetId: "nav-tour-challenges",
     title: "Challenges",
-    subtitle: "Guided drawing drills to earn XP.",
+    subtitle: "Guided drawing drills to earn extra XP.",
   },
   {
     targetId: "nav-tour-otto-chat",
     title: "Otto Chat",
-    subtitle: "Quick art tips & guidance from Otto.",
-  },
-  {
-    targetId: "nav-tour-scan",
-    title: "Scan",
-    subtitle: "Instant AI feedback on your sketches.",
+    subtitle: "Quick drawing tips and guidance from Otto.",
   },
   {
     targetId: "nav-tour-leaderboard",
     title: "Leaderboard",
-    subtitle: "Compare XP & climb the rankings.",
+    subtitle: "Compare XP and climb the rankings.",
   },
   {
     targetId: "nav-tour-tools",
     title: "Tools",
-    subtitle: "Canvas, grid maker & prompt ideas.",
+    subtitle: "Practice canvas, grid tools, and daily prompts.",
   },
 ];
 
@@ -152,13 +152,11 @@ export default function DashboardTour({ isOpen, onFinish }: DashboardTourProps) 
       aria-modal="true"
       aria-label="Navigation guide"
     >
-      {/* Full-screen blur & click lock */}
       <div
         onClick={blockClick}
         className="fixed inset-0 bg-slate-950/65 backdrop-blur-md pointer-events-auto"
       />
 
-      {/* Compact spotlight circle above the active nav icon */}
       {hasTarget && (
         <div
           style={{
@@ -172,7 +170,6 @@ export default function DashboardTour({ isOpen, onFinish }: DashboardTourProps) 
         />
       )}
 
-      {/* Tooltip Card + Downward Arrow */}
       <div
         style={{ bottom: `${cardBottomPx}px` }}
         className="fixed left-4 right-4 sm:left-1/2 sm:-translate-x-1/2 sm:w-[340px] z-[10004] pointer-events-auto transition-all duration-200"
@@ -224,3 +221,5 @@ export default function DashboardTour({ isOpen, onFinish }: DashboardTourProps) 
     </div>
   );
 }
+
+
