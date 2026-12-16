@@ -42,7 +42,7 @@ function getTodayLocalDate(): string {
   ).padStart(2, "0")}`;
 }
 
-function NodeGlyph({ icon }: { icon: NodeIconType }) {
+function NodeGlyph({ icon }: { icon: NodeIconType | "pencil" }) {
   switch (icon) {
     case "pencil":
       return <Pencil className="w-8 h-8 text-white fill-white/20" />;

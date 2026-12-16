@@ -233,122 +233,6 @@ function StepVisualGraphic({
         </svg>
       );
 
-    case "cube-step-1":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <rect x="22" y="8" width="32" height="28" stroke="#1E293B" strokeWidth="2.4" />
-        </svg>
-      );
-    case "cube-step-2":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <polygon points="20,16 36,7 54,16 38,25" fill="#F1F5F9" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
-          <polygon points="20,16 38,25 38,40 20,31" fill="#E2E8F0" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
-          <polygon points="38,25 54,16 54,31 38,40" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
-        </svg>
-      );
-    case "cube-step-3":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <ellipse cx="38" cy="41" rx="18" ry="3.5" fill="#1E293B" fillOpacity="0.25" />
-          <polygon points="20,14 36,5 54,14 38,23" fill="#F8FAFC" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
-          <polygon points="20,14 38,23 38,38 20,29" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
-          <polygon points="38,23 54,14 54,29 38,38" fill="#64748B" stroke="#1E293B" strokeWidth="2" strokeLinejoin="round" />
-        </svg>
-      );
-
-    case "sphere-step-1":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <circle cx="38" cy="22" r="15" stroke="#1E293B" strokeWidth="2.4" />
-        </svg>
-      );
-    case "sphere-step-2":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <defs>
-            <radialGradient id="stepSphereShade" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="55%" stopColor="#E2E8F0" />
-              <stop offset="100%" stopColor="#64748B" />
-            </radialGradient>
-          </defs>
-          <circle cx="38" cy="22" r="15" fill="url(#stepSphereShade)" stroke="#1E293B" strokeWidth="2.2" />
-        </svg>
-      );
-    case "sphere-step-3":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <defs>
-            <radialGradient id="stepSphereFull" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="50%" stopColor="#CBD5E1" />
-              <stop offset="100%" stopColor="#1E293B" />
-            </radialGradient>
-          </defs>
-          <ellipse cx="40" cy="39" rx="16" ry="3.5" fill="#0F172A" fillOpacity="0.32" />
-          <circle cx="38" cy="21" r="15" fill="url(#stepSphereFull)" stroke="#1E293B" strokeWidth="2.2" />
-        </svg>
-      );
-
-    case "cylinder-step-1":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <ellipse cx="38" cy="22" rx="17" ry="6.5" stroke="#1E293B" strokeWidth="2.2" />
-        </svg>
-      );
-    case "cylinder-step-2":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <path d="M 21 11 L 21 33 A 17 6.5 0 0 0 55 33 L 55 11" stroke="#1E293B" strokeWidth="2.2" />
-          <ellipse cx="38" cy="11" rx="17" ry="6.5" fill="#F8FAFC" stroke="#1E293B" strokeWidth="2.2" />
-        </svg>
-      );
-    case "cylinder-step-3":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <defs>
-            <linearGradient id="stepCylGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#CBD5E1" />
-              <stop offset="30%" stopColor="#F8FAFC" />
-              <stop offset="72%" stopColor="#94A3B8" />
-              <stop offset="100%" stopColor="#334155" />
-            </linearGradient>
-          </defs>
-          <ellipse cx="40" cy="40" rx="18" ry="3.5" fill="#0F172A" fillOpacity="0.28" />
-          <path d="M 21 11 L 21 33 A 17 6.5 0 0 0 55 33 L 55 11 Z" fill="url(#stepCylGrad)" stroke="#1E293B" strokeWidth="2.2" />
-          <ellipse cx="38" cy="11" rx="17" ry="6.5" fill="#F8FAFC" stroke="#1E293B" strokeWidth="2.2" />
-        </svg>
-      );
-
-    case "cone-step-1":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <polygon points="38,6 20,37 56,37" stroke="#1E293B" strokeWidth="2.2" strokeLinejoin="round" />
-        </svg>
-      );
-    case "cone-step-2":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <polygon points="38,6 20,35 56,35" stroke="#1E293B" strokeWidth="2.2" strokeLinejoin="round" />
-          <ellipse cx="38" cy="35" rx="18" ry="5.5" stroke="#1E293B" strokeWidth="2" />
-        </svg>
-      );
-    case "cone-step-3":
-      return (
-        <svg viewBox="0 0 76 44" className="w-14 h-9 overflow-visible" fill="none">
-          <defs>
-            <linearGradient id="stepConeGrad" x1="0.2" y1="0.1" x2="0.95" y2="0.9">
-              <stop offset="0%" stopColor="#F8FAFC" />
-              <stop offset="50%" stopColor="#CBD5E1" />
-              <stop offset="100%" stopColor="#334155" />
-            </linearGradient>
-          </defs>
-          <ellipse cx="40" cy="41" rx="19" ry="3.5" fill="#0F172A" fillOpacity="0.28" />
-          <path d="M 38 6 L 20 35 A 18 5.5 0 0 0 56 35 Z" fill="url(#stepConeGrad)" stroke="#1E293B" strokeWidth="2.2" strokeLinejoin="round" />
-        </svg>
-      );
-
     default:
       return null;
   }
@@ -481,149 +365,6 @@ function PencilPracticeSheet({
   const renderTaskSvg = (label: string, artwork?: string) => {
     const count = extractCount(label);
     const key = `${label} ${artwork || ""}`.toLowerCase();
-
-    if (key.includes("cube")) {
-      const cols = Math.min(4, count);
-      const spacing = 400 / cols;
-      return (
-        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
-          {Array.from({ length: count }).map((_, idx) => {
-            const col = idx % cols;
-            const cx = spacing * col + spacing / 2;
-            return (
-              <g key={idx}>
-                <polygon
-                  points={`${cx - 12},12 ${cx + 2},5 ${cx + 16},12 ${cx + 2},19`}
-                  fill="#F1F5F9"
-                  stroke="#374151"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-                <polygon
-                  points={`${cx - 12},12 ${cx + 2},19 ${cx + 2},35 ${cx - 12},28`}
-                  fill="#CBD5E1"
-                  stroke="#374151"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-                <polygon
-                  points={`${cx + 2},19 ${cx + 16},12 ${cx + 16},28 ${cx + 2},35`}
-                  fill="#64748B"
-                  stroke="#374151"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-              </g>
-            );
-          })}
-        </svg>
-      );
-    }
-
-    if (key.includes("sphere")) {
-      const cols = Math.min(4, count);
-      const spacing = 400 / cols;
-      return (
-        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
-          <defs>
-            <radialGradient id="sheetSphereShade" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="55%" stopColor="#CBD5E1" />
-              <stop offset="100%" stopColor="#334155" />
-            </radialGradient>
-          </defs>
-          {Array.from({ length: count }).map((_, idx) => {
-            const col = idx % cols;
-            const cx = spacing * col + spacing / 2;
-            return (
-              <g key={idx}>
-                <ellipse cx={cx + 2} cy={38} rx="12" ry="3" fill="#1E293B" fillOpacity="0.22" />
-                <circle
-                  cx={cx}
-                  cy={21}
-                  r="13.5"
-                  fill="url(#sheetSphereShade)"
-                  stroke="#374151"
-                  strokeWidth="1.6"
-                />
-              </g>
-            );
-          })}
-        </svg>
-      );
-    }
-
-    if (key.includes("cylinder")) {
-      const cols = Math.min(4, count);
-      const spacing = 400 / cols;
-      return (
-        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
-          <defs>
-            <linearGradient id="sheetCylShade" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#CBD5E1" />
-              <stop offset="35%" stopColor="#F8FAFC" />
-              <stop offset="100%" stopColor="#475569" />
-            </linearGradient>
-          </defs>
-          {Array.from({ length: count }).map((_, idx) => {
-            const col = idx % cols;
-            const cx = spacing * col + spacing / 2;
-            return (
-              <g key={idx}>
-                <ellipse cx={cx + 2} cy={39} rx="13" ry="3" fill="#1E293B" fillOpacity="0.22" />
-                <path
-                  d={`M ${cx - 12} 10 L ${cx - 12} 33 A 12 4.5 0 0 0 ${cx + 12} 33 L ${cx + 12} 10 Z`}
-                  fill="url(#sheetCylShade)"
-                  stroke="#374151"
-                  strokeWidth="1.6"
-                />
-                <ellipse
-                  cx={cx}
-                  cy={10}
-                  rx="12"
-                  ry="4.5"
-                  fill="#F8FAFC"
-                  stroke="#374151"
-                  strokeWidth="1.6"
-                />
-              </g>
-            );
-          })}
-        </svg>
-      );
-    }
-
-    if (key.includes("cone")) {
-      const cols = Math.min(4, count);
-      const spacing = 400 / cols;
-      return (
-        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
-          <defs>
-            <linearGradient id="sheetConeShade" x1="0.2" y1="0.1" x2="0.9" y2="0.9">
-              <stop offset="0%" stopColor="#F8FAFC" />
-              <stop offset="55%" stopColor="#CBD5E1" />
-              <stop offset="100%" stopColor="#334155" />
-            </linearGradient>
-          </defs>
-          {Array.from({ length: count }).map((_, idx) => {
-            const col = idx % cols;
-            const cx = spacing * col + spacing / 2;
-            return (
-              <g key={idx}>
-                <ellipse cx={cx + 2} cy={39} rx="14" ry="3" fill="#1E293B" fillOpacity="0.22" />
-                <path
-                  d={`M ${cx} 6 L ${cx - 13} 34 A 13 4.5 0 0 0 ${cx + 13} 34 Z`}
-                  fill="url(#sheetConeShade)"
-                  stroke="#374151"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-              </g>
-            );
-          })}
-        </svg>
-      );
-    }
 
     if (key.includes("circle")) {
       const cols = Math.min(4, count);
@@ -1026,8 +767,8 @@ export default function LessonPlayer({
 
         const dur = beat.melDur || 0.14;
         gain.gain.setValueAtTime(0.0001, t0);
-        gain.gain.linearRampToValueAtTime(0.042, t0 + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0004, t0 + dur);
+        gain.gain.linearRampToValueAtTime(0.024, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0003, t0 + dur);
 
         osc.connect(gain);
         gain.connect(masterGain);
@@ -1043,8 +784,8 @@ export default function LessonPlayer({
 
         const bDur = beat.bassDur || 0.15;
         bassGain.gain.setValueAtTime(0.0001, t0);
-        bassGain.gain.linearRampToValueAtTime(0.046, t0 + 0.014);
-        bassGain.gain.exponentialRampToValueAtTime(0.0005, t0 + bDur);
+        bassGain.gain.linearRampToValueAtTime(0.026, t0 + 0.014);
+        bassGain.gain.exponentialRampToValueAtTime(0.0004, t0 + bDur);
 
         bassOsc.connect(bassGain);
         bassGain.connect(masterGain);
@@ -1060,8 +801,8 @@ export default function LessonPlayer({
           cOsc.frequency.setValueAtTime(freq, t0);
 
           cGain.gain.setValueAtTime(0.0001, t0);
-          cGain.gain.linearRampToValueAtTime(0.015, t0 + 0.015);
-          cGain.gain.exponentialRampToValueAtTime(0.0003, t0 + 0.13);
+          cGain.gain.linearRampToValueAtTime(0.008, t0 + 0.015);
+          cGain.gain.exponentialRampToValueAtTime(0.0002, t0 + 0.13);
 
           cOsc.connect(cGain);
           cGain.connect(masterGain);
@@ -1097,7 +838,7 @@ export default function LessonPlayer({
             const now = bgCtx.currentTime;
             try {
               gain.gain.cancelScheduledValues(now);
-              gain.gain.setValueAtTime(1.0, now);
+              gain.gain.setValueAtTime(0.9, now);
             } catch {}
             const barStart = now + 0.05;
             nextBarTimeRef.current = barStart + BG_BAR_SEC;
@@ -1123,7 +864,7 @@ export default function LessonPlayer({
 
         const ctx = new AudioCtx();
         const masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(mutedRef.current ? 0.0001 : 1.0, ctx.currentTime);
+        masterGain.gain.setValueAtTime(mutedRef.current ? 0.0001 : 0.9, ctx.currentTime);
         masterGain.connect(ctx.destination);
 
         bgAudioCtxRef.current = ctx;
