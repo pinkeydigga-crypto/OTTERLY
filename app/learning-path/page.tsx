@@ -114,7 +114,11 @@ export default function LearningPathPage() {
 
   const foundCurrentIndex = lessons.findIndex((l, i) => {
     const done = Boolean(progressMap[l.id]);
-    const prevDone = i === 0 || i === 1 || Boolean(progressMap[lessons[i - 1].id]);
+    const prevDone =
+      i === 0 ||
+      i === 1 ||
+      i === 2 ||
+      Boolean(progressMap[lessons[i - 1].id]);
     return prevDone && !done;
   });
 
@@ -240,6 +244,7 @@ export default function LearningPathPage() {
                   const isUnlocked =
                     idx === 0 ||
                     idx === 1 ||
+                    idx === 2 ||
                     Boolean(prevLesson && progressMap[prevLesson.id]);
                   const isCurrentNode = idx === currentLessonIndex;
                   const offsetClass = ZIGZAG_OFFSETS[idx % ZIGZAG_OFFSETS.length];

@@ -16,7 +16,7 @@ const MAX_SCANS_PER_DAY = 2;
 const NORMAL_BUDGET_MS = 18000;
 const HIGH_TRAFFIC_BUDGET_MS = 40000;
 const PER_CALL_TIMEOUT_MS = 8000;
-const MAX_OUTPUT_TOKENS = 90;
+const MAX_OUTPUT_TOKENS = 220;
 
 const SAFE_SCAN_ERROR_MESSAGE = "Try scanning again later.";
 
@@ -37,16 +37,16 @@ function parseKeys(...values: (string | undefined)[]): string[] {
 const GEMINI_KEYS = parseKeys(process.env.GEMINI_KEYS, process.env.GEMINI_API_KEY);
 const GROQ_KEYS = parseKeys(process.env.GROQ_KEYS, process.env.GROQ_API_KEY);
 
+// Primary models: Gemini
 const MODELS_TO_TRY = [
   "gemini-3.8-flash",
   "gemini-3.6-flash",
   "gemini-3.5-flash-lite",
-  "gemini-1.5-flash",
 ];
 
+// Fallback models: Groq multimodal vision
 const GROQ_VISION_MODELS = [
-  "meta-llama/llama-4-scout-17b-16e-instruct",
-  "llama-3.2-11b-vision-preview",
+  "qwen/qwen3.8-27b",
 ];
 
 const supabaseAdmin =
@@ -219,6 +219,9 @@ async function tryGemini(
             responseMimeType: "application/json",
             temperature: 0.1,
             maxOutputTokens: MAX_OUTPUT_TOKENS,
+            thinkingConfig: {
+              thinkingBudget: 0,
+            },
           },
         }),
       }
@@ -235,13 +238,17 @@ async function tryGemini(
     }
 
     const data = await apiResponse.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (typeof rawText !== "string" || !rawText.trim()) {
+    const parts = data?.candidates?.[0]?.content?.parts;
+    const rawText = Array.isArray(parts)
+      ? parts
+          .map((p: { text?: unknown }) => (typeof p?.text === "string" ? p.text : ""))
+          .join("")
+      : "";
+    if (!rawText.trim()) {
       return { parsed: null, busyOrCongested: false };
     }
     return { parsed: extractJsonObject(rawText), busyOrCongested: false };
   } catch {
-    // Abort/timeout or transient gateway issue -> treat as congested so high-traffic 40s window can retry
     return { parsed: null, busyOrCongested: true };
   } finally {
     clearTimeout(timer);
@@ -367,60 +374,6 @@ export async function POST(req: Request) {
 
     const body = await req.json().catch(() => null);
 
-    // Optional fallback path if client triggers rare manual completion after 40s+ timeout
-    if (body?.completeAfterTimeout === true) {
-      const lessonId = typeof body?.lessonId === "string" ? body.lessonId.trim() : "";
-      const lesson = lessonId ? getLessonById(lessonId) : undefined;
-      if (!lesson) {
-        return NextResponse.json(
-          { valid: false, message: SAFE_SCAN_ERROR_MESSAGE, errorCode: "#107" },
-          { status: 400 }
-        );
-      }
-
-      const elapsed = Date.now() - startTime;
-      if (elapsed > 120000) {
-        return NextResponse.json(
-          { valid: false, message: SAFE_SCAN_ERROR_MESSAGE, errorCode: "#108" },
-          { status: 408 }
-        );
-      }
-
-      const preset = getPresetForScore(6, lesson.level);
-      const { data: completeRes, error: completeErr } = await supabaseAdmin.rpc(
-        "complete_learning_lesson",
-        {
-          p_user_id: verifiedUserId,
-          p_lesson_id: lesson.id,
-          p_level: lesson.level,
-          p_score: preset.score,
-          p_feedback_title: preset.title,
-          p_feedback_message: preset.message,
-          p_xp_reward: lesson.xpReward,
-        }
-      );
-
-      if (completeErr) {
-        return NextResponse.json(
-          { valid: false, message: SAFE_SCAN_ERROR_MESSAGE, errorCode: "#102" },
-          { status: 500 }
-        );
-      }
-
-      return NextResponse.json(
-        {
-          valid: true,
-          completedViaTimeoutFallback: true,
-          score: preset.score,
-          feedbackTitle: preset.title,
-          feedbackMessage: preset.message,
-          xpAdded: completeRes?.xp_added ?? 0,
-          totalXp: completeRes?.total_xp ?? null,
-        },
-        { status: 200 }
-      );
-    }
-
     const lessonId = typeof body?.lessonId === "string" ? body.lessonId.trim() : "";
     const lesson = lessonId ? getLessonById(lessonId) : undefined;
 
@@ -544,7 +497,6 @@ export async function POST(req: Request) {
     const dataUrl = `data:${detectedMime};base64,${base64Data}`;
 
     let deadline = startTime + NORMAL_BUDGET_MS;
-    let sawHighTraffic = false;
     let rawParsed: Record<string, unknown> | null = null;
 
     if (GEMINI_KEYS.length > 0) {
@@ -569,8 +521,6 @@ export async function POST(req: Request) {
           }
 
           if (busyOrCongested) {
-            sawHighTraffic = true;
-            // Extend window up to 40s ONLY when traffic/key is busy
             deadline = Math.max(deadline, startTime + HIGH_TRAFFIC_BUDGET_MS);
             if (deadline - Date.now() > 2500) {
               await sleepMs(600);
@@ -580,7 +530,7 @@ export async function POST(req: Request) {
       }
     }
 
-    if (!rawParsed && GROQ_KEYS.length > 0) {
+    if (!rawParsed && GROQ_KEYS.length > 0 && GROQ_VISION_MODELS.length > 0) {
       groqLoop: for (const gKey of GROQ_KEYS) {
         for (const gModel of GROQ_VISION_MODELS) {
           if (Date.now() >= deadline) break groqLoop;
@@ -601,7 +551,6 @@ export async function POST(req: Request) {
           }
 
           if (busyOrCongested) {
-            sawHighTraffic = true;
             deadline = Math.max(deadline, startTime + HIGH_TRAFFIC_BUDGET_MS);
             if (deadline - Date.now() > 2500) {
               await sleepMs(500);
@@ -612,8 +561,6 @@ export async function POST(req: Request) {
     }
 
     const evaluation = parseScanEvaluation(rawParsed);
-    const elapsedTotalMs = Date.now() - startTime;
-    const exceededHighTraffic40s = sawHighTraffic && elapsedTotalMs >= HIGH_TRAFFIC_BUDGET_MS - 1000;
 
     if (!evaluation) {
       if (quotaRes.is_new) {
@@ -634,10 +581,9 @@ export async function POST(req: Request) {
           valid: false,
           message: SAFE_SCAN_ERROR_MESSAGE,
           errorCode: "#108",
-          // Only unlock manual complete button in rare cases after 40s+ busy timeout
-          allowManualComplete: exceededHighTraffic40s,
+          allowManualComplete: false,
         },
-        { status: exceededHighTraffic40s ? 504 : 502 }
+        { status: 502 }
       );
     }
 

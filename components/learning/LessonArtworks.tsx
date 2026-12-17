@@ -179,6 +179,150 @@ export function LessonArtwork({
         </svg>
       );
 
+    case "cube-shape":
+      return (
+        <svg viewBox="0 0 120 100" className={className} fill="none">
+          <defs>
+            <linearGradient id="bwCubeTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F8FAFC" />
+              <stop offset="100%" stopColor="#E2E8F0" />
+            </linearGradient>
+            <linearGradient id="bwCubeFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#E2E8F0" />
+              <stop offset="100%" stopColor="#CBD5E1" />
+            </linearGradient>
+            <linearGradient id="bwCubeSide" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#94A3B8" />
+              <stop offset="100%" stopColor="#475569" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="62" cy="85" rx="34" ry="7" fill="#0F172A" opacity="0.14" />
+          <polygon
+            points="30,34 54,18 90,18 66,34"
+            fill="url(#bwCubeTop)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="66,34 90,18 90,62 66,78"
+            fill="url(#bwCubeSide)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="30"
+            y="34"
+            width="36"
+            height="44"
+            rx="2"
+            fill="url(#bwCubeFront)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+
+    case "sphere-shape":
+      return (
+        <svg viewBox="0 0 120 100" className={className} fill="none">
+          <defs>
+            <radialGradient id="bwSphereGrad" cx="32%" cy="28%" r="72%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="38%" stopColor="#E2E8F0" />
+              <stop offset="76%" stopColor="#64748B" />
+              <stop offset="100%" stopColor="#1E293B" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="60" cy="86" rx="30" ry="6.5" fill="#0F172A" opacity="0.16" />
+          <circle
+            cx="60"
+            cy="48"
+            r="33"
+            fill="url(#bwSphereGrad)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+          <ellipse
+            cx="47"
+            cy="35"
+            rx="9"
+            ry="5.5"
+            transform="rotate(-28 47 35)"
+            fill="#FFFFFF"
+            opacity="0.75"
+          />
+        </svg>
+      );
+
+    case "cylinder-shape":
+      return (
+        <svg viewBox="0 0 120 100" className={className} fill="none">
+          <defs>
+            <linearGradient id="bwCylBody" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#94A3B8" />
+              <stop offset="28%" stopColor="#F8FAFC" />
+              <stop offset="68%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#475569" />
+            </linearGradient>
+            <linearGradient id="bwCylTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#E2E8F0" />
+              <stop offset="100%" stopColor="#CBD5E1" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="85" rx="31" ry="6.5" fill="#0F172A" opacity="0.15" />
+          <path
+            d="M 32 24 L 32 72 A 28 10.5 0 0 0 88 72 L 88 24 Z"
+            fill="url(#bwCylBody)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <ellipse
+            cx="60"
+            cy="24"
+            rx="28"
+            ry="10.5"
+            fill="url(#bwCylTop)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+
+    case "cone-shape":
+      return (
+        <svg viewBox="0 0 120 100" className={className} fill="none">
+          <defs>
+            <linearGradient id="bwConeBody" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stopColor="#F8FAFC" />
+              <stop offset="45%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+            <linearGradient id="bwConeBase" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#CBD5E1" />
+              <stop offset="65%" stopColor="#64748B" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="85" rx="34" ry="6.5" fill="#0F172A" opacity="0.15" />
+          <polygon
+            points="60,15 28,72 92,72"
+            fill="url(#bwConeBody)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M 28 72 A 32 10.5 0 0 0 92 72"
+            fill="url(#bwConeBase)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+
     case "shapes-sheet-preview":
       return (
         <svg viewBox="0 0 120 130" className={className} fill="none">
@@ -196,6 +340,28 @@ export function LessonArtwork({
           <rect x="65" y="25" width="26" height="26" rx="3" fill="#EDE9FE" stroke="#7C3AED" strokeWidth="3.5" />
           <polygon points="44,66 30,90 58,90" fill="#FFEDD5" stroke="#F97316" strokeWidth="3.5" strokeLinejoin="round" />
           <rect x="63" y="69" width="30" height="18" rx="3" fill="#DCFCE7" stroke="#16A34A" strokeWidth="3.5" />
+        </svg>
+      );
+
+    case "forms-3d-sheet-preview":
+      return (
+        <svg viewBox="0 0 120 130" className={className} fill="none">
+          <rect
+            x="16"
+            y="10"
+            width="88"
+            height="110"
+            rx="12"
+            fill="#FFFFFF"
+            stroke="#CBD5E1"
+            strokeWidth="3"
+          />
+          <polygon points="32,34 44,26 60,26 48,34" fill="#F1F5F9" stroke="#1E293B" strokeWidth="2.2" />
+          <rect x="32" y="34" width="16" height="20" fill="#E2E8F0" stroke="#1E293B" strokeWidth="2.2" />
+          <circle cx="78" cy="40" r="13" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2.4" />
+          <ellipse cx="44" cy="78" rx="14" ry="5" fill="#E2E8F0" stroke="#1E293B" strokeWidth="2.2" />
+          <path d="M 30 78 L 30 98 A 14 5 0 0 0 58 98 L 58 78" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2.2" />
+          <polygon points="78,68 64,96 92,96" fill="#CBD5E1" stroke="#1E293B" strokeWidth="2.4" strokeLinejoin="round" />
         </svg>
       );
 

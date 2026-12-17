@@ -32,10 +32,14 @@ import { getPresetForScore } from "@/lib/lesson-score-messages";
 const PAPER_SHEET_BG_URL =
   "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/paper.jpeg";
 
+const DEFAULT_BG_MUSIC_URL =
+  "https://otsiwrtnkzhrztlpcdjx.supabase.co/storage/v1/object/public/DRAW/lesson_music.mp3";
+
 interface LessonPlayerProps {
   lesson: LearningLesson;
   existingProgress?: LessonProgressRecord;
   dailyScansUsed: number;
+  bgMusicUrl?: string;
   onClose: () => void;
   onLessonCompleted: (record: LessonProgressRecord, newTotalXp?: number | null) => void;
 }
@@ -233,6 +237,268 @@ function StepVisualGraphic({
         </svg>
       );
 
+    case "cube-step-1":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <rect
+            x="20"
+            y="8"
+            width="28"
+            height="28"
+            stroke="#1E293B"
+            strokeWidth="3.2"
+          />
+        </svg>
+      );
+    case "cube-step-2":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon
+            points="18,14 28,6 54,6 44,14"
+            fill="#F8FAFC"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="44,14 54,6 54,30 44,38"
+            fill="#94A3B8"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="18"
+            y="14"
+            width="26"
+            height="24"
+            fill="#E2E8F0"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+    case "cube-step-3":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="stepCubeTopBw" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#E2E8F0" />
+            </linearGradient>
+            <linearGradient id="stepCubeFrontBw" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#E2E8F0" />
+              <stop offset="100%" stopColor="#CBD5E1" />
+            </linearGradient>
+            <linearGradient id="stepCubeSideBw" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#64748B" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="37" cy="40" rx="18" ry="3" fill="#0F172A" opacity="0.18" />
+          <polygon
+            points="18,14 28,6 54,6 44,14"
+            fill="url(#stepCubeTopBw)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="44,14 54,6 54,30 44,38"
+            fill="url(#stepCubeSideBw)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="18"
+            y="14"
+            width="26"
+            height="24"
+            fill="url(#stepCubeFrontBw)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+
+    case "sphere-step-1":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <circle cx="36" cy="22" r="16" stroke="#1E293B" strokeWidth="3.2" />
+        </svg>
+      );
+    case "sphere-step-2":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <radialGradient id="stepSphereMidBw" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="65%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#64748B" />
+            </radialGradient>
+          </defs>
+          <circle
+            cx="36"
+            cy="22"
+            r="16"
+            fill="url(#stepSphereMidBw)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+    case "sphere-step-3":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <radialGradient id="stepSphereFullBw" cx="32%" cy="28%" r="72%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="40%" stopColor="#E2E8F0" />
+              <stop offset="78%" stopColor="#64748B" />
+              <stop offset="100%" stopColor="#1E293B" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="36" cy="40" rx="15" ry="3" fill="#0F172A" opacity="0.2" />
+          <circle
+            cx="36"
+            cy="22"
+            r="16"
+            fill="url(#stepSphereFullBw)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+          <ellipse
+            cx="30"
+            cy="15"
+            rx="4.2"
+            ry="2.5"
+            transform="rotate(-25 30 15)"
+            fill="#FFFFFF"
+            opacity="0.75"
+          />
+        </svg>
+      );
+
+    case "cylinder-step-1":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <ellipse
+            cx="36"
+            cy="14"
+            rx="18"
+            ry="6.5"
+            stroke="#1E293B"
+            strokeWidth="3"
+          />
+        </svg>
+      );
+    case "cylinder-step-2":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <path
+            d="M 18 14 L 18 34 A 18 6.5 0 0 0 54 34 L 54 14"
+            fill="#E2E8F0"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+          <ellipse
+            cx="36"
+            cy="14"
+            rx="18"
+            ry="6.5"
+            fill="#F8FAFC"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+    case "cylinder-step-3":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="stepCylBodyBw" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#94A3B8" />
+              <stop offset="30%" stopColor="#FFFFFF" />
+              <stop offset="70%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="36" cy="41.5" rx="18" ry="2.8" fill="#0F172A" opacity="0.18" />
+          <path
+            d="M 18 14 L 18 34 A 18 6.5 0 0 0 54 34 L 54 14 Z"
+            fill="url(#stepCylBodyBw)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+          <ellipse
+            cx="36"
+            cy="14"
+            rx="18"
+            ry="6.5"
+            fill="#E2E8F0"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+
+    case "cone-step-1":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon
+            points="36,6 18,36 54,36"
+            stroke="#1E293B"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "cone-step-2":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <polygon
+            points="36,6 18,36 54,36"
+            fill="#E2E8F0"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M 18 36 A 18 6 0 0 0 54 36"
+            fill="#CBD5E1"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+    case "cone-step-3":
+      return (
+        <svg viewBox="0 0 72 44" className="w-14 h-9 overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="stepConeBodyBw" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="45%" stopColor="#CBD5E1" />
+              <stop offset="100%" stopColor="#334155" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="36" cy="41.5" rx="19" ry="2.8" fill="#0F172A" opacity="0.18" />
+          <polygon
+            points="36,6 18,36 54,36"
+            fill="url(#stepConeBodyBw)"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M 18 36 A 18 6 0 0 0 54 36"
+            fill="#64748B"
+            stroke="#1E293B"
+            strokeWidth="2.8"
+          />
+        </svg>
+      );
+
     default:
       return null;
   }
@@ -365,6 +631,91 @@ function PencilPracticeSheet({
   const renderTaskSvg = (label: string, artwork?: string) => {
     const count = extractCount(label);
     const key = `${label} ${artwork || ""}`.toLowerCase();
+
+    if (key.includes("cube")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return (
+                <g key={idx}>
+                  <polygon points={`${cx - 10},14 ${cx - 2},8 ${cx + 14},8 ${cx + 6},14`} />
+                  <polygon points={`${cx + 6},14 ${cx + 14},8 ${cx + 14},30 ${cx + 6},36`} />
+                  <rect x={cx - 10} y={14} width="16" height="22" />
+                </g>
+              );
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
+
+    if (key.includes("sphere")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return (
+                <g key={idx}>
+                  <circle cx={cx} cy={22} r="14" />
+                  <path d={`M ${cx + 5} 10 A 14 14 0 0 1 ${cx + 5} 34`} />
+                </g>
+              );
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
+
+    if (key.includes("cylinder")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return (
+                <g key={idx}>
+                  <ellipse cx={cx} cy={12} rx="15" ry="4.5" />
+                  <path d={`M ${cx - 15} 12 L ${cx - 15} 33 A 15 4.5 0 0 0 ${cx + 15} 33 L ${cx + 15} 12`} />
+                </g>
+              );
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
+
+    if (key.includes("cone")) {
+      const cols = Math.min(4, count);
+      const spacing = 400 / cols;
+      return (
+        <svg viewBox="0 0 400 44" className="w-full h-8 sm:h-9 overflow-hidden" fill="none">
+          <PencilStrokeGroup>
+            {Array.from({ length: count }).map((_, idx) => {
+              const col = idx % cols;
+              const cx = spacing * col + spacing / 2;
+              return (
+                <g key={idx}>
+                  <polygon points={`${cx},7 ${cx - 15},34 ${cx + 15},34`} />
+                  <path d={`M ${cx - 15} 34 A 15 4.5 0 0 0 ${cx + 15} 34`} />
+                </g>
+              );
+            })}
+          </PencilStrokeGroup>
+        </svg>
+      );
+    }
 
     if (key.includes("circle")) {
       const cols = Math.min(4, count);
@@ -548,48 +899,38 @@ function compressImageToDataUrl(file: File, maxDim = 768): Promise<string> {
   });
 }
 
-interface BgBeatStep {
+interface SweetStep {
   step: number;
-  melody?: number;
-  melDur?: number;
-  bass?: number;
-  bassDur?: number;
-  chord?: number[];
+  note?: number;
+  dur?: number;
+  pad?: number;
 }
 
-const BG_STEP_SEC = 0.21;
-const BG_LOOP_STEPS = 16;
-const BG_BAR_SEC = BG_LOOP_STEPS * BG_STEP_SEC;
+const SWEET_STEP_SEC = 0.25;
+const SWEET_BAR_SEC = 16 * SWEET_STEP_SEC;
 
-const BG_GROOVE_PATTERN: BgBeatStep[] = [
-  { step: 0, melody: 659.25, melDur: 0.14, bass: 130.81, bassDur: 0.18, chord: [523.25, 659.25, 783.99] },
-  { step: 1, melody: 783.99, melDur: 0.12 },
-  { step: 2, bass: 196.0, bassDur: 0.14 },
-  { step: 3, melody: 880.0, melDur: 0.15, bass: 220.0, bassDur: 0.15 },
-  { step: 4, melody: 783.99, melDur: 0.12, chord: [493.88, 659.25, 783.99] },
-  { step: 5, melody: 587.33, melDur: 0.13, bass: 164.81, bassDur: 0.16 },
-  { step: 6, melody: 659.25, melDur: 0.12, bass: 196.0, bassDur: 0.14 },
-  { step: 7, melody: 987.77, melDur: 0.18 },
-
-  { step: 8, melody: 880.0, melDur: 0.14, bass: 174.61, bassDur: 0.18, chord: [523.25, 698.46, 880.0] },
-  { step: 9, melody: 783.99, melDur: 0.12 },
-  { step: 10, bass: 146.83, bassDur: 0.14 },
-  { step: 11, melody: 698.46, melDur: 0.15, bass: 196.0, bassDur: 0.15 },
-  { step: 12, melody: 783.99, melDur: 0.14, chord: [587.33, 783.99, 987.77] },
-  { step: 13, melody: 659.25, melDur: 0.12, bass: 164.81, bassDur: 0.15 },
-  { step: 14, melody: 587.33, melDur: 0.12, bass: 146.83, bassDur: 0.15 },
-  { step: 15, melody: 783.99, melDur: 0.18, bass: 196.0, bassDur: 0.16 },
+const SWEET_FALLBACK_LOOP: SweetStep[] = [
+  { step: 0, note: 523.25, dur: 0.22, pad: 261.63 },
+  { step: 2, note: 659.25, dur: 0.2 },
+  { step: 4, note: 783.99, dur: 0.24, pad: 329.63 },
+  { step: 6, note: 659.25, dur: 0.2 },
+  { step: 8, note: 587.33, dur: 0.22, pad: 293.66 },
+  { step: 10, note: 698.46, dur: 0.2 },
+  { step: 12, note: 523.25, dur: 0.26, pad: 246.94 },
+  { step: 14, note: 493.88, dur: 0.22 },
 ];
 
 export default function LessonPlayer({
   lesson,
   existingProgress,
   dailyScansUsed,
+  bgMusicUrl = DEFAULT_BG_MUSIC_URL,
   onClose,
   onLessonCompleted,
 }: LessonPlayerProps) {
   const [stage, setStage] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [muted, setMuted] = useState(false);
+  const [remoteAudioReady, setRemoteAudioReady] = useState(false);
   const explanationCards = lesson.explanationStep.cards;
   const [revealedCardCount, setRevealedCardCount] = useState<number>(1);
 
@@ -623,12 +964,13 @@ export default function LessonPlayer({
   );
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const bgAudioCtxRef = useRef<AudioContext | null>(null);
-  const bgMasterGainRef = useRef<GainNode | null>(null);
-  const bgTimerRef = useRef<number | null>(null);
-  const nextBarTimeRef = useRef<number>(0);
-  const scheduleAheadRef = useRef<(() => void) | null>(null);
-  const sfxAudioCtxRef = useRef<AudioContext | null>(null);
+  const bgAudioElRef = useRef<HTMLAudioElement | null>(null);
+  const cueCtxRef = useRef<AudioContext | null>(null);
+  const fallbackCtxRef = useRef<AudioContext | null>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
+  const fallbackNextBarRef = useRef<number>(0);
+  const scheduleFallbackRef = useRef<(() => void) | null>(null);
+  const remoteReadyRef = useRef(remoteAudioReady);
   const mutedRef = useRef(muted);
 
   useEffect(() => {
@@ -636,342 +978,259 @@ export default function LessonPlayer({
   }, [muted]);
 
   useEffect(() => {
+    remoteReadyRef.current = remoteAudioReady;
+  }, [remoteAudioReady]);
+
+  useEffect(() => {
     setRevealedCardCount(explanationCards.length > 0 ? 1 : 0);
   }, [lesson.id, explanationCards.length]);
 
-  const getSfxCtx = useCallback(async () => {
-    if (mutedRef.current || typeof window === "undefined") return null;
+  const scheduleFallbackBar = useCallback((ctx: AudioContext, startTime: number) => {
+    if (mutedRef.current || remoteReadyRef.current) return;
+
+    SWEET_FALLBACK_LOOP.forEach((b) => {
+      if (mutedRef.current || remoteReadyRef.current || (ctx.state as string) === "closed") return;
+      const t0 = startTime + b.step * SWEET_STEP_SEC;
+
+      if (b.note) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(b.note, t0);
+
+        const dur = b.dur || 0.2;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.012, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      if (b.pad) {
+        const padOsc = ctx.createOscillator();
+        const padGain = ctx.createGain();
+        padOsc.type = "sine";
+        padOsc.frequency.setValueAtTime(b.pad, t0);
+
+        padGain.gain.setValueAtTime(0.0001, t0);
+        padGain.gain.linearRampToValueAtTime(0.009, t0 + 0.04);
+        padGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+
+        padOsc.connect(padGain);
+        padGain.connect(ctx.destination);
+        padOsc.start(t0);
+        padOsc.stop(t0 + 0.44);
+      }
+    });
+  }, []);
+
+  const ensureFallbackRunning = useCallback(() => {
+    if (mutedRef.current || remoteReadyRef.current || typeof window === "undefined") return;
 
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof window.AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return null;
+      if (!AudioCtx) return;
 
-      if (!sfxAudioCtxRef.current || (sfxAudioCtxRef.current.state as string) === "closed") {
-        sfxAudioCtxRef.current = new AudioCtx();
+      if (!fallbackCtxRef.current || (fallbackCtxRef.current.state as string) === "closed") {
+        fallbackCtxRef.current = new AudioCtx();
       }
-      const ctx = sfxAudioCtxRef.current;
-      if ((ctx.state as string) === "closed") return null;
+      const ctx = fallbackCtxRef.current;
 
-      if (ctx.state === "suspended") {
-        await ctx.resume().catch(() => {});
-      }
-      if (mutedRef.current) return null;
-      return (ctx.state as string) === "closed" ? null : ctx;
-    } catch {
-      return null;
+      const pump = () => {
+        if (fallbackTimerRef.current !== null) {
+          clearTimeout(fallbackTimerRef.current);
+          fallbackTimerRef.current = null;
+        }
+        if (mutedRef.current || remoteReadyRef.current || (ctx.state as string) === "closed") return;
+
+        if (fallbackNextBarRef.current < ctx.currentTime) {
+          fallbackNextBarRef.current = ctx.currentTime + 0.05;
+        }
+        while (fallbackNextBarRef.current < ctx.currentTime + 0.6) {
+          const at = fallbackNextBarRef.current;
+          scheduleFallbackBar(ctx, at);
+          fallbackNextBarRef.current = at + SWEET_BAR_SEC;
+        }
+        fallbackTimerRef.current = window.setTimeout(pump, 200);
+      };
+
+      scheduleFallbackRef.current = pump;
+
+      const startNow = async () => {
+        if (mutedRef.current || remoteReadyRef.current || (ctx.state as string) === "closed") return;
+        if (ctx.state === "suspended") {
+          await ctx.resume().catch(() => {});
+        }
+        if (mutedRef.current || remoteReadyRef.current || (ctx.state as string) === "closed") return;
+
+        if (fallbackTimerRef.current === null) {
+          const t0 = ctx.currentTime + 0.06;
+          scheduleFallbackBar(ctx, t0);
+          fallbackNextBarRef.current = t0 + SWEET_BAR_SEC;
+          pump();
+        }
+      };
+
+      void startNow();
+    } catch {}
+  }, [scheduleFallbackBar]);
+
+  const stopFallbackLoop = useCallback(() => {
+    if (fallbackTimerRef.current !== null) {
+      clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+    fallbackNextBarRef.current = 0;
+    const ctx = fallbackCtxRef.current;
+    if (ctx && (ctx.state as string) !== "closed" && ctx.state === "running") {
+      ctx.suspend().catch(() => {});
     }
   }, []);
 
-  const playUiTap = useCallback(async () => {
-    if (mutedRef.current) return;
-    const ctx = await getSfxCtx();
-    if (!ctx || mutedRef.current) return;
-
-    try {
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(640, now);
-      osc.frequency.exponentialRampToValueAtTime(860, now + 0.065);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.08, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.075);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.085);
-    } catch {}
-  }, [getSfxCtx]);
-
-  const playCorrectSound = useCallback(async () => {
-    if (mutedRef.current) return;
-    const ctx = await getSfxCtx();
-    if (!ctx || mutedRef.current) return;
-
-    try {
-      const now = ctx.currentTime;
-      const notes = [
-        { freq: 587.33, start: 0.0, dur: 0.14 },
-        { freq: 783.99, start: 0.11, dur: 0.15 },
-        { freq: 987.77, start: 0.22, dur: 0.16 },
-        { freq: 1174.66, start: 0.33, dur: 0.32 },
-      ];
-
-      notes.forEach(({ freq, start, dur }) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const t0 = now + start;
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, t0);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.015, t0 + dur);
-
-        gain.gain.setValueAtTime(0.0001, t0);
-        gain.gain.linearRampToValueAtTime(0.18, t0 + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(t0);
-        osc.stop(t0 + dur + 0.02);
+  const tryPlayRemoteAudio = useCallback(() => {
+    const el = bgAudioElRef.current;
+    if (!el || mutedRef.current) return;
+    el.muted = false;
+    el.volume = 0.35;
+    void el
+      .play()
+      .then(() => {
+        setRemoteAudioReady(true);
+        stopFallbackLoop();
+      })
+      .catch(() => {
+        ensureFallbackRunning();
       });
-    } catch {}
-  }, [getSfxCtx]);
-
-  const playWrongSound = useCallback(async () => {
-    if (mutedRef.current) return;
-    const ctx = await getSfxCtx();
-    if (!ctx || mutedRef.current) return;
-
-    try {
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(210, now);
-      osc.frequency.exponentialRampToValueAtTime(115, now + 0.42);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.44);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.46);
-    } catch {}
-  }, [getSfxCtx]);
-
-  const scheduleBgBar = useCallback((ctx: AudioContext, masterGain: GainNode, startTime: number) => {
-    if (mutedRef.current) return;
-    BG_GROOVE_PATTERN.forEach((beat) => {
-      if (mutedRef.current || (ctx.state as string) === "closed") return;
-      const t0 = startTime + beat.step * BG_STEP_SEC;
-
-      if (beat.melody) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(beat.melody, t0);
-        osc.frequency.exponentialRampToValueAtTime(beat.melody * 1.012, t0 + (beat.melDur || 0.14));
-
-        const dur = beat.melDur || 0.14;
-        gain.gain.setValueAtTime(0.0001, t0);
-        gain.gain.linearRampToValueAtTime(0.024, t0 + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0003, t0 + dur);
-
-        osc.connect(gain);
-        gain.connect(masterGain);
-        osc.start(t0);
-        osc.stop(t0 + dur + 0.02);
-      }
-
-      if (beat.bass) {
-        const bassOsc = ctx.createOscillator();
-        const bassGain = ctx.createGain();
-        bassOsc.type = "sine";
-        bassOsc.frequency.setValueAtTime(beat.bass, t0);
-
-        const bDur = beat.bassDur || 0.15;
-        bassGain.gain.setValueAtTime(0.0001, t0);
-        bassGain.gain.linearRampToValueAtTime(0.026, t0 + 0.014);
-        bassGain.gain.exponentialRampToValueAtTime(0.0004, t0 + bDur);
-
-        bassOsc.connect(bassGain);
-        bassGain.connect(masterGain);
-        bassOsc.start(t0);
-        bassOsc.stop(t0 + bDur + 0.02);
-      }
-
-      if (beat.chord && beat.chord.length > 0) {
-        beat.chord.forEach((freq) => {
-          const cOsc = ctx.createOscillator();
-          const cGain = ctx.createGain();
-          cOsc.type = "sine";
-          cOsc.frequency.setValueAtTime(freq, t0);
-
-          cGain.gain.setValueAtTime(0.0001, t0);
-          cGain.gain.linearRampToValueAtTime(0.008, t0 + 0.015);
-          cGain.gain.exponentialRampToValueAtTime(0.0002, t0 + 0.13);
-
-          cOsc.connect(cGain);
-          cGain.connect(masterGain);
-          cOsc.start(t0);
-          cOsc.stop(t0 + 0.15);
-        });
-      }
-    });
-  }, []);
+  }, [ensureFallbackRunning, stopFallbackLoop]);
 
   useEffect(() => {
-    const bgCtx = bgAudioCtxRef.current;
-    const gain = bgMasterGainRef.current;
+    setRemoteAudioReady(false);
+    const el = bgAudioElRef.current;
+    if (!el) return;
 
-    if (muted) {
-      if (bgTimerRef.current !== null) {
-        clearTimeout(bgTimerRef.current);
-        bgTimerRef.current = null;
-      }
-      if (bgCtx && (bgCtx.state as string) !== "closed") {
-        try {
-          gain?.gain.cancelScheduledValues(bgCtx.currentTime);
-          gain?.gain.setValueAtTime(0.0001, bgCtx.currentTime);
-        } catch {}
-        bgCtx.suspend().catch(() => {});
-      }
-    } else {
-      if (bgCtx && gain && (bgCtx.state as string) !== "closed") {
-        bgCtx
-          .resume()
-          .then(() => {
-            if (mutedRef.current || (bgCtx.state as string) === "closed") return;
-            const now = bgCtx.currentTime;
-            try {
-              gain.gain.cancelScheduledValues(now);
-              gain.gain.setValueAtTime(0.9, now);
-            } catch {}
-            const barStart = now + 0.05;
-            nextBarTimeRef.current = barStart + BG_BAR_SEC;
-            scheduleBgBar(bgCtx, gain, barStart);
-            scheduleAheadRef.current?.();
-          })
-          .catch(() => {});
-      }
+    el.load();
+    if (!mutedRef.current) {
+      tryPlayRemoteAudio();
     }
-  }, [muted, scheduleBgBar]);
+
+    const onGesture = () => {
+      if (!mutedRef.current) {
+        tryPlayRemoteAudio();
+      }
+    };
+
+    window.addEventListener("pointerdown", onGesture, { once: true });
+    window.addEventListener("keydown", onGesture, { once: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("keydown", onGesture);
+      el.pause();
+    };
+  }, [bgMusicUrl, tryPlayRemoteAudio]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    const el = bgAudioElRef.current;
+    if (muted) {
+      el?.pause();
+      stopFallbackLoop();
+    } else {
+      tryPlayRemoteAudio();
+    }
+  }, [muted, stopFallbackLoop, tryPlayRemoteAudio]);
 
-    let cancelled = false;
+  useEffect(() => {
+    return () => {
+      stopFallbackLoop();
+      const fCtx = fallbackCtxRef.current;
+      fallbackCtxRef.current = null;
+      if (fCtx && (fCtx.state as string) !== "closed") {
+        fCtx.close().catch(() => {});
+      }
+      const cCtx = cueCtxRef.current;
+      cueCtxRef.current = null;
+      if (cCtx && (cCtx.state as string) !== "closed") {
+        cCtx.close().catch(() => {});
+      }
+    };
+  }, [stopFallbackLoop]);
 
-    const startPlayfulBg = async () => {
+  const playCueNotes = useCallback(
+    (notes: Array<{ freq: number; delay: number; dur: number; peak?: number }>) => {
+      if (!mutedRef.current) {
+        tryPlayRemoteAudio();
+      }
+      if (mutedRef.current || typeof window === "undefined") return;
+
       try {
         const AudioCtx =
           window.AudioContext ||
           (window as unknown as { webkitAudioContext: typeof window.AudioContext }).webkitAudioContext;
         if (!AudioCtx) return;
 
-        const ctx = new AudioCtx();
-        const masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(mutedRef.current ? 0.0001 : 0.9, ctx.currentTime);
-        masterGain.connect(ctx.destination);
+        if (!cueCtxRef.current || (cueCtxRef.current.state as string) === "closed") {
+          cueCtxRef.current = new AudioCtx();
+        }
+        const ctx = cueCtxRef.current;
+        if (ctx.state === "suspended") {
+          void ctx.resume().catch(() => {});
+        }
 
-        bgAudioCtxRef.current = ctx;
-        bgMasterGainRef.current = masterGain;
+        const now = ctx.currentTime + 0.02;
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.freq, now + n.delay);
 
-        const pumpQueue = () => {
-          if (bgTimerRef.current !== null) {
-            clearTimeout(bgTimerRef.current);
-            bgTimerRef.current = null;
-          }
-          if (cancelled || mutedRef.current || (ctx.state as string) === "closed") return;
+          const peak = n.peak ?? 0.04;
+          gain.gain.setValueAtTime(0.0001, now + n.delay);
+          gain.gain.linearRampToValueAtTime(peak, now + n.delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.delay + n.dur);
 
-          while (nextBarTimeRef.current < ctx.currentTime + 0.55) {
-            const targetStart = Math.max(nextBarTimeRef.current, ctx.currentTime + 0.03);
-            scheduleBgBar(ctx, masterGain, targetStart);
-            nextBarTimeRef.current = targetStart + BG_BAR_SEC;
-          }
-
-          bgTimerRef.current = window.setTimeout(pumpQueue, 180);
-        };
-
-        scheduleAheadRef.current = pumpQueue;
-
-        const resumeAndLoop = async () => {
-          if (cancelled || mutedRef.current || (ctx.state as string) === "closed") return;
-          if (ctx.state === "suspended") {
-            await ctx.resume().catch(() => {});
-          }
-          if (cancelled || mutedRef.current || (ctx.state as string) === "closed") return;
-
-          const firstBarStart = ctx.currentTime + 0.06;
-          nextBarTimeRef.current = firstBarStart + BG_BAR_SEC;
-          scheduleBgBar(ctx, masterGain, firstBarStart);
-          pumpQueue();
-        };
-
-        void resumeAndLoop();
-
-        const unlockOnGesture = () => {
-          if (!cancelled && !mutedRef.current && (ctx.state as string) !== "closed") {
-            void ctx.resume().then(() => {
-              if (cancelled || mutedRef.current) return;
-              if (nextBarTimeRef.current <= ctx.currentTime) {
-                const startAt = ctx.currentTime + 0.04;
-                nextBarTimeRef.current = startAt + BG_BAR_SEC;
-                scheduleBgBar(ctx, masterGain, startAt);
-              }
-              pumpQueue();
-            }).catch(() => {});
-          }
-        };
-
-        window.addEventListener("pointerdown", unlockOnGesture, { once: true });
-        window.addEventListener("keydown", unlockOnGesture, { once: true });
-
-        return () => {
-          window.removeEventListener("pointerdown", unlockOnGesture);
-          window.removeEventListener("keydown", unlockOnGesture);
-        };
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.delay);
+          osc.stop(now + n.delay + n.dur + 0.02);
+        });
       } catch {}
-    };
+    },
+    [tryPlayRemoteAudio]
+  );
 
-    let cleanupGesture: (() => void) | undefined;
-    void startPlayfulBg().then((fn) => {
-      cleanupGesture = fn;
-    });
+  const playUiTap = useCallback(() => {
+    playCueNotes([{ freq: 587.33, delay: 0, dur: 0.08, peak: 0.025 }]);
+  }, [playCueNotes]);
 
-    return () => {
-      cancelled = true;
-      scheduleAheadRef.current = null;
-      if (cleanupGesture) cleanupGesture();
-      if (bgTimerRef.current !== null) {
-        clearTimeout(bgTimerRef.current);
-        bgTimerRef.current = null;
-      }
-      const ctx = bgAudioCtxRef.current;
-      const gain = bgMasterGainRef.current;
-      bgAudioCtxRef.current = null;
-      bgMasterGainRef.current = null;
+  const playCorrectSound = useCallback(() => {
+    playCueNotes([
+      { freq: 523.25, delay: 0, dur: 0.14, peak: 0.045 },
+      { freq: 659.25, delay: 0.1, dur: 0.14, peak: 0.045 },
+      { freq: 783.99, delay: 0.2, dur: 0.24, peak: 0.05 },
+    ]);
+  }, [playCueNotes]);
 
-      if (ctx && (ctx.state as string) !== "closed") {
-        try {
-          gain?.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
-        } catch {}
-        window.setTimeout(() => {
-          if ((ctx.state as string) !== "closed") {
-            ctx.close().catch(() => {});
-          }
-        }, 120);
-      }
+  const playWrongSound = useCallback(() => {
+    playCueNotes([
+      { freq: 311.13, delay: 0, dur: 0.16, peak: 0.04 },
+      { freq: 246.94, delay: 0.13, dur: 0.22, peak: 0.04 },
+    ]);
+  }, [playCueNotes]);
 
-      const sfxCtx = sfxAudioCtxRef.current;
-      sfxAudioCtxRef.current = null;
-      if (sfxCtx && (sfxCtx.state as string) !== "closed") {
-        sfxCtx.close().catch(() => {});
-      }
-    };
-  }, [scheduleBgBar]);
-
-  const isLesson1 = Number(lesson.lessonNumber) === 1;
-  const stage1Heading = isLesson1 ? "Overview" : lesson.visualLearning.heading;
+  const lessonNum = Number(lesson.lessonNumber);
+  const usesOverviewHeading = lessonNum === 1 || lessonNum === 3;
+  const stage1Heading = usesOverviewHeading ? "Overview" : lesson.visualLearning.heading;
 
   const visibleExplanationCards = explanationCards.slice(0, revealedCardCount);
   const allExplanationCardsRevealed = revealedCardCount >= explanationCards.length;
 
   const handleRevealNextCard = () => {
-    void playUiTap();
+    playUiTap();
     setRevealedCardCount((prev) => Math.min(explanationCards.length, prev + 1));
   };
 
@@ -979,7 +1238,7 @@ export default function LessonPlayer({
     const file = e.target.files?.[0];
     if (!file || existingProgress) return;
 
-    void playUiTap();
+    playUiTap();
     setScanError(null);
     setInvalidAttemptMsg(null);
     setAllowManualComplete(false);
@@ -996,7 +1255,7 @@ export default function LessonPlayer({
       if (!session?.access_token) {
         setScanErrorCode("#109");
         setScanError("Try scanning again later.");
-        void playWrongSound();
+        playWrongSound();
         return;
       }
 
@@ -1018,13 +1277,13 @@ export default function LessonPlayer({
         if (data?.limitReached) {
           setLimitReachedMsg(
             data?.message ||
-              "Daily scan limit reached (2/2 lessons today). Come back tomorrow!"
+              "Daily scan limit reached (2/2 lessons today). Come back tomorrow to scan more drawings!"
           );
         } else {
           setScanErrorCode(String(data?.errorCode || "#100"));
           setScanError("Try scanning again later.");
         }
-        void playWrongSound();
+        playWrongSound();
         return;
       }
 
@@ -1032,7 +1291,7 @@ export default function LessonPlayer({
         setScanErrorCode(String(data?.errorCode || "#108"));
         setScanError("Try scanning again later.");
         setAllowManualComplete(Boolean(data?.allowManualComplete));
-        void playWrongSound();
+        playWrongSound();
         return;
       }
 
@@ -1041,7 +1300,7 @@ export default function LessonPlayer({
           data.message ||
             "We couldn't read a clear drawing. Please draw neatly on white paper and try again."
         );
-        void playWrongSound();
+        playWrongSound();
         return;
       }
 
@@ -1052,7 +1311,7 @@ export default function LessonPlayer({
         xpAdded: Number(data.xpAdded) || 0,
       };
       setScanResult(nextResult);
-      void playCorrectSound();
+      playCorrectSound();
 
       onLessonCompleted(
         {
@@ -1069,7 +1328,7 @@ export default function LessonPlayer({
     } catch {
       setScanErrorCode("#108");
       setScanError("Try scanning again later.");
-      void playWrongSound();
+      playWrongSound();
     } finally {
       setScanning(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -1079,7 +1338,7 @@ export default function LessonPlayer({
   const handleCompleteAfterTimeout = async () => {
     if (!allowManualComplete || completingFallback || existingProgress) return;
 
-    void playUiTap();
+    playUiTap();
     setCompletingFallback(true);
     setScanError(null);
 
@@ -1091,7 +1350,7 @@ export default function LessonPlayer({
       if (!session?.access_token) {
         setScanErrorCode("#109");
         setScanError("Try scanning again later.");
-        void playWrongSound();
+        playWrongSound();
         return;
       }
 
@@ -1111,7 +1370,7 @@ export default function LessonPlayer({
       if (!res.ok || !data?.valid) {
         setScanErrorCode(String(data?.errorCode || "#108"));
         setScanError("Try scanning again later.");
-        void playWrongSound();
+        playWrongSound();
         return;
       }
 
@@ -1123,7 +1382,7 @@ export default function LessonPlayer({
       };
       setScanResult(nextResult);
       setAllowManualComplete(false);
-      void playCorrectSound();
+      playCorrectSound();
 
       onLessonCompleted(
         {
@@ -1140,7 +1399,7 @@ export default function LessonPlayer({
     } catch {
       setScanErrorCode("#108");
       setScanError("Try scanning again later.");
-      void playWrongSound();
+      playWrongSound();
     } finally {
       setCompletingFallback(false);
     }
@@ -1156,12 +1415,30 @@ export default function LessonPlayer({
 
   return (
     <div className="bg-white/95 backdrop-blur-xs rounded-[2.2rem] border-2 border-blue-100 shadow-lg p-4 sm:p-6 space-y-5">
+      <audio
+        ref={bgAudioElRef}
+        src={bgMusicUrl}
+        loop
+        preload="auto"
+        onCanPlay={() => {
+          if (!mutedRef.current) {
+            tryPlayRemoteAudio();
+          }
+        }}
+        onError={() => {
+          setRemoteAudioReady(false);
+          if (!mutedRef.current) {
+            ensureFallbackRunning();
+          }
+        }}
+      />
+
       <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={() => {
-              void playUiTap();
+              playUiTap();
               onClose();
             }}
             aria-label="Back to learning path"
@@ -1250,7 +1527,7 @@ export default function LessonPlayer({
             {lesson.visualLearning.items.map((item) => (
               <div
                 key={item.id}
-                onClick={() => void playUiTap()}
+                onClick={playUiTap}
                 className={`${item.accentBg} border ${item.pillBorder} rounded-3xl p-4 flex flex-col items-center justify-between gap-3 cursor-pointer transition-transform active:scale-[0.99]`}
               >
                 <LessonArtwork
@@ -1280,7 +1557,7 @@ export default function LessonPlayer({
             <button
               type="button"
               onClick={() => {
-                void playUiTap();
+                playUiTap();
                 onClose();
               }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
@@ -1291,7 +1568,7 @@ export default function LessonPlayer({
             <button
               type="button"
               onClick={() => {
-                void playUiTap();
+                playUiTap();
                 setStage(2);
               }}
               className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
@@ -1306,10 +1583,17 @@ export default function LessonPlayer({
       {stage === 2 && (
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-lg font-black text-slate-900">
-              {lesson.explanationStep.heading}
-            </h3>
-            <span className="text-xs font-black text-[#2563EB] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+            <div className="flex items-center gap-2 min-w-0">
+              {usesOverviewHeading && (
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1E3A8A] text-[11px] font-black shrink-0">
+                  Overview
+                </span>
+              )}
+              <h3 className="text-lg font-black text-slate-900 truncate">
+                {lesson.explanationStep.heading}
+              </h3>
+            </div>
+            <span className="text-xs font-black text-[#2563EB] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full shrink-0">
               Step {revealedCardCount}/{explanationCards.length}
             </span>
           </div>
@@ -1324,7 +1608,7 @@ export default function LessonPlayer({
             <button
               type="button"
               onClick={() => {
-                void playUiTap();
+                playUiTap();
                 setStage(1);
               }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
@@ -1348,7 +1632,7 @@ export default function LessonPlayer({
               <button
                 type="button"
                 onClick={() => {
-                  void playUiTap();
+                  playUiTap();
                   setStage(3);
                 }}
                 className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
@@ -1364,9 +1648,9 @@ export default function LessonPlayer({
       {stage === 3 && (
         <LessonQuizView
           lesson={lesson}
-          onPlayTap={() => void playUiTap()}
-          onPlayCorrect={() => void playCorrectSound()}
-          onPlayWrong={() => void playWrongSound()}
+          onPlayTap={playUiTap}
+          onPlayCorrect={playCorrectSound}
+          onPlayWrong={playWrongSound}
           onBack={() => setStage(2)}
           onPassQuiz={() => setStage(4)}
         />
@@ -1409,7 +1693,7 @@ export default function LessonPlayer({
             <button
               type="button"
               onClick={() => {
-                void playUiTap();
+                playUiTap();
                 setStage(3);
               }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
@@ -1421,7 +1705,7 @@ export default function LessonPlayer({
             <button
               type="button"
               onClick={() => {
-                void playUiTap();
+                playUiTap();
                 setStage(5);
               }}
               className="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center gap-1.5 cursor-pointer"
@@ -1466,7 +1750,7 @@ export default function LessonPlayer({
                 <button
                   type="button"
                   onClick={() => {
-                    void playUiTap();
+                    playUiTap();
                     onClose();
                   }}
                   className="px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 cursor-pointer"
@@ -1512,7 +1796,7 @@ export default function LessonPlayer({
                       <button
                         type="button"
                         onClick={() => {
-                          void playUiTap();
+                          playUiTap();
                           setShowTechReasonModal(true);
                         }}
                         aria-label="View technical error reason"
@@ -1583,7 +1867,7 @@ export default function LessonPlayer({
                   type="button"
                   disabled={scanning}
                   onClick={() => {
-                    void playUiTap();
+                    playUiTap();
                     fileInputRef.current?.click();
                   }}
                   className="w-full sm:w-auto px-5 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 disabled:bg-blue-500 text-white font-black text-xs sm:text-sm border-b-4 border-blue-800 flex items-center justify-center gap-2 cursor-pointer"
@@ -1606,7 +1890,7 @@ export default function LessonPlayer({
             <button
               type="button"
               onClick={() => {
-                void playUiTap();
+                playUiTap();
                 setStage(4);
               }}
               className="px-5 py-3 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-black text-xs sm:text-sm hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer"
@@ -1627,7 +1911,7 @@ export default function LessonPlayer({
         <div
           className="fixed inset-0 z-[9999] bg-slate-950/50 backdrop-blur-[2px] flex items-center justify-center p-4"
           onClick={() => {
-            void playUiTap();
+            playUiTap();
             setShowTechReasonModal(false);
           }}
         >
@@ -1642,7 +1926,7 @@ export default function LessonPlayer({
               <button
                 type="button"
                 onClick={() => {
-                  void playUiTap();
+                  playUiTap();
                   setShowTechReasonModal(false);
                 }}
                 aria-label="Close modal"
@@ -1664,7 +1948,7 @@ export default function LessonPlayer({
             <button
               type="button"
               onClick={() => {
-                void playUiTap();
+                playUiTap();
                 setShowTechReasonModal(false);
               }}
               className="w-full py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white font-black text-xs rounded-2xl cursor-pointer"

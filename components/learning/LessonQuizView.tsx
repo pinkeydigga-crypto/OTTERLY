@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, Lightbulb, ArrowRight, RotateCcw, AlertCircle, X } from "lucide-react";
-import { ArtworkKey, LearningLesson } from "@/types/learning-path";
-import { LessonArtwork } from "./LessonArtworks";
+import { LearningLesson } from "@/types/learning-path";
 
 interface LessonQuizViewProps {
   lesson: LearningLesson;
@@ -12,21 +11,6 @@ interface LessonQuizViewProps {
   onPlayWrong: () => void;
   onBack: () => void;
   onPassQuiz: () => void;
-}
-
-function getOptionArtwork(optionText: string): ArtworkKey | undefined {
-  const normalized = optionText.trim().toLowerCase();
-
-  if (normalized.includes("circle")) return "circle-shape";
-  if (normalized.includes("square")) return "square-shape";
-  if (normalized.includes("triangle")) return "triangle-shape";
-  if (normalized.includes("rectangle")) return "rectangle-shape";
-  if (normalized.includes("straight")) return "straight-line";
-  if (normalized.includes("curved")) return "curved-line";
-  if (normalized.includes("zigzag")) return "zigzag-line";
-  if (normalized.includes("wavy")) return "wavy-line";
-
-  return undefined;
 }
 
 export default function LessonQuizView({
@@ -144,7 +128,6 @@ export default function LessonQuizView({
             const isSelected = selectedIdx === idx;
             const isCorrectOption = checked && idx === q.correctIndex;
             const isWrongSelected = checked && isSelected && idx !== q.correctIndex;
-            const optionArt = getOptionArtwork(opt);
 
             let styleClass =
               "bg-white border-slate-200 text-slate-700 hover:border-blue-300";
@@ -167,21 +150,10 @@ export default function LessonQuizView({
                 onClick={() => handleSelectOption(idx)}
                 className={`flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold transition-all cursor-pointer disabled:cursor-default ${styleClass}`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {optionArt && (
-                    <span className="w-9 h-7 rounded-xl bg-slate-50 border border-slate-200/80 px-1 py-0.5 flex items-center justify-center shrink-0">
-                      <LessonArtwork
-                        artwork={optionArt}
-                        alt={opt}
-                        className="w-full h-full"
-                      />
-                    </span>
-                  )}
-                  <span className="truncate">
-                    <strong className="mr-1.5">{letter}.</strong>
-                    {opt}
-                  </span>
-                </div>
+                <span className="truncate">
+                  <strong className="mr-1.5">{letter}.</strong>
+                  {opt}
+                </span>
 
                 {isCorrectOption && (
                   <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">

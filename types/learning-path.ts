@@ -13,7 +13,12 @@ export type ArtworkKey =
   | "square-shape"
   | "triangle-shape"
   | "rectangle-shape"
-  | "shapes-sheet-preview";
+  | "shapes-sheet-preview"
+  | "cube-shape"
+  | "sphere-shape"
+  | "cylinder-shape"
+  | "cone-shape"
+  | "forms-3d-sheet-preview";
 
 export type NodeIconType = "star" | "pencil" | "palette" | "sparkles";
 
@@ -38,7 +43,19 @@ export type ShapeStepVisualKind =
   | "triangle-step-3"
   | "rectangle-step-1"
   | "rectangle-step-2"
-  | "rectangle-step-3";
+  | "rectangle-step-3"
+  | "cube-step-1"
+  | "cube-step-2"
+  | "cube-step-3"
+  | "sphere-step-1"
+  | "sphere-step-2"
+  | "sphere-step-3"
+  | "cylinder-step-1"
+  | "cylinder-step-2"
+  | "cylinder-step-3"
+  | "cone-step-1"
+  | "cone-step-2"
+  | "cone-step-3";
 
 export interface ShapeStepGuideItem {
   stepNumber: 1 | 2 | 3;
